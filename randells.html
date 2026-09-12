@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&family=Playfair+Display&family=Roboto&family=Inter&family=Montserrat&family=Oswald&family=Bebas+Neue&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+
+
+<body>
+    <div id="navbar"></div>
+    <script src="script.js" defer></script>
+    <div class="h1">
+        <div class="padding">
+        Randell's Reptiles
+        </div>
+    </div>
+    <div class="h2">
+       Randell's Reptiles is a local company near Eugene in a city called Lebanon. They are a small family owned comapny that were in some dire help of needing a new logo.
+       Along side that I made 3 ad posters promoting customers to adopt commonly sold exotic pets and 2 pamphlets to better educate customers on pets they may be interested in before making the purchase.
+    </div>
+
+    <div class="h1-small">
+        Ad Posters
+    </div>
+    <div class="h1-small">
+        ____________
+    </div>
+
+    <div class="image-row2">
+        <img src="public2\introMediaDesign\bearedDragon_ad.png" alt="Advertment">
+        <img src="public2/introMediaDesign/leapardgecko_ad.png" alt="Advertment">
+        <img src="public2/introMediaDesign/pacman_ad.png" alt="Advertment">
+    </div>
+  
+
+
+    <div class="h1-small">
+        Infomation Pamphlets
+    </div>
+    <div class="h1-small">
+        ____________
+    </div>
+<section class="pamphlet">
+    <div class="h2">pamphlet 1</div>
+    <div class="flipbook" data-pdf="public2/introMediaDesign/turtle.pdf">
+        <button class="page-button prevBtn">❮</button>
+        <div class="book">
+            <div class="page">
+                <canvas class="pamphletCanvas"></canvas>
+            </div>
+        </div>
+        <button class="page-button nextBtn">❯</button>
+    </div>
+    <div class="dots"></div>
+</section>
+
+<section class="pamphlet">
+    <div class="h2">pamphlet 2</div>
+    <div class="flipbook" data-pdf="public2/introMediaDesign/axolodel.pdf">
+        <button class="page-button prevBtn">❮</button>
+        <div class="book">
+            <div class="page">
+                <canvas class="pamphletCanvas"></canvas>
+            </div>
+        </div>
+        <button class="page-button nextBtn">❯</button>
+    </div>
+    <div class="dots"></div>
+</section>
+
+
+<!-- link to slide show-->
+
+<div class="slideshow-container">
+
+  <details>
+    <summary class="slideshow-toggle">
+      Click here to view extra details
+    </summary>
+
+    <iframe
+      class="slideshow-frame"
+      src="https://embed.figma.com/slides/JAN4WgIeHcoY4pJr7Zplad/Randell-s-Brand--Copy-?node-id=1-88&embed-host=share"
+      allowfullscreen>
+    </iframe>
+
+  </details>
+
+</div>
+
+
+    <div class="center">
+        <a href="work.html">
+        <button class="b2">Back</button>
+        </a>
+    </div>
+
+    
+
+<!-- Load PDF.js from CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    document.querySelectorAll(".flipbook").forEach(function (flipbook) {
+        const url = flipbook.dataset.pdf;
+        const canvas = flipbook.querySelector(".pamphletCanvas");
+        const ctx = canvas.getContext("2d");
+        const prevBtn = flipbook.querySelector(".prevBtn");
+        const nextBtn = flipbook.querySelector(".nextBtn");
+        const dotsContainer = flipbook.parentElement.querySelector(".dots");
+
+        let pdfDoc = null;
+        let currentPage = 1;
+
+        function renderPage(num) {
+            pdfDoc.getPage(num).then(function (page) {
+                const viewport = page.getViewport({ scale: 2 });
+                canvas.height = viewport.height;
+                canvas.width = viewport.width;
+
+                page.render({ canvasContext: ctx, viewport: viewport });
+                updateDots();
+            });
+        }
+
+        function updateDots() {
+            dotsContainer.querySelectorAll(".dot").forEach(function (dot, i) {
+                dot.classList.toggle("active", i + 1 === currentPage);
+            });
+        }
+
+        function buildDots(numPages) {
+            dotsContainer.innerHTML = "";
+            for (let i = 1; i <= numPages; i++) {
+                const dot = document.createElement("button");
+                dot.classList.add("dot");
+                dot.addEventListener("click", function () {
+                    currentPage = i;
+                    renderPage(currentPage);
+                });
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        pdfjsLib.getDocument(url).promise.then(function (pdfDoc_) {
+            pdfDoc = pdfDoc_;
+            buildDots(pdfDoc.numPages);
+            renderPage(currentPage);
+        });
+
+        prevBtn.addEventListener("click", function () {
+            if (currentPage <= 1) return;
+            currentPage--;
+            renderPage(currentPage);
+        });
+
+        nextBtn.addEventListener("click", function () {
+            if (currentPage >= pdfDoc.numPages) return;
+            currentPage++;
+            renderPage(currentPage);
+        });
+    });
+});
+</script>
+       
+    <div id="footer"></div>
+
+    
+</body>

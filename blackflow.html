@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&family=Playfair+Display&family=Roboto&family=Inter&family=Montserrat&family=Oswald&family=Bebas+Neue&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+
+
+<body>
+    <div id="navbar"></div>
+    <script src="script.js" defer></script>
+    <div class="h1">
+        <div class="padding">
+        Black Flow Reality
+        </div>
+    </div>
+    <div class="h2">
+        During the summer, I did a intership aboard program through my univeristy. It was a two month long intership where I got placed with a Japanese company that was english friendly. I ended up working for a start-up company with mulitiple other inters directly under the founder to help build his business and brainstorm with him. The founder lived in the US for most of his life, so the company was fully ran in english and all the work I produced was made in english. 
+    </div>
+
+    <div class="h1-small">
+        Assignment: Redesign company
+    </div>
+    <div class="h1-small">
+        ____________
+    </div>
+
+    <div class="image-row2">
+        <img src="public2/black flow/ad_face.png" alt="Advertment">
+        <img src="public2/black flow/BlackFlow_codeBuddy.png" alt="Advertment">
+        <img src="public2/black flow/ad2.png" alt="Advertment">
+    </div>
+
+    <div class="image-row">
+        <img src="public2/black flow/avatar womenindd.png" alt="Advertment">
+        <img src="public2/black flow/avatar.png" alt="Advertment">
+         <img src="public2/black flow/ad_headset_final.png" alt="Advertment">
+    </div>
+
+  
+    <div class="h4">
+        These are not offical ads. During my time at this company, these designs didn't get printed or published. These are meant to be the beginning of what would hopefully be some kind of campaign. These are ideas I come up with and made with the intention to inspire other people to build upon the work I did to make a more cohesive branding style.
+    </div>
+  
+
+
+    <div class="h1-small">
+        Designing the brand
+    </div>
+    <div class="h1-small">
+        ____________
+    </div>
+<section class="pamphlet">
+    <div class="h2">Brand Guide</div>
+    <div class="flipbook" data-pdf="public2/black flow/brand-page.pdf">
+        <button class="page-button prevBtn">❮</button>
+        <div class="book">
+            <div class="page">
+                <canvas class="pamphletCanvas"></canvas>
+            </div>
+        </div>
+        <button class="page-button nextBtn">❯</button>
+    </div>
+    <div class="dots"></div>
+</section>
+    <div class="h2">Busniess Card</div>
+ <div class="image-row">
+        <img src="public2/black flow/band_card [Recovered].png" alt="Advertment">
+
+    </div>
+
+
+   
+        <div class="slideshow-container">
+
+  <details>
+    <summary class="slideshow-toggle">
+      Click here to view extra details
+    </summary>
+
+    <iframe
+      class="slideshow-frame"
+      src="https://embed.figma.com/slides/Pc2RVGLlIymdwsgd6dCO9G/Black-Flow-Reality?node-id=1-42&embed-host=share"
+      allowfullscreen>
+    </iframe>
+
+  </details>
+
+</div>
+
+
+
+    <div class="center">
+        <a href="work.html">
+        <button class="b2">Back</button>
+        </a>
+    </div>
+
+    
+
+<!-- Load PDF.js from CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    document.querySelectorAll(".flipbook").forEach(function (flipbook) {
+        const url = flipbook.dataset.pdf;
+        const canvas = flipbook.querySelector(".pamphletCanvas");
+        const ctx = canvas.getContext("2d");
+        const prevBtn = flipbook.querySelector(".prevBtn");
+        const nextBtn = flipbook.querySelector(".nextBtn");
+        const dotsContainer = flipbook.parentElement.querySelector(".dots");
+
+        let pdfDoc = null;
+        let currentPage = 1;
+
+        function renderPage(num) {
+            pdfDoc.getPage(num).then(function (page) {
+                const viewport = page.getViewport({ scale: 2 });
+                canvas.height = viewport.height;
+                canvas.width = viewport.width;
+
+                page.render({ canvasContext: ctx, viewport: viewport });
+                updateDots();
+
+                
+            });
+        }
+
+        function updateDots() {
+            dotsContainer.querySelectorAll(".dot").forEach(function (dot, i) {
+                dot.classList.toggle("active", i + 1 === currentPage);
+            });
+        }
+
+        function buildDots(numPages) {
+            dotsContainer.innerHTML = "";
+            for (let i = 1; i <= numPages; i++) {
+                const dot = document.createElement("button");
+                dot.classList.add("dot");
+                dot.addEventListener("click", function () {
+                    currentPage = i;
+                    renderPage(currentPage);
+                });
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        pdfjsLib.getDocument(url).promise.then(function (pdfDoc_) {
+            pdfDoc = pdfDoc_;
+            buildDots(pdfDoc.numPages);
+            renderPage(currentPage);
+        });
+
+        prevBtn.addEventListener("click", function () {
+            if (currentPage <= 1) return;
+            currentPage--;
+            renderPage(currentPage);
+        });
+
+        nextBtn.addEventListener("click", function () {
+            if (currentPage >= pdfDoc.numPages) return;
+            currentPage++;
+            renderPage(currentPage);
+        });
+    });
+});
+</script>
+       
+    <div id="footer"></div>
+
+    
+</body>
