@@ -944,3 +944,21 @@ video {
   height: auto;
   display: block;
 }
+
+/**link achor**/
+
+html {
+    scroll-behavior: smooth;
+}
+
+.jump-button {
+    color: #f8d515;
+    font-family: 'Montserrat', sans-serif;
+    text-decoration: none;
+}
+
+.slideshow-toggle:hover .jump-button {
+    color: #b8e7ff;
+    text-decoration: underline;
+    animation: smallJump 1.5s ease-in-out infinite;
+}

@@ -94,3 +94,53 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+  const page = document.getElementById("pamphletPage");
+  const nextBtn = document.getElementById("nextBtn");
+  const prevBtn = document.getElementById("prevBtn");
+  const pageNumber = document.getElementById("pageNumber");
+
+  const totalPages = 6;
+
+  let currentPage = 1;
+
+  function updatePage() {
+    page.src = `pamphlet/page${currentPage}.png`;
+
+    pageNumber.textContent = `Page ${currentPage} of ${totalPages}`;
+
+    prevBtn.disabled = currentPage === 1;
+    nextBtn.disabled = currentPage === totalPages;
+  }
+
+  nextBtn.addEventListener("click", function () {
+    if (currentPage < totalPages) {
+      page.classList.add("turning");
+
+      setTimeout(function () {
+        currentPage++;
+
+        updatePage();
+
+        page.classList.remove("turning");
+      }, 250);
+    }
+  });
+
+  prevBtn.addEventListener("click", function () {
+    if (currentPage > 1) {
+      page.classList.add("turning");
+
+      setTimeout(function () {
+        currentPage--;
+
+        updatePage();
+
+        page.classList.remove("turning");
+      }, 250);
+    }
+  });
+
+  updatePage();
+});
