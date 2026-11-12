@@ -19,7 +19,7 @@ export default function Home() {
     <div>
       <SiteNavbar />
 
-      <main>
+      <main className="max-w-none px-0 pt-0 pb-0">
         <HeroSection />
       </main>
 
