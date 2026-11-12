@@ -6,6 +6,9 @@ const ASSETS = 'https://sashaostrow.github.io';
 const PILL =
   'inline-flex items-center rounded-full border border-white/30 bg-white/10 px-4 py-2 [font-family:Montserrat,sans-serif] text-[11px] uppercase tracking-[0.14em] text-[#eae6dd] transition-colors hover:bg-white/20';
 
+const ICON =
+  'inline-flex h-[34px] w-[34px] items-center justify-center rounded-full border border-white/30 bg-white/10 text-[13px] leading-none text-[#eae6dd] transition-colors hover:bg-white/20';
+
 const ABOUT = 'https://sashaostrow.github.io/about.html';
 const RESUME = `${ASSETS}/public/SashaOstrow_Resume.pdf`;
 const EMAIL = 'mailto:sostrow@uoregon.edu';
@@ -36,21 +39,19 @@ export default function HeroSection() {
           View my projects
         </a>
 
-        <div className="mt-5 flex flex-wrap items-center gap-3">
-          <a className="b1 !px-7 !py-3" href={ABOUT} target="_blank" rel="noreferrer">
+        <div className="mt-3 flex flex-wrap items-center gap-2.5">
+          <a className={PILL} href={ABOUT} target="_blank" rel="noreferrer">
             About me
           </a>
-          <a className="b1 !px-7 !py-3" href={RESUME} target="_blank" rel="noreferrer">
+          <a className={PILL} href={RESUME} target="_blank" rel="noreferrer">
             Resume
           </a>
-          <div className="social-buttons !p-0">
-            <a className="icon-button" href={EMAIL} aria-label="Email me">
-              <i className="fas fa-envelope"></i>
-            </a>
-            <a className="icon-button" href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-              <i className="fab fa-linkedin-in"></i>
-            </a>
-          </div>
+          <a className={ICON} href={EMAIL} aria-label="Email me">
+            <i className="fas fa-envelope"></i>
+          </a>
+          <a className={ICON} href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <i className="fab fa-linkedin-in"></i>
+          </a>
         </div>
       </div>
     </section>
