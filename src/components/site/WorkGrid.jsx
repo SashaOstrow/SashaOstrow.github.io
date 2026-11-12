@@ -1,15 +1,10 @@
 import WorkCard from '@/components/site/WorkCard';
 
-export default function WorkGrid({ projects, onOpen }) {
+export default function WorkGrid({ projects }) {
   return (
     <div className="mx-auto mt-10 grid w-full max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2">
-      {projects.map((project, i) => (
-        <WorkCard
-          key={project.id}
-          project={project}
-          large
-          onView={onOpen ? () => onOpen(i) : undefined}
-        />
+      {projects.map((project) => (
+        <WorkCard key={project.id} project={project} large />
       ))}
     </div>
   );
