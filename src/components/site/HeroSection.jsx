@@ -3,15 +3,15 @@ const HERO_PHOTO =
 
 export default function HeroSection() {
   return (
-    <section className="relative isolate flex min-h-screen w-full items-end justify-center overflow-hidden px-5 py-8 sm:px-8 md:items-center md:justify-end md:py-16">
+    <section className="relative isolate flex min-h-screen w-full items-end justify-start overflow-hidden px-5 py-8 sm:px-8 md:items-center md:py-16">
       <img
         src={HERO_PHOTO}
         alt="Sasha Ostrow standing in front of dinosaur skeletons at a museum"
-        className="absolute inset-0 -z-10 h-full w-full object-cover [object-position:44%_28%]"
+        className="absolute inset-0 -z-10 h-full w-full object-cover [object-position:56%_28%]"
       />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#111111]/80 via-[#111111]/25 to-[#111111]/10 md:bg-gradient-to-l md:from-[#111111]/80 md:via-[#111111]/20 md:to-[#111111]/0" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#111111]/80 via-[#111111]/25 to-[#111111]/10 md:bg-gradient-to-r md:from-[#111111]/80 md:via-[#111111]/20 md:to-[#111111]/0" />
 
-      <div className="liquid-glass w-full max-w-md rounded-[26px] p-7 sm:p-9 md:mr-2 lg:mr-12">
+      <div className="liquid-glass w-full max-w-md rounded-[26px] p-7 sm:p-9 md:ml-2 lg:ml-12">
         <h1 className="[font-family:Georgia,serif] text-[42px] leading-[0.95] text-[#eae6dd] sm:text-[56px]">
           Sasha Ostrow
         </h1>
