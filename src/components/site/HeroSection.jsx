@@ -35,23 +35,37 @@ export default function HeroSection() {
           I'm Sasha Ostrow, a student at the University of Oregon majoring in advertising with a minor in
           computer information technology and business.
         </p>
-        <a href="#projects" className={`${PILL} mt-6`}>
-          View my projects
-        </a>
-
-        <div className="mt-3 flex flex-wrap items-center gap-2.5">
-          <a className={PILL} href={ABOUT} target="_blank" rel="noreferrer">
+        <div className="mt-6 grid w-fit grid-cols-[auto_auto_auto] items-center gap-2.5">
+          <a
+            href="#projects"
+            className={`${PILL} col-span-2 col-start-1 row-start-1 justify-center`}
+          >
+            View my projects
+          </a>
+          <a
+            className={`${PILL} col-start-1 row-start-2 justify-center`}
+            href={ABOUT}
+            target="_blank"
+            rel="noreferrer"
+          >
             About me
           </a>
-          <a className={PILL} href={RESUME} target="_blank" rel="noreferrer">
+          <a
+            className={`${PILL} col-start-2 row-start-2 justify-center`}
+            href={RESUME}
+            target="_blank"
+            rel="noreferrer"
+          >
             Resume
           </a>
-          <a className={ICON} href={EMAIL} aria-label="Email me">
-            <i className="fas fa-envelope"></i>
-          </a>
-          <a className={ICON} href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-            <i className="fab fa-linkedin-in"></i>
-          </a>
+          <div className="col-start-3 row-start-2 flex items-center gap-2.5">
+            <a className={ICON} href={EMAIL} aria-label="Email me">
+              <i className="fas fa-envelope"></i>
+            </a>
+            <a className={ICON} href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <i className="fab fa-linkedin-in"></i>
+            </a>
+          </div>
         </div>
       </div>
     </section>
