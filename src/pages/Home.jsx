@@ -4,6 +4,7 @@ import useSiteStyles from '@/hooks/useSiteStyles';
 import SiteNavbar from '@/components/site/SiteNavbar';
 import SiteFooter from '@/components/site/SiteFooter';
 import WorkCard from '@/components/site/WorkCard';
+import ToolsSection from '@/components/site/ToolsSection';
 
 const SECTIONS = [
   { key: 'illustration', label: 'Illustration' },
@@ -47,6 +48,8 @@ export default function Home() {
         </div>
         <img src="https://sashaostrow.github.io/public/SO_GIF.gif" alt="Gif logo" />
       </main>
+
+      <ToolsSection />
 
       <section id="projects">
         {sections.map((section) => (
