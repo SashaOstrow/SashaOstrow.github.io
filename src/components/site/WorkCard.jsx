@@ -24,6 +24,11 @@ export default function WorkCard({ project, large = false, onOpen }) {
             style={{ width: '100%', height: 'auto', margin: 0, borderRadius: '10px' }}
           />
         ))}
+      {!project.image && (
+        <div className="flex aspect-[4/3] w-full items-center justify-center rounded-[10px] bg-muted text-sm text-muted-foreground">
+          Project images to be added
+        </div>
+      )}
       <div className="h2">{project.title}</div>
       {project.embed_url ? (
         <Link to={`/projects/preview/${project.id}`} className="b1 inline-block">
