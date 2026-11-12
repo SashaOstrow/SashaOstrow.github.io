@@ -43,12 +43,13 @@ const PROJECT_FIELDS = [
   },
   { key: 'year', label: 'Year', placeholder: '2025' },
   { key: 'url', label: 'Link' },
+  { key: 'image', label: 'Image URL', placeholder: 'https://…' },
   { key: 'tags', label: 'Tags (comma separated)', type: 'tags', placeholder: 'React, Design systems' },
   { key: 'description', label: 'Description', type: 'textarea', span: 2 },
 ];
 
 const EMPTY_EXPERIENCE = { role: '', company: '', period: '', location: '', description: '' };
-const EMPTY_PROJECT = { title: '', category: 'design', year: '', url: '', tags: '', description: '' };
+const EMPTY_PROJECT = { title: '', category: 'design', year: '', url: '', image: '', tags: '', description: '' };
 
 export default function EditProfile() {
   const navigate = useNavigate();

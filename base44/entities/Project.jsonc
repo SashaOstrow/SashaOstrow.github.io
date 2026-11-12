@@ -20,6 +20,10 @@
     "year": {
       "type": "string"
     },
+    "image": {
+      "type": "string",
+      "description": "Artwork shown on the work card"
+    },
     "category": {
       "type": "string",
       "description": "Which work section the piece belongs to",
