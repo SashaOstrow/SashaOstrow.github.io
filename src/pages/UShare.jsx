@@ -1,0 +1,42 @@
+import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
+import { ArrowLeft, Loader2 } from 'lucide-react';
+import { base44 } from '@/api/base44Client';
+import ProjectSlideshow from '@/components/site/ProjectSlideshow';
+
+export default function UShare() {
+  const { data: project, isPending, error } = useQuery({
+    queryKey: ['project', 'u-share'],
+    queryFn: async () => {
+      const { items } = await base44.entities.Project.filter({ url: '/projects/u-share', category: 'design' }, { limit: 1 });
+      return items[0] ?? null;
+    },
+  });
+
+  useEffect(() => {
+    if (isPending || error || project) return;
+    const meta = document.createElement('meta');
+    meta.name = 'prerender-status-code';
+    meta.content = '404';
+    document.head.appendChild(meta);
+    return () => meta.remove();
+  }, [isPending, error, project]);
+
+  if (error) throw error;
+  return (
+    <main className="min-h-screen bg-background px-6 py-8 text-foreground sm:px-10 sm:py-12">
+      <div className="mx-auto max-w-6xl">
+        <Link to="/#projects" className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" />Back to Design</Link>
+        {isPending ? (
+          <div role="status" className="flex min-h-72 items-center justify-center"><Loader2 className="h-6 w-6 animate-spin" /><span className="sr-only">Loading u-share</span></div>
+        ) : project ? (
+          <>
+            <h1 className="mb-8 font-heading text-4xl font-semibold sm:text-5xl">{project.title}</h1>
+            <ProjectSlideshow images={project.slideshow_images ?? []} title={project.title} />
+          </>
+        ) : <h1 className="font-heading text-3xl">Project not found</h1>}
+      </div>
+    </main>
+  );
+}

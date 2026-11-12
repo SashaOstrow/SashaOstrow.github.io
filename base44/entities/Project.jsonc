@@ -24,6 +24,14 @@
       "type": "string",
       "description": "Artwork shown on the work card"
     },
+    "slideshow_images": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Ordered image URLs for this project's slideshow",
+      "default": []
+    },
     "category": {
       "type": "string",
       "description": "Which work section the piece belongs to",
