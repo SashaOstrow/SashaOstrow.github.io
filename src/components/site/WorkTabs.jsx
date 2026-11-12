@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import WorkCard from '@/components/site/WorkCard';
+import WorkGrid from '@/components/site/WorkGrid';
 
 const TABS = [
   { key: 'illustration', label: 'Illustration' },
@@ -38,6 +39,8 @@ export default function WorkTabs({ projects }) {
 
       {items.length === 0 ? (
         <div className="h3-extra mt-10">Nothing here yet.</div>
+      ) : active === 'design' ? (
+        <WorkGrid projects={items} />
       ) : (
         <div className="mt-10 flex snap-x snap-mandatory gap-8 overflow-x-auto px-2 pb-6">
           {items.map((project) => (
