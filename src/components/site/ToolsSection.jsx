@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import SkillTile from '@/components/site/SkillTile';
 
 const TOOLS = [
   { name: 'Adobe Illustrator', src: 'https://api.iconify.design/logos/adobe-illustrator.svg' },
@@ -39,9 +40,18 @@ export default function ToolsSection() {
     <section
       id="programs"
       style={{ backgroundColor: color }}
-      className="w-full border-y border-[rgba(255,255,255,0.16)] px-6 py-12"
+      className="relative w-full overflow-hidden border-y border-[rgba(255,255,255,0.16)] px-6 py-12"
     >
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 sm:flex-row sm:items-center sm:gap-10">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage: light
+            ? 'radial-gradient(34% 50% at 18% 10%, rgba(51,51,51,0.10) 0%, rgba(51,51,51,0) 70%), radial-gradient(30% 46% at 80% 88%, rgba(51,51,51,0.08) 0%, rgba(51,51,51,0) 70%), radial-gradient(26% 42% at 52% 46%, rgba(51,51,51,0.05) 0%, rgba(51,51,51,0) 72%)'
+            : 'radial-gradient(34% 50% at 18% 10%, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 70%), radial-gradient(30% 46% at 80% 88%, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 70%), radial-gradient(26% 42% at 52% 46%, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0) 72%)',
+        }}
+      />
+      <div className="relative mx-auto flex w-full max-w-5xl flex-col gap-8 sm:flex-row sm:items-center sm:gap-10">
         <div className="sm:w-52 sm:shrink-0">
           <div
             className="[font-family:Georgia,serif] text-[34px] leading-none"
@@ -76,32 +86,7 @@ export default function ToolsSection() {
         </div>
         <div className="flex flex-1 flex-wrap items-center gap-3">
           {TOOLS.map((tool) => (
-            <span
-              key={tool.name}
-              className="group relative flex h-14 w-14 items-center justify-center rounded-xl transition-transform hover:-translate-y-1"
-              style={{
-                backgroundColor: light ? 'rgba(255,255,255,0.42)' : 'rgba(255,255,255,0.08)',
-                backdropFilter: 'blur(12px) saturate(180%)',
-                WebkitBackdropFilter: 'blur(12px) saturate(180%)',
-                border: `1px solid ${light ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.2)'}`,
-                boxShadow: light
-                  ? 'inset 0 1px 0 rgba(255,255,255,0.9), 0 8px 20px rgba(51,51,51,0.12)'
-                  : 'inset 0 1px 0 rgba(255,255,255,0.24), 0 8px 20px rgba(0,0,0,0.35)',
-              }}
-            >
-              <span
-                className="pointer-events-none absolute inset-0 rounded-xl"
-                style={{
-                  background: light
-                    ? 'linear-gradient(140deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.08) 48%, rgba(255,255,255,0) 100%)'
-                    : 'linear-gradient(140deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.04) 48%, rgba(255,255,255,0) 100%)',
-                }}
-              />
-              <img src={tool.src} alt={tool.name} className="relative h-8 w-8 object-contain" loading="lazy" />
-              <span className="pointer-events-none absolute -top-8 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#111111] px-2 py-1 text-[11px] leading-none text-[#ffffff] opacity-0 transition-opacity group-hover:opacity-100">
-                {tool.name}
-              </span>
-            </span>
+            <SkillTile key={tool.name} name={tool.name} src={tool.src} light={light} />
           ))}
         </div>
       </div>
