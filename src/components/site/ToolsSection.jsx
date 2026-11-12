@@ -26,16 +26,9 @@ function isLight(hex) {
   return (r * 299 + g * 587 + b * 114) / 1000 > 150;
 }
 
-function toRgba(hex, alpha) {
-  const value = hex.replace('#', '');
-  const [r, g, b] = [0, 2, 4].map((i) => parseInt(value.slice(i, i + 2), 16));
-  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-}
-
 export default function ToolsSection() {
   const [color, setColor] = useState(() => localStorage.getItem(STORAGE_KEY) || DEFAULT_COLOR);
   const light = isLight(color);
-  const paragraphColor = light ? '#5f5b55' : '#a8a39a';
 
   function updateColor(next) {
     setColor(next);
@@ -85,10 +78,26 @@ export default function ToolsSection() {
           {TOOLS.map((tool) => (
             <span
               key={tool.name}
-              className="group relative flex h-14 w-14 items-center justify-center rounded-xl border border-[rgba(51,51,51,0.06)] transition-transform hover:-translate-y-1"
-              style={{ backgroundColor: toRgba(paragraphColor, 0.4) }}
+              className="group relative flex h-14 w-14 items-center justify-center rounded-xl transition-transform hover:-translate-y-1"
+              style={{
+                backgroundColor: light ? 'rgba(255,255,255,0.42)' : 'rgba(255,255,255,0.08)',
+                backdropFilter: 'blur(12px) saturate(180%)',
+                WebkitBackdropFilter: 'blur(12px) saturate(180%)',
+                border: `1px solid ${light ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.2)'}`,
+                boxShadow: light
+                  ? 'inset 0 1px 0 rgba(255,255,255,0.9), 0 8px 20px rgba(51,51,51,0.12)'
+                  : 'inset 0 1px 0 rgba(255,255,255,0.24), 0 8px 20px rgba(0,0,0,0.35)',
+              }}
             >
-              <img src={tool.src} alt={tool.name} className="h-8 w-8 object-contain" loading="lazy" />
+              <span
+                className="pointer-events-none absolute inset-0 rounded-xl"
+                style={{
+                  background: light
+                    ? 'linear-gradient(140deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.08) 48%, rgba(255,255,255,0) 100%)'
+                    : 'linear-gradient(140deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.04) 48%, rgba(255,255,255,0) 100%)',
+                }}
+              />
+              <img src={tool.src} alt={tool.name} className="relative h-8 w-8 object-contain" loading="lazy" />
               <span className="pointer-events-none absolute -top-8 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#111111] px-2 py-1 text-[11px] leading-none text-[#ffffff] opacity-0 transition-opacity group-hover:opacity-100">
                 {tool.name}
               </span>
