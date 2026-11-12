@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 export default function WorkCard({ project, large = false, onOpen }) {
   return (
     <div className="h-full rounded-[20px] p-5 text-center shadow-[0_4px_8px_rgba(0,0,0,0.1)]">
@@ -23,12 +25,18 @@ export default function WorkCard({ project, large = false, onOpen }) {
           />
         ))}
       <div className="h2">{project.title}</div>
-      {project.url && (
-        <a href={project.url} target="_blank" rel="noreferrer noopener">
-          <button className="b1" type="button">
-            Explore
-          </button>
-        </a>
+      {project.embed_url ? (
+        <Link to={`/projects/preview/${project.id}`} className="b1 inline-block">
+          Explore
+        </Link>
+      ) : (
+        project.url && (
+          <a href={project.url} target="_blank" rel="noreferrer noopener">
+            <button className="b1" type="button">
+              Explore
+            </button>
+          </a>
+        )
       )}
     </div>
   );
