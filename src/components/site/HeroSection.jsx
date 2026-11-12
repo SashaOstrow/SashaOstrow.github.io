@@ -1,6 +1,18 @@
 const HERO_PHOTO =
   'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/df1d28fbb_sasha-hero.jpg';
 
+const ASSETS = 'https://sashaostrow.github.io';
+
+const PILL =
+  'inline-flex items-center rounded-full border border-white/30 bg-white/10 px-4 py-2 [font-family:Montserrat,sans-serif] text-[11px] uppercase tracking-[0.14em] text-[#eae6dd] transition-colors hover:bg-white/20';
+
+const HERO_LINKS = [
+  { label: 'About me', href: 'https://sashaostrow.github.io/about.html' },
+  { label: 'Resume', href: `${ASSETS}/public/SashaOstrow_Resume.pdf` },
+  { label: 'Email', href: 'mailto:sostrow@uoregon.edu' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sasha-ostrow/' },
+];
+
 export default function HeroSection() {
   return (
     <section className="relative isolate flex min-h-screen w-full items-end justify-start overflow-hidden px-5 py-8 sm:px-8 md:items-center md:py-16">
@@ -22,10 +34,21 @@ export default function HeroSection() {
           I'm Sasha Ostrow, a student at the University of Oregon majoring in advertising with a minor in
           computer information technology and business.
         </p>
-        <a
-          href="#projects"
-          className="mt-6 inline-flex items-center rounded-full border border-white/30 bg-white/10 px-5 py-2.5 [font-family:Montserrat,sans-serif] text-[11px] uppercase tracking-[0.14em] text-[#eae6dd] transition-colors hover:bg-white/20"
-        >
+        <div className="mt-6 flex flex-wrap items-center gap-2.5">
+          {HERO_LINKS.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target={link.href.startsWith('mailto:') ? undefined : '_blank'}
+              rel={link.href.startsWith('mailto:') ? undefined : 'noreferrer'}
+              className={PILL}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+
+        <a href="#projects" className={`${PILL} mt-3`}>
           View my projects
         </a>
       </div>
