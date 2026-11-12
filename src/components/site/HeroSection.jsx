@@ -4,10 +4,10 @@ const HERO_PHOTO =
 const ASSETS = 'https://sashaostrow.github.io';
 
 const PILL =
-  'inline-flex items-center rounded-full border border-white/30 bg-white/10 px-4 py-2 [font-family:Montserrat,sans-serif] text-[11px] uppercase tracking-[0.14em] text-[#eae6dd] transition-colors hover:bg-white/20';
+  'inline-flex items-center rounded-full border border-white/30 bg-white/10 px-4 py-2 [font-family:Montserrat,sans-serif] text-[11px] uppercase tracking-[0.14em] text-[#eae6dd] transition-colors hover:border-black hover:bg-black hover:text-white';
 
 const ICON =
-  'inline-flex h-[34px] w-[34px] items-center justify-center rounded-full border border-white/30 bg-white/10 text-[13px] leading-none text-[#eae6dd] transition-colors hover:bg-white/20';
+  'inline-flex h-[34px] w-[34px] items-center justify-center rounded-full border border-white/30 bg-white/10 text-[13px] leading-none text-[#eae6dd] transition-colors hover:border-black hover:bg-black hover:text-white';
 
 const ABOUT = 'https://sashaostrow.github.io/about.html';
 const RESUME = `${ASSETS}/public/SashaOstrow_Resume.pdf`;
