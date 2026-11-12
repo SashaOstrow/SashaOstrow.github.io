@@ -8,8 +8,11 @@ const TABS = [
 ];
 
 export default function WorkTabs({ projects }) {
-  const [active, setActive] = useState('illustration');
-  const items = projects.filter((project) => project.category === active);
+  const [active, setActive] = useState('design');
+  const items =
+    active === 'design'
+      ? projects
+      : projects.filter((project) => project.category === active);
 
   return (
     <section id="projects" className="w-full px-6 py-14">
@@ -39,9 +42,14 @@ export default function WorkTabs({ projects }) {
       {items.length === 0 ? (
         <div className="h3-extra mt-10">Nothing here yet.</div>
       ) : (
-        <div className="cards-container mt-10">
+        <div className="mt-10 flex snap-x snap-mandatory gap-8 overflow-x-auto px-2 pb-6">
           {items.map((project) => (
-            <WorkCard key={project.id} project={project} />
+            <div
+              key={project.id}
+              className="w-[85vw] shrink-0 snap-center sm:w-[520px]"
+            >
+              <WorkCard project={project} />
+            </div>
           ))}
         </div>
       )}
