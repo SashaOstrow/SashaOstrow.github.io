@@ -78,10 +78,12 @@ export default function ToolsSection() {
           {TOOLS.map((tool) => (
             <span
               key={tool.name}
-              title={tool.name}
-              className="flex h-14 w-14 items-center justify-center rounded-xl border border-[rgba(51,51,51,0.06)] bg-[#eae6dd] transition-transform hover:-translate-y-1"
+              className="group relative flex h-14 w-14 items-center justify-center rounded-xl border border-[rgba(51,51,51,0.06)] bg-[rgba(234,230,221,0.4)] transition-transform hover:-translate-y-1"
             >
               <img src={tool.src} alt={tool.name} className="h-8 w-8 object-contain" loading="lazy" />
+              <span className="pointer-events-none absolute -top-8 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#111111] px-2 py-1 text-[11px] leading-none text-[#ffffff] opacity-0 transition-opacity group-hover:opacity-100">
+                {tool.name}
+              </span>
             </span>
           ))}
         </div>
