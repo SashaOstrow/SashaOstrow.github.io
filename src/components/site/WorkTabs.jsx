@@ -11,8 +11,12 @@ const TABS = [
 
 export default function WorkTabs({ projects }) {
   const [active, setActive] = useState('design');
-  const [preview, setPreview] = useState(null);
+  const [previewIndex, setPreviewIndex] = useState(null);
   const items = projects.filter((project) => project.category === active);
+
+  function step(delta) {
+    setPreviewIndex((current) => (current + delta + items.length) % items.length);
+  }
 
   return (
     <section id="projects" className="w-full px-6 py-14">
@@ -45,18 +49,23 @@ export default function WorkTabs({ projects }) {
         <WorkGrid projects={items} />
       ) : (
         <div className="mt-10 flex snap-x snap-mandatory gap-8 overflow-x-auto px-2 pb-6">
-          {items.map((project) => (
+          {items.map((project, i) => (
             <div
               key={project.id}
               className="w-[85vw] shrink-0 snap-center sm:w-[520px]"
             >
-              <WorkCard project={project} onOpen={() => setPreview(project)} />
+              <WorkCard project={project} onOpen={() => setPreviewIndex(i)} />
             </div>
           ))}
         </div>
       )}
 
-      <ImageLightbox project={preview} onClose={() => setPreview(null)} />
+      <ImageLightbox
+        projects={items}
+        index={previewIndex}
+        onIndexChange={step}
+        onClose={() => setPreviewIndex(null)}
+      />
     </section>
   );
 }
