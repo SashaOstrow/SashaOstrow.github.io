@@ -3,8 +3,12 @@ const HERO_PHOTO =
 
 const ASSETS = 'https://sashaostrow.github.io';
 
-const PILL =
-  'inline-flex items-center rounded-full border border-white/30 bg-white/10 px-4 py-2 [font-family:Montserrat,sans-serif] text-[11px] uppercase tracking-[0.14em] text-[#eae6dd] transition-colors hover:border-black hover:bg-black hover:text-white';
+const PILL_BASE =
+  'inline-flex items-center rounded-full border border-white/30 px-4 py-2 [font-family:Montserrat,sans-serif] text-[11px] uppercase tracking-[0.14em] text-[#eae6dd] backdrop-blur-md transition-colors hover:border-black hover:bg-black hover:text-white';
+
+const PILL = `${PILL_BASE} bg-white/10`;
+
+const GREEN_PILL = `${PILL_BASE} bg-[rgba(24,89,76,0.9)]`;
 
 const ICON =
   'inline-flex h-[34px] w-[34px] items-center justify-center rounded-full border border-white/30 bg-white/10 text-[13px] leading-none text-[#eae6dd] transition-colors hover:border-black hover:bg-black hover:text-white';
@@ -38,7 +42,7 @@ export default function HeroSection() {
         <div className="mt-6 grid w-fit grid-cols-[auto_auto_auto] items-center gap-2.5">
           <a
             href="#projects"
-            className={`${PILL} col-span-2 col-start-1 row-start-1 justify-center`}
+            className={`${GREEN_PILL} col-span-2 col-start-1 row-start-1 justify-center`}
           >
             View my projects
           </a>
