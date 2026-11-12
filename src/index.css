@@ -34,6 +34,7 @@
     --font-heading: 'Arimo', Arial, system-ui, sans-serif;
     --font-body: 'Inter', system-ui, -apple-system, sans-serif;
     --font-display: 'Arimo', Arial, system-ui, sans-serif;
+    --font-serif: Georgia, serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     --sidebar-background: 0 0% 9%;
     --sidebar-foreground: 0 0% 85%;

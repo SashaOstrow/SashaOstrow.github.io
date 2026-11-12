@@ -32,7 +32,7 @@ export default function UShare() {
           <div role="status" className="flex min-h-72 items-center justify-center"><Loader2 className="h-6 w-6 animate-spin" /><span className="sr-only">Loading u-share</span></div>
         ) : project ? (
           <>
-            <h1 className="mb-8 font-heading text-4xl font-semibold sm:text-5xl">{project.title}</h1>
+            <h1 className="mb-8 font-serif text-4xl font-semibold sm:text-5xl">{project.title}</h1>
             <CanvaSlideshow title={project.title} />
           </>
         ) : <h1 className="font-heading text-3xl">Project not found</h1>}
