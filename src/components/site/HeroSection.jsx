@@ -1,3 +1,5 @@
+import { ArrowDown } from 'lucide-react';
+
 const HERO_PHOTO =
   'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/df1d28fbb_sasha-hero.jpg';
 
@@ -29,6 +31,17 @@ export default function HeroSection() {
           View my projects
         </a>
       </div>
+
+      <a
+        href="#programs"
+        aria-label="Scroll down"
+        className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-[#eae6dd]/75 transition-colors hover:text-[#eae6dd] md:flex"
+      >
+        <span className="[font-family:Montserrat,sans-serif] text-[10px] uppercase tracking-[0.3em]">
+          scroll
+        </span>
+        <ArrowDown className="scroll-cue h-4 w-4" strokeWidth={1.5} />
+      </a>
     </section>
   );
 }
