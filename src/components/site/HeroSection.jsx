@@ -1,0 +1,34 @@
+const HERO_PHOTO =
+  'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/df1d28fbb_sasha-hero.jpg';
+
+export default function HeroSection() {
+  return (
+    <section className="relative isolate flex min-h-screen w-full items-end justify-center overflow-hidden px-5 py-8 sm:px-8 md:items-center md:justify-end md:py-16">
+      <img
+        src={HERO_PHOTO}
+        alt="Sasha Ostrow standing in front of dinosaur skeletons at a museum"
+        className="absolute inset-0 -z-10 h-full w-full object-cover [object-position:44%_28%]"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#111111]/80 via-[#111111]/25 to-[#111111]/10 md:bg-gradient-to-l md:from-[#111111]/80 md:via-[#111111]/20 md:to-[#111111]/0" />
+
+      <div className="liquid-glass w-full max-w-md rounded-[26px] p-7 sm:p-9 md:mr-2 lg:mr-12">
+        <h1 className="[font-family:Georgia,serif] text-[42px] leading-[0.95] text-[#eae6dd] sm:text-[56px]">
+          Sasha Ostrow
+        </h1>
+        <p className="mt-4 [font-family:Montserrat,sans-serif] text-[16px] leading-relaxed text-[#d2d6a2]">
+          Welcome to my portfolio!
+        </p>
+        <p className="mt-3 [font-family:Montserrat,sans-serif] text-[14px] leading-relaxed text-[#eae6dd]/85">
+          I'm Sasha Ostrow, a student at the University of Oregon majoring in advertising with a minor in
+          computer information technology and business.
+        </p>
+        <a
+          href="#projects"
+          className="mt-6 inline-flex items-center rounded-full border border-white/30 bg-white/10 px-5 py-2.5 [font-family:Montserrat,sans-serif] text-[11px] uppercase tracking-[0.14em] text-[#eae6dd] transition-colors hover:bg-white/20"
+        >
+          View my projects
+        </a>
+      </div>
+    </section>
+  );
+}

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import useSiteStyles from '@/hooks/useSiteStyles';
 import SiteNavbar from '@/components/site/SiteNavbar';
+import HeroSection from '@/components/site/HeroSection';
 import SiteFooter from '@/components/site/SiteFooter';
 import ToolsSection from '@/components/site/ToolsSection';
 import WorkTabs from '@/components/site/WorkTabs';
@@ -19,18 +20,7 @@ export default function Home() {
       <SiteNavbar />
 
       <main>
-        <div className="h1">Sasha Ostrow</div>
-        <summary className="slideshow-toggle">
-          <a href="#projects" className="jump-button">
-            View My Projects
-          </a>
-        </summary>
-        <div className="h2">Welcome to my profolio!</div>
-        <div className="h2">
-          I'm Sasha Ostrow, a student at the University of Oregon majoring in advertising and a minor in
-          computer information technology and business.
-        </div>
-        <img src="https://sashaostrow.github.io/public/SO_GIF.gif" alt="Gif logo" />
+        <HeroSection />
       </main>
 
       <ToolsSection />
