@@ -15,12 +15,12 @@ export default function ToolsSection() {
   return (
     <section
       id="programs"
-      className="w-full border-y-[3px] border-white bg-[#fdfdfb] px-6 py-12"
+      className="w-full border-y border-[rgba(255,255,255,0.16)] bg-[#1a1a1a] px-6 py-12"
     >
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 sm:flex-row sm:items-center sm:gap-10">
         <div className="sm:w-52 sm:shrink-0">
-          <div className="[font-family:Georgia,serif] text-[34px] leading-none text-[#333333]">Skills</div>
-          <p className="mt-3 text-[13px] leading-relaxed text-[#777777]">
+          <div className="[font-family:Georgia,serif] text-[34px] leading-none text-[#eae6dd]">Skills</div>
+          <p className="mt-3 text-[13px] leading-relaxed text-[#a8a39a]">
             The programs I design, edit and build with.
           </p>
         </div>
