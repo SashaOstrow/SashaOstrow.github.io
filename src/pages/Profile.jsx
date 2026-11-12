@@ -6,7 +6,7 @@ import ProfileHero from '@/components/profile/ProfileHero';
 import StatsStrip from '@/components/profile/StatsStrip';
 import SkillsSection from '@/components/profile/SkillsSection';
 import ExperienceSection from '@/components/profile/ExperienceSection';
-import ProjectsSection from '@/components/profile/ProjectsSection';
+import WorkSections from '@/components/profile/WorkSections';
 import GithubReposSection from '@/components/profile/GithubReposSection';
 import ContactSection from '@/components/profile/ContactSection';
 import StartProfile from '@/components/profile/StartProfile';
@@ -96,7 +96,7 @@ export default function Profile() {
       <StatsStrip stats={buildStats(profile, projects.length)} />
       <SkillsSection profile={profile} />
       <ExperienceSection items={experiences} />
-      <ProjectsSection projects={projects} />
+      <WorkSections projects={projects} />
       <GithubReposSection username={profile.github_username} repos={repos} loading={reposLoading} />
       <ContactSection profile={profile} />
     </div>

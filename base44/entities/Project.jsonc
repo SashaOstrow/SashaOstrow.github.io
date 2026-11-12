@@ -19,6 +19,21 @@
     },
     "year": {
       "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "description": "Which work section the piece belongs to",
+      "enum": [
+        "illustration",
+        "ui_ux",
+        "design"
+      ],
+      "enumColors": [
+        "purple",
+        "blue",
+        "green"
+      ],
+      "default": "design"
     }
   },
   "required": [

@@ -88,6 +88,19 @@ export default function RecordListEditor({ entityName, fields, items, onChange, 
                 placeholder={field.placeholder}
                 className="mt-2 border-border bg-background text-sm"
               />
+            ) : field.type === 'select' ? (
+              <select
+                id={`${idPrefix}-${field.key}`}
+                value={fieldValue(draft, field)}
+                onChange={(event) => onChangeField(field.key, event.target.value)}
+                className="mt-2 h-9 w-full rounded-md border border-border bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              >
+                {field.options.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
             ) : (
               <Input
                 id={`${idPrefix}-${field.key}`}

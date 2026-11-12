@@ -31,6 +31,16 @@ const EXPERIENCE_FIELDS = [
 
 const PROJECT_FIELDS = [
   { key: 'title', label: 'Project name' },
+  {
+    key: 'category',
+    label: 'Section',
+    type: 'select',
+    options: [
+      { value: 'illustration', label: 'Illustration' },
+      { value: 'ui_ux', label: 'UI/UX' },
+      { value: 'design', label: 'Design' },
+    ],
+  },
   { key: 'year', label: 'Year', placeholder: '2025' },
   { key: 'url', label: 'Link' },
   { key: 'tags', label: 'Tags (comma separated)', type: 'tags', placeholder: 'React, Design systems' },
@@ -38,7 +48,7 @@ const PROJECT_FIELDS = [
 ];
 
 const EMPTY_EXPERIENCE = { role: '', company: '', period: '', location: '', description: '' };
-const EMPTY_PROJECT = { title: '', year: '', url: '', tags: '', description: '' };
+const EMPTY_PROJECT = { title: '', category: 'design', year: '', url: '', tags: '', description: '' };
 
 export default function EditProfile() {
   const navigate = useNavigate();
