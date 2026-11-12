@@ -6,12 +6,10 @@ const ASSETS = 'https://sashaostrow.github.io';
 const PILL =
   'inline-flex items-center rounded-full border border-white/30 bg-white/10 px-4 py-2 [font-family:Montserrat,sans-serif] text-[11px] uppercase tracking-[0.14em] text-[#eae6dd] transition-colors hover:bg-white/20';
 
-const HERO_LINKS = [
-  { label: 'About me', href: 'https://sashaostrow.github.io/about.html' },
-  { label: 'Resume', href: `${ASSETS}/public/SashaOstrow_Resume.pdf` },
-  { label: 'Email', href: 'mailto:sostrow@uoregon.edu' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sasha-ostrow/' },
-];
+const ABOUT = 'https://sashaostrow.github.io/about.html';
+const RESUME = `${ASSETS}/public/SashaOstrow_Resume.pdf`;
+const EMAIL = 'mailto:sostrow@uoregon.edu';
+const LINKEDIN = 'https://www.linkedin.com/in/sasha-ostrow/';
 
 export default function HeroSection() {
   return (
@@ -34,23 +32,26 @@ export default function HeroSection() {
           I'm Sasha Ostrow, a student at the University of Oregon majoring in advertising with a minor in
           computer information technology and business.
         </p>
-        <div className="mt-6 flex flex-wrap items-center gap-2.5">
-          {HERO_LINKS.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target={link.href.startsWith('mailto:') ? undefined : '_blank'}
-              rel={link.href.startsWith('mailto:') ? undefined : 'noreferrer'}
-              className={PILL}
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-
-        <a href="#projects" className={`${PILL} mt-3`}>
+        <a href="#projects" className={`${PILL} mt-6`}>
           View my projects
         </a>
+
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <a className="b1 !px-7 !py-3" href={ABOUT} target="_blank" rel="noreferrer">
+            About me
+          </a>
+          <a className="b1 !px-7 !py-3" href={RESUME} target="_blank" rel="noreferrer">
+            Resume
+          </a>
+          <div className="social-buttons !p-0">
+            <a className="icon-button" href={EMAIL} aria-label="Email me">
+              <i className="fas fa-envelope"></i>
+            </a>
+            <a className="icon-button" href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <i className="fab fa-linkedin-in"></i>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );
