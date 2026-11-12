@@ -4,8 +4,10 @@ import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import CanvaSlideshow from '@/components/site/CanvaSlideshow';
+import useSiteStyles from '@/hooks/useSiteStyles';
 
 export default function UShare() {
+  useSiteStyles();
   const { data: project, isPending, error } = useQuery({
     queryKey: ['project', 'u-share'],
     queryFn: async () => {
@@ -25,14 +27,14 @@ export default function UShare() {
 
   if (error) throw error;
   return (
-    <main className="min-h-screen bg-background px-6 py-8 text-foreground sm:px-10 sm:py-12">
+    <main className="u-share-page min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-6xl">
         <Link to="/#projects" className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" />Back to Design</Link>
         {isPending ? (
           <div role="status" className="flex min-h-72 items-center justify-center"><Loader2 className="h-6 w-6 animate-spin" /><span className="sr-only">Loading u-share</span></div>
         ) : project ? (
           <>
-            <h1 className="mb-8 font-serif text-4xl font-semibold sm:text-5xl">{project.title}</h1>
+            <h1 className="h1-small mb-8 font-normal !text-left !text-foreground">{project.title}</h1>
             <CanvaSlideshow title={project.title} />
           </>
         ) : <h1 className="font-heading text-3xl">Project not found</h1>}
