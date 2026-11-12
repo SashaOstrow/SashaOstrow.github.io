@@ -1,9 +1,12 @@
-export default function WorkCard({ project, large = false }) {
+export default function WorkCard({ project, large = false, onOpen }) {
   return (
     <div className="h-full rounded-[20px] p-5 text-center shadow-[0_4px_8px_rgba(0,0,0,0.1)]">
       {project.image &&
         (large ? (
-          <div className="aspect-[4/3] w-full overflow-hidden rounded-[10px]">
+          <div
+            className="aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-[10px]"
+            onClick={onOpen}
+          >
             <img
               src={project.image}
               alt={project.title}
@@ -14,6 +17,8 @@ export default function WorkCard({ project, large = false }) {
           <img
             src={project.image}
             alt={project.title}
+            onClick={onOpen}
+            className={onOpen ? 'cursor-zoom-in' : undefined}
             style={{ width: '100%', height: 'auto', margin: 0, borderRadius: '10px' }}
           />
         ))}

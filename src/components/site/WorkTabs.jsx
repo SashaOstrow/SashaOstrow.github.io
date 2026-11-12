@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import WorkCard from '@/components/site/WorkCard';
 import WorkGrid from '@/components/site/WorkGrid';
+import ImageLightbox from '@/components/site/ImageLightbox';
 
 const TABS = [
   { key: 'illustration', label: 'Illustration' },
@@ -10,6 +11,7 @@ const TABS = [
 
 export default function WorkTabs({ projects }) {
   const [active, setActive] = useState('design');
+  const [preview, setPreview] = useState(null);
   const items = projects.filter((project) => project.category === active);
 
   return (
@@ -48,11 +50,13 @@ export default function WorkTabs({ projects }) {
               key={project.id}
               className="w-[85vw] shrink-0 snap-center sm:w-[520px]"
             >
-              <WorkCard project={project} />
+              <WorkCard project={project} onOpen={() => setPreview(project)} />
             </div>
           ))}
         </div>
       )}
+
+      <ImageLightbox project={preview} onClose={() => setPreview(null)} />
     </section>
   );
 }
