@@ -3,14 +3,8 @@ import { base44 } from '@/api/base44Client';
 import useSiteStyles from '@/hooks/useSiteStyles';
 import SiteNavbar from '@/components/site/SiteNavbar';
 import SiteFooter from '@/components/site/SiteFooter';
-import WorkCard from '@/components/site/WorkCard';
 import ToolsSection from '@/components/site/ToolsSection';
-
-const SECTIONS = [
-  { key: 'illustration', label: 'Illustration' },
-  { key: 'ui_ux', label: 'UI/UX' },
-  { key: 'design', label: 'Design' },
-];
+import WorkTabs from '@/components/site/WorkTabs';
 
 export default function Home() {
   useSiteStyles();
@@ -19,16 +13,6 @@ export default function Home() {
   useEffect(() => {
     base44.entities.Project.filter({}, { limit: 100 }).then(({ items }) => setProjects(items));
   }, []);
-
-  const sections = SECTIONS.map((section) => ({
-    ...section,
-    items: projects.filter((project) => project.category === section.key),
-  }));
-
-  const unsorted = projects.filter(
-    (project) => !SECTIONS.some((section) => section.key === project.category),
-  );
-  if (unsorted.length) sections.push({ key: 'other', label: 'Other work', items: unsorted });
 
   return (
     <div>
@@ -51,22 +35,7 @@ export default function Home() {
 
       <ToolsSection />
 
-      <section id="projects">
-        {sections.map((section) => (
-          <div key={section.key}>
-            <div className="h1">{section.label}</div>
-            {section.items.length === 0 ? (
-              <div className="h3-extra">Nothing here yet.</div>
-            ) : (
-              <div className="cards-container">
-                {section.items.map((project) => (
-                  <WorkCard key={project.id} project={project} />
-                ))}
-              </div>
-            )}
-          </div>
-        ))}
-      </section>
+      <WorkTabs projects={projects} />
 
       <SiteFooter />
     </div>
