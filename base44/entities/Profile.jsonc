@@ -1,0 +1,121 @@
+{
+  "name": "Profile",
+  "type": "object",
+  "properties": {
+    "display_name": {
+      "type": "string",
+      "description": "Name shown as the profile headline"
+    },
+    "headline": {
+      "type": "string",
+      "description": "One-line description of the work, e.g. 'Design engineer: systems, interfaces, front of stack'"
+    },
+    "bio": {
+      "type": "string",
+      "description": "Short paragraph introducing the developer"
+    },
+    "location": {
+      "type": "string"
+    },
+    "availability": {
+      "type": "string",
+      "description": "Status pill, e.g. 'Open to new work'"
+    },
+    "company": {
+      "type": "string"
+    },
+    "years_experience": {
+      "type": "number"
+    },
+    "email": {
+      "type": "string"
+    },
+    "website": {
+      "type": "string"
+    },
+    "github_username": {
+      "type": "string"
+    },
+    "github_public_repos": {
+      "type": "number"
+    },
+    "linkedin_url": {
+      "type": "string"
+    },
+    "twitter_url": {
+      "type": "string"
+    },
+    "photo_url": {
+      "type": "string",
+      "description": "Large photo in the profile hero"
+    },
+    "avatar_url": {
+      "type": "string"
+    },
+    "design_skills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "engineering_skills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "foundations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "github_synced_at": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "display_name"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
