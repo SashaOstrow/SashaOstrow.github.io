@@ -2,16 +2,16 @@ import { useState } from 'react';
 import SkillTile from '@/components/site/SkillTile';
 
 const TOOLS = [
-  { name: 'Adobe Illustrator', src: 'https://api.iconify.design/logos/adobe-illustrator.svg' },
-  { name: 'Adobe InDesign', src: 'https://api.iconify.design/logos/adobe-indesign.svg' },
-  { name: 'Adobe After Effects', src: 'https://api.iconify.design/logos/adobe-after-effects.svg' },
-  { name: 'Adobe Premiere Pro', src: 'https://api.iconify.design/logos/adobe-premiere.svg' },
-  { name: 'Figma', src: 'https://api.iconify.design/logos/figma.svg' },
-  { name: 'Canva', src: 'https://api.iconify.design/simple-icons/canva.svg?color=%2300C4CC' },
-  { name: 'CapCut', src: 'https://api.iconify.design/arcticons/capcut.svg?color=%23111111' },
-  { name: 'Blender', src: 'https://api.iconify.design/logos/blender.svg' },
-  { name: 'WordPress', src: 'https://api.iconify.design/logos/wordpress-icon.svg' },
-  { name: 'GitHub', src: 'https://api.iconify.design/logos/github-icon.svg' },
+  { name: 'Adobe Illustrator', src: 'https://api.iconify.design/simple-icons/adobeillustrator.svg' },
+  { name: 'Adobe InDesign', src: 'https://api.iconify.design/simple-icons/adobeindesign.svg' },
+  { name: 'Adobe After Effects', src: 'https://api.iconify.design/simple-icons/adobeaftereffects.svg' },
+  { name: 'Adobe Premiere Pro', src: 'https://api.iconify.design/simple-icons/adobepremierepro.svg' },
+  { name: 'Figma', src: 'https://api.iconify.design/simple-icons/figma.svg' },
+  { name: 'Canva', src: 'https://api.iconify.design/simple-icons/canva.svg' },
+  { name: 'CapCut', src: 'https://api.iconify.design/arcticons/capcut.svg' },
+  { name: 'Blender', src: 'https://api.iconify.design/simple-icons/blender.svg' },
+  { name: 'WordPress', src: 'https://api.iconify.design/simple-icons/wordpress.svg' },
+  { name: 'GitHub', src: 'https://api.iconify.design/simple-icons/github.svg' },
   {
     name: 'Base44',
     src: 'https://media.base44.com/images/public/marketing-site-assets/branded/favicon-branded-v2.png',
