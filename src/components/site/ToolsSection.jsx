@@ -1,27 +1,28 @@
 const TOOLS = [
-  'Adobe Illustrator',
-  'Adobe InDesign',
-  'Adobe After Effects',
-  'Adobe Premiere Pro',
-  'Figma',
-  'Canva',
-  'CapCut',
-  'Blender',
-  'WordPress',
-  'GitHub',
+  { name: 'Adobe Illustrator', src: 'https://api.iconify.design/logos/adobe-illustrator.svg' },
+  { name: 'Adobe InDesign', src: 'https://api.iconify.design/logos/adobe-indesign.svg' },
+  { name: 'Adobe After Effects', src: 'https://api.iconify.design/logos/adobe-after-effects.svg' },
+  { name: 'Adobe Premiere Pro', src: 'https://api.iconify.design/logos/adobe-premiere.svg' },
+  { name: 'Figma', src: 'https://api.iconify.design/logos/figma.svg' },
+  { name: 'Canva', src: 'https://api.iconify.design/simple-icons/canva.svg?color=%2300C4CC' },
+  { name: 'CapCut', src: 'https://api.iconify.design/arcticons/capcut.svg?color=%23111111' },
+  { name: 'Blender', src: 'https://api.iconify.design/logos/blender.svg' },
+  { name: 'WordPress', src: 'https://api.iconify.design/logos/wordpress-icon.svg' },
+  { name: 'GitHub', src: 'https://api.iconify.design/logos/github-icon.svg' },
 ];
 
 export default function ToolsSection() {
   return (
     <section id="programs">
-      <div className="h1">Programs I use</div>
-      <div className="flex flex-wrap justify-center gap-3 px-6 pb-16">
+      <div className="h1">Skills</div>
+      <div className="flex flex-wrap items-center justify-center gap-4 px-6 pb-16">
         {TOOLS.map((tool) => (
           <span
-            key={tool}
-            className="rounded-full border border-[#eae6dd]/25 bg-[#18594c]/35 px-5 py-2 font-['Montserrat'] text-[13px] text-[#eae6dd] transition-colors hover:border-[#eae6dd]/60 hover:bg-[#18594c]/60"
+            key={tool.name}
+            title={tool.name}
+            className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#eae6dd] shadow-md transition-transform hover:-translate-y-1"
           >
-            {tool}
+            <img src={tool.src} alt={tool.name} className="h-9 w-9 object-contain" loading="lazy" />
           </span>
         ))}
       </div>
