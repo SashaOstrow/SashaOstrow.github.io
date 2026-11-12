@@ -1,4 +1,4 @@
-export default function WorkCard({ project, large = false, onOpen }) {
+export default function WorkCard({ project, large = false, onOpen, onView }) {
   return (
     <div className="h-full rounded-[20px] p-5 text-center shadow-[0_4px_8px_rgba(0,0,0,0.1)]">
       {project.image &&
@@ -23,6 +23,11 @@ export default function WorkCard({ project, large = false, onOpen }) {
           />
         ))}
       <div className="h2">{project.title}</div>
+      {onView && (
+        <button className="b1" type="button" onClick={onView}>
+          View
+        </button>
+      )}
       {project.url && (
         <a href={project.url} target="_blank" rel="noreferrer noopener">
           <button className="b1" type="button">
