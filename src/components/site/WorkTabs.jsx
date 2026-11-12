@@ -9,10 +9,7 @@ const TABS = [
 
 export default function WorkTabs({ projects }) {
   const [active, setActive] = useState('design');
-  const items =
-    active === 'design'
-      ? projects
-      : projects.filter((project) => project.category === active);
+  const items = projects.filter((project) => project.category === active);
 
   return (
     <section id="projects" className="w-full px-6 py-14">
