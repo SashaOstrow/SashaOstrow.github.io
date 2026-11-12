@@ -40,18 +40,9 @@ export default function ToolsSection() {
     <section
       id="programs"
       style={{ backgroundColor: color }}
-      className="relative w-full overflow-hidden border-y border-[rgba(255,255,255,0.16)] px-6 py-12"
+      className="w-full border-y border-[rgba(255,255,255,0.16)] px-6 py-12"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage: light
-            ? 'radial-gradient(34% 50% at 18% 10%, rgba(51,51,51,0.10) 0%, rgba(51,51,51,0) 70%), radial-gradient(30% 46% at 80% 88%, rgba(51,51,51,0.08) 0%, rgba(51,51,51,0) 70%), radial-gradient(26% 42% at 52% 46%, rgba(51,51,51,0.05) 0%, rgba(51,51,51,0) 72%)'
-            : 'radial-gradient(34% 50% at 18% 10%, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 70%), radial-gradient(30% 46% at 80% 88%, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 70%), radial-gradient(26% 42% at 52% 46%, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0) 72%)',
-        }}
-      />
-      <div className="relative mx-auto flex w-full max-w-5xl flex-col gap-8 sm:flex-row sm:items-center sm:gap-10">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 sm:flex-row sm:items-center sm:gap-10">
         <div className="sm:w-52 sm:shrink-0">
           <div
             className="[font-family:Georgia,serif] text-[34px] leading-none"
