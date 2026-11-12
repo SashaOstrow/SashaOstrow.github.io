@@ -27,7 +27,7 @@ export default function UShare() {
 
   if (error) throw error;
   return (
-    <main className="u-share-page min-h-screen bg-background text-foreground">
+    <main className="u-share-page min-h-screen text-foreground">
       <div className="mx-auto max-w-6xl">
         <Link to="/#projects" className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" />Back to Design</Link>
         {isPending ? (
