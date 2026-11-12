@@ -11,6 +11,10 @@ const TOOLS = [
   { name: 'Blender', src: 'https://api.iconify.design/logos/blender.svg' },
   { name: 'WordPress', src: 'https://api.iconify.design/logos/wordpress-icon.svg' },
   { name: 'GitHub', src: 'https://api.iconify.design/logos/github-icon.svg' },
+  {
+    name: 'Base44',
+    src: 'https://media.base44.com/images/public/marketing-site-assets/branded/favicon-branded-v2.png',
+  },
 ];
 
 const STORAGE_KEY = 'skills_section_color';
