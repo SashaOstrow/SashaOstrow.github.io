@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
-import ProjectSlideshow from '@/components/site/ProjectSlideshow';
+import CanvaSlideshow from '@/components/site/CanvaSlideshow';
 
 export default function UShare() {
   const { data: project, isPending, error } = useQuery({
@@ -33,7 +33,7 @@ export default function UShare() {
         ) : project ? (
           <>
             <h1 className="mb-8 font-heading text-4xl font-semibold sm:text-5xl">{project.title}</h1>
-            <ProjectSlideshow images={project.slideshow_images ?? []} title={project.title} />
+            <CanvaSlideshow title={project.title} />
           </>
         ) : <h1 className="font-heading text-3xl">Project not found</h1>}
       </div>
