@@ -26,9 +26,16 @@ function isLight(hex) {
   return (r * 299 + g * 587 + b * 114) / 1000 > 150;
 }
 
+function toRgba(hex, alpha) {
+  const value = hex.replace('#', '');
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(value.slice(i, i + 2), 16));
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
 export default function ToolsSection() {
   const [color, setColor] = useState(() => localStorage.getItem(STORAGE_KEY) || DEFAULT_COLOR);
   const light = isLight(color);
+  const paragraphColor = light ? '#5f5b55' : '#a8a39a';
 
   function updateColor(next) {
     setColor(next);
@@ -78,7 +85,8 @@ export default function ToolsSection() {
           {TOOLS.map((tool) => (
             <span
               key={tool.name}
-              className="group relative flex h-14 w-14 items-center justify-center rounded-xl border border-[rgba(51,51,51,0.06)] bg-[rgba(234,230,221,0.4)] transition-transform hover:-translate-y-1"
+              className="group relative flex h-14 w-14 items-center justify-center rounded-xl border border-[rgba(51,51,51,0.06)] transition-transform hover:-translate-y-1"
+              style={{ backgroundColor: toRgba(paragraphColor, 0.4) }}
             >
               <img src={tool.src} alt={tool.name} className="h-8 w-8 object-contain" loading="lazy" />
               <span className="pointer-events-none absolute -top-8 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#111111] px-2 py-1 text-[11px] leading-none text-[#ffffff] opacity-0 transition-opacity group-hover:opacity-100">
