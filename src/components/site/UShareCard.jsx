@@ -13,7 +13,7 @@ export default function UShareCard({ project }) {
           </div>
         )}
       </div>
-      <div className="h2">{project.title}</div>
+      <div className="h2 [font-family:Georgia,serif]">{project.title}</div>
       <Link to="/projects/u-share" className="b1 inline-block">Explore</Link>
     </div>
   );
