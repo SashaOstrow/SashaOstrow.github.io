@@ -35,12 +35,12 @@ export default function HeroSection() {
       <a
         href="#programs"
         aria-label="Scroll down"
-        className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-[#eae6dd]/75 transition-colors hover:text-[#eae6dd] md:flex"
+        className="liquid-glass absolute bottom-7 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 rounded-full bg-[#111111]/45 px-5 py-3.5 text-[#f4f1ea] shadow-lg backdrop-blur-md transition-colors hover:text-white md:flex"
       >
-        <span className="[font-family:Montserrat,sans-serif] text-[10px] uppercase tracking-[0.3em]">
+        <span className="[font-family:Montserrat,sans-serif] text-[11px] font-medium uppercase tracking-[0.3em]">
           scroll
         </span>
-        <ArrowDown className="scroll-cue h-4 w-4" strokeWidth={1.5} />
+        <ArrowDown className="scroll-cue h-6 w-6" strokeWidth={2} />
       </a>
     </section>
   );
