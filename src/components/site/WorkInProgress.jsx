@@ -11,7 +11,7 @@ export default function WorkInProgress() {
         <Image
           src={PROGRESS_IMAGE}
           alt="Pixel art of the Greenhill Humane Society build in progress"
-          className="block aspect-video w-full invert"
+          className="block aspect-video w-full mix-blend-screen"
           originWidth={1280}
           originHeight={720}
           fittingType="fit"
@@ -24,7 +24,7 @@ export default function WorkInProgress() {
           {[0, 1, 2].map((i) => (
             <span
               key={i}
-              className="animate-pixel-bounce bg-[#111111]"
+              className="animate-pixel-bounce bg-foreground"
               style={{ width: '8.5%', aspectRatio: '1', animationDelay: `${i * 0.15}s` }}
             />
           ))}
