@@ -28,9 +28,9 @@ export default function ProjectPreview() {
 
   return (
     <>
-      <main className="min-h-screen bg-background px-4 py-8 text-foreground sm:px-10 sm:py-12">
+      <main className="min-h-screen bg-white px-4 py-8 text-[#111111] sm:px-10 sm:py-12">
         <div className="mx-auto max-w-6xl">
-          <Link to="/#projects" className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+          <Link to="/#projects" className="mb-8 inline-flex items-center gap-2 text-sm text-[#737373] hover:text-[#111111]">
             <ArrowLeft className="h-4 w-4" />Back to UI/UX
           </Link>
 
@@ -50,7 +50,7 @@ export default function ProjectPreview() {
                     href={project.embed_url}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="inline-flex items-center gap-2 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                    className="inline-flex items-center gap-2 text-sm text-[#737373] underline-offset-4 hover:text-[#111111] hover:underline"
                   >
                     Open live app<ExternalLink className="h-4 w-4" />
                   </a>
@@ -58,11 +58,11 @@ export default function ProjectPreview() {
               </div>
 
               {project.description && (
-                <p className="mb-8 max-w-2xl text-muted-foreground">{project.description}</p>
+                <p className="mb-8 max-w-2xl text-[#555555]">{project.description}</p>
               )}
 
               {project.embed_url ? (
-                <div className="overflow-hidden rounded-[10px] border border-border bg-card">
+                <div className="overflow-hidden rounded-[10px] border border-[#dadada] bg-white">
                   <iframe
                     src={project.embed_url}
                     title={project.title}
@@ -72,7 +72,7 @@ export default function ProjectPreview() {
                   />
                 </div>
               ) : (
-                <p className="text-muted-foreground">No live preview for this project yet.</p>
+                <p className="text-[#737373]">No live preview for this project yet.</p>
               )}
 
               {project.title === 'Greenhill Humane Society' && <WorkInProgress />}

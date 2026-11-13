@@ -5,13 +5,13 @@ const PROGRESS_IMAGE =
 
 export default function WorkInProgress() {
   return (
-    <section className="mt-12 bg-background pt-10">
+    <section className="mt-12 pt-10">
       <h2 className="sr-only">Working progress</h2>
       <div className="relative mx-auto w-full max-w-3xl">
         <Image
           src={PROGRESS_IMAGE}
           alt="Pixel art of the Greenhill Humane Society build in progress"
-          className="block aspect-video w-full"
+          className="block aspect-video w-full invert"
           originWidth={1280}
           originHeight={720}
           fittingType="fit"
@@ -24,7 +24,7 @@ export default function WorkInProgress() {
           {[0, 1, 2].map((i) => (
             <span
               key={i}
-              className="animate-pixel-bounce bg-foreground"
+              className="animate-pixel-bounce bg-[#111111]"
               style={{ width: '8.5%', aspectRatio: '1', animationDelay: `${i * 0.15}s` }}
             />
           ))}
