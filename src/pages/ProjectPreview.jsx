@@ -28,8 +28,8 @@ export default function ProjectPreview() {
 
   return (
     <>
-      <main className="min-h-screen bg-transparent px-4 py-8 text-foreground sm:px-10 sm:py-12">
-        <div className="mx-auto max-w-6xl">
+      <main className="min-h-screen max-w-none bg-transparent px-4 py-8 text-foreground sm:px-10 sm:py-12">
+        <div className="mx-auto w-full max-w-[1700px]">
           <Link to="/#projects" className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
             <ArrowLeft className="h-4 w-4" />Back to UI/UX
           </Link>
