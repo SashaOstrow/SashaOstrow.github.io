@@ -70,9 +70,9 @@ module.exports = {
   			mono: ['var(--font-mono)']
   		},
   		keyframes: {
-  			'dot-bounce': {
-  				'0%, 80%, 100%': { transform: 'translateY(0)', opacity: '0.35' },
-  				'40%': { transform: 'translateY(-10px)', opacity: '1' }
+  			'pixel-bounce': {
+  				'0%, 80%, 100%': { transform: 'translateY(0)' },
+  				'40%': { transform: 'translateY(-70%)' }
   			},
   			'accordion-down': {
   				from: {
@@ -92,7 +92,7 @@ module.exports = {
   			}
   		},
   		animation: {
-  			'dot-bounce': 'dot-bounce 1.2s ease-in-out infinite',
+  			'pixel-bounce': 'pixel-bounce 1s steps(2, end) infinite',
   			'accordion-down': 'accordion-down 0.2s ease-out',
   			'accordion-up': 'accordion-up 0.2s ease-out'
   		}

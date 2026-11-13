@@ -7,22 +7,28 @@ export default function WorkInProgress() {
   return (
     <section className="mt-12 bg-background pt-10">
       <h2 className="sr-only">Working progress</h2>
-      <Image
-        src={PROGRESS_IMAGE}
-        alt="Pixel art of the Greenhill Humane Society build in progress"
-        className="mx-auto block aspect-video w-full max-w-3xl"
-        originWidth={1280}
-        originHeight={720}
-        fittingType="fit"
-      />
-      <div className="mt-8 flex items-center justify-center gap-3" aria-hidden="true">
-        {[0, 1, 2].map((i) => (
-          <span
-            key={i}
-            className="h-3 w-3 animate-dot-bounce rounded-full bg-foreground"
-            style={{ animationDelay: `${i * 0.16}s` }}
-          />
-        ))}
+      <div className="relative mx-auto w-full max-w-3xl">
+        <Image
+          src={PROGRESS_IMAGE}
+          alt="Pixel art of the Greenhill Humane Society build in progress"
+          className="block aspect-video w-full"
+          originWidth={1280}
+          originHeight={720}
+          fittingType="fit"
+        />
+        <div
+          className="absolute flex items-center"
+          style={{ top: '83.9%', left: '82%', width: '18%', gap: '2.2%' }}
+          aria-hidden="true"
+        >
+          {[0, 1, 2].map((i) => (
+            <span
+              key={i}
+              className="animate-pixel-bounce bg-foreground"
+              style={{ width: '8.5%', aspectRatio: '1', animationDelay: `${i * 0.15}s` }}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );
