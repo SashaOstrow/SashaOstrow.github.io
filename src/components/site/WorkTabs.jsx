@@ -9,10 +9,22 @@ const TABS = [
   { key: 'design', label: 'Design' },
 ];
 
+const TAB_STORAGE_KEY = 'work-active-tab';
+
+function initialTab() {
+  const saved = typeof window !== 'undefined' ? window.sessionStorage.getItem(TAB_STORAGE_KEY) : null;
+  return TABS.some((tab) => tab.key === saved) ? saved : 'design';
+}
+
 export default function WorkTabs({ projects }) {
-  const [active, setActive] = useState('design');
+  const [active, setActive] = useState(initialTab);
   const [previewIndex, setPreviewIndex] = useState(null);
   const items = projects.filter((project) => project.category === active);
+
+  function selectTab(key) {
+    setActive(key);
+    window.sessionStorage.setItem(TAB_STORAGE_KEY, key);
+  }
 
   function step(delta) {
     setPreviewIndex((current) => (current + delta + items.length) % items.length);
@@ -29,7 +41,7 @@ export default function WorkTabs({ projects }) {
             <button
               key={tab.key}
               type="button"
-              onClick={() => setActive(tab.key)}
+              onClick={() => selectTab(tab.key)}
               className="rounded-full border px-5 py-2 [font-family:Montserrat,sans-serif] text-[14px] transition-colors"
               style={{
                 borderColor: selected ? '#eae6dd' : 'rgba(168,171,168,0.45)',
