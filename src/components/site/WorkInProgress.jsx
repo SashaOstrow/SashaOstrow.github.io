@@ -5,7 +5,7 @@ const PROGRESS_IMAGE =
 
 export default function WorkInProgress() {
   return (
-    <section className="mt-12 border-t border-border pt-10">
+    <section className="mt-12 bg-background pt-10">
       <h2 className="sr-only">Working progress</h2>
       <Image
         src={PROGRESS_IMAGE}
