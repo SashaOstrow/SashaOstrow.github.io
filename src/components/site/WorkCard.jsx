@@ -30,7 +30,7 @@ export default function WorkCard({ project, large = false, onOpen }) {
         </div>
       )}
       <div className="h2">{project.title}</div>
-      {project.embed_url ? (
+      {project.embed_url || project.in_progress ? (
         <Link to={`/projects/preview/${project.id}`} className="b1 inline-block">
           Explore
         </Link>

@@ -50,6 +50,11 @@
         "green"
       ],
       "default": "design"
+    },
+    "in_progress": {
+      "type": "boolean",
+      "default": false,
+      "description": "Project is still being built, so its page shows the working progress graphic instead of a live preview"
     }
   },
   "required": [

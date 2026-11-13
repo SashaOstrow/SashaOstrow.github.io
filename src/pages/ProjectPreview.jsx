@@ -71,11 +71,11 @@ export default function ProjectPreview() {
                     allow="fullscreen"
                   />
                 </div>
-              ) : (
+              ) : project.in_progress ? null : (
                 <p className="text-muted-foreground">No live preview for this project yet.</p>
               )}
 
-              {project.title === 'Greenhill Humane Society' && <WorkInProgress />}
+              {project.in_progress && <WorkInProgress />}
             </>
           )}
         </div>

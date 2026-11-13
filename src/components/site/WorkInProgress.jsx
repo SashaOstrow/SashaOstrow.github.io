@@ -10,7 +10,7 @@ export default function WorkInProgress() {
       <div className="relative mx-auto w-full max-w-3xl">
         <Image
           src={PROGRESS_IMAGE}
-          alt="Pixel art of the Greenhill Humane Society build in progress"
+          alt="Pixel art of the project build in progress"
           className="block aspect-video w-full mix-blend-screen"
           originWidth={1280}
           originHeight={720}
