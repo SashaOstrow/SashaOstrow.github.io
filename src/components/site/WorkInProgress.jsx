@@ -15,6 +15,15 @@ export default function WorkInProgress() {
         originHeight={720}
         fittingType="fit"
       />
+      <div className="mt-8 flex items-center justify-center gap-3" aria-hidden="true">
+        {[0, 1, 2].map((i) => (
+          <span
+            key={i}
+            className="h-3 w-3 animate-dot-bounce rounded-full bg-foreground"
+            style={{ animationDelay: `${i * 0.16}s` }}
+          />
+        ))}
+      </div>
     </section>
   );
 }
