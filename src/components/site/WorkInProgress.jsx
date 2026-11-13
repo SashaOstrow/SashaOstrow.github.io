@@ -10,7 +10,7 @@ export default function WorkInProgress() {
       <Image
         src={PROGRESS_IMAGE}
         alt="Pixel art of the Greenhill Humane Society build in progress"
-        className="mx-auto h-auto w-full max-w-3xl"
+        className="invert mx-auto h-auto w-full max-w-3xl"
         fittingType="fit"
       />
     </section>
