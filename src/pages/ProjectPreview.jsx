@@ -4,8 +4,11 @@ import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, ExternalLink, Loader2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import WorkInProgress from '@/components/site/WorkInProgress';
+import SiteFooter from '@/components/site/SiteFooter';
+import useSiteStyles from '@/hooks/useSiteStyles';
 
 export default function ProjectPreview() {
+  useSiteStyles();
   const { id } = useParams();
   const { data: project, isPending, error } = useQuery({
     queryKey: ['project', id],
@@ -24,57 +27,60 @@ export default function ProjectPreview() {
   if (error) throw error;
 
   return (
-    <main className="min-h-screen bg-background px-4 py-8 text-foreground sm:px-10 sm:py-12">
-      <div className="mx-auto max-w-6xl">
-        <Link to="/#projects" className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-          <ArrowLeft className="h-4 w-4" />Back to UI/UX
-        </Link>
+    <>
+      <main className="min-h-screen bg-background px-4 py-8 text-foreground sm:px-10 sm:py-12">
+        <div className="mx-auto max-w-6xl">
+          <Link to="/#projects" className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+            <ArrowLeft className="h-4 w-4" />Back to UI/UX
+          </Link>
 
-        {isPending ? (
-          <div role="status" className="flex min-h-72 items-center justify-center">
-            <Loader2 className="h-6 w-6 animate-spin" />
-            <span className="sr-only">Loading project</span>
-          </div>
-        ) : !project ? (
-          <h1 className="font-heading text-3xl">Project not found</h1>
-        ) : (
-          <>
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-              <h1 className="font-heading text-4xl font-semibold sm:text-5xl">{project.title}</h1>
-              {project.embed_url && (
-                <a
-                  href={project.embed_url}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="inline-flex items-center gap-2 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-                >
-                  Open live app<ExternalLink className="h-4 w-4" />
-                </a>
-              )}
+          {isPending ? (
+            <div role="status" className="flex min-h-72 items-center justify-center">
+              <Loader2 className="h-6 w-6 animate-spin" />
+              <span className="sr-only">Loading project</span>
             </div>
-
-            {project.description && (
-              <p className="mb-8 max-w-2xl text-muted-foreground">{project.description}</p>
-            )}
-
-            {project.embed_url ? (
-              <div className="overflow-hidden rounded-[10px] border border-border bg-card">
-                <iframe
-                  src={project.embed_url}
-                  title={project.title}
-                  className="h-[75vh] w-full"
-                  loading="lazy"
-                  allow="fullscreen"
-                />
+          ) : !project ? (
+            <h1 className="font-heading text-3xl">Project not found</h1>
+          ) : (
+            <>
+              <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+                <h1 className="font-heading text-4xl font-semibold sm:text-5xl">{project.title}</h1>
+                {project.embed_url && (
+                  <a
+                    href={project.embed_url}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="inline-flex items-center gap-2 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                  >
+                    Open live app<ExternalLink className="h-4 w-4" />
+                  </a>
+                )}
               </div>
-            ) : (
-              <p className="text-muted-foreground">No live preview for this project yet.</p>
-            )}
 
-            {project.title === 'Greenhill Humane Society' && <WorkInProgress />}
-          </>
-        )}
-      </div>
-    </main>
+              {project.description && (
+                <p className="mb-8 max-w-2xl text-muted-foreground">{project.description}</p>
+              )}
+
+              {project.embed_url ? (
+                <div className="overflow-hidden rounded-[10px] border border-border bg-card">
+                  <iframe
+                    src={project.embed_url}
+                    title={project.title}
+                    className="h-[75vh] w-full"
+                    loading="lazy"
+                    allow="fullscreen"
+                  />
+                </div>
+              ) : (
+                <p className="text-muted-foreground">No live preview for this project yet.</p>
+              )}
+
+              {project.title === 'Greenhill Humane Society' && <WorkInProgress />}
+            </>
+          )}
+        </div>
+      </main>
+      <SiteFooter />
+    </>
   );
 }
