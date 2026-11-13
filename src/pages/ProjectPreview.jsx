@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, ExternalLink, Loader2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import WorkInProgress from '@/components/site/WorkInProgress';
 
 export default function ProjectPreview() {
   const { id } = useParams();
@@ -69,6 +70,8 @@ export default function ProjectPreview() {
             ) : (
               <p className="text-muted-foreground">No live preview for this project yet.</p>
             )}
+
+            {project.title === 'Greenhill Humane Society' && <WorkInProgress />}
           </>
         )}
       </div>
