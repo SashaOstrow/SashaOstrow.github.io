@@ -66,7 +66,7 @@ export default function ProjectPreview() {
                   <iframe
                     src={project.embed_url}
                     title={project.title}
-                    className="h-[75vh] w-full"
+                    className="h-[85vh] w-full"
                     loading="lazy"
                     allow="fullscreen"
                   />
