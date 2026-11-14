@@ -27,13 +27,25 @@ function isLight(hex) {
   return (r * 299 + g * 587 + b * 114) / 1000 > 150;
 }
 
+function readColor() {
+  try {
+    return localStorage.getItem(STORAGE_KEY) || DEFAULT_COLOR;
+  } catch {
+    return DEFAULT_COLOR;
+  }
+}
+
 export default function ToolsSection() {
-  const [color, setColor] = useState(() => localStorage.getItem(STORAGE_KEY) || DEFAULT_COLOR);
+  const [color, setColor] = useState(readColor);
   const light = isLight(color);
 
   function updateColor(next) {
     setColor(next);
-    localStorage.setItem(STORAGE_KEY, next);
+    try {
+      localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // storage unavailable - the choice still applies for this visit
+    }
   }
 
   return (
