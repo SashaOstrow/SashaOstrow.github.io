@@ -11,9 +11,26 @@ const TABS = [
 
 const TAB_STORAGE_KEY = 'work-active-tab';
 
+let lastActiveTab = null;
+
 function initialTab() {
-  const saved = typeof window !== 'undefined' ? window.sessionStorage.getItem(TAB_STORAGE_KEY) : null;
-  return TABS.some((tab) => tab.key === saved) ? saved : 'design';
+  let saved = null;
+  try {
+    saved = window.sessionStorage.getItem(TAB_STORAGE_KEY);
+  } catch {
+    saved = null;
+  }
+  const candidate = saved || lastActiveTab;
+  return TABS.some((tab) => tab.key === candidate) ? candidate : 'design';
+}
+
+function rememberTab(key) {
+  lastActiveTab = key;
+  try {
+    window.sessionStorage.setItem(TAB_STORAGE_KEY, key);
+  } catch {
+    // storage unavailable (e.g. embedded preview) - the in-memory value still covers navigation
+  }
 }
 
 export default function WorkTabs({ projects }) {
@@ -23,7 +40,7 @@ export default function WorkTabs({ projects }) {
 
   function selectTab(key) {
     setActive(key);
-    window.sessionStorage.setItem(TAB_STORAGE_KEY, key);
+    rememberTab(key);
   }
 
   function step(delta) {
