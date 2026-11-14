@@ -1,5 +1,5 @@
 const HERO_PHOTO =
-  'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/3d36fc608_Sasha_03.JPG';
+  'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/df1d28fbb_sasha-hero.jpg';
 
 const ASSETS = 'https://sashaostrow.github.io';
 
@@ -23,8 +23,8 @@ export default function HeroSection() {
     <section className="relative isolate flex min-h-screen w-full items-end justify-start overflow-hidden px-5 py-8 sm:px-8 md:items-center md:py-16">
       <img
         src={HERO_PHOTO}
-        alt="Portrait of Sasha Ostrow"
-        className="absolute inset-0 -z-10 h-full w-full rounded-none object-cover object-[50%_25%] grayscale"
+        alt="Sasha Ostrow standing in front of dinosaur skeletons at a museum"
+        className="absolute inset-0 -z-10 h-full w-full rounded-none object-cover object-[56%_28%] grayscale"
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#111111]/80 via-[#111111]/25 to-[#111111]/10 md:bg-gradient-to-r md:from-[#111111]/80 md:via-[#111111]/20 md:to-[#111111]/0" />
 
