@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 
 const LOGO = 'https://sashaostrow.github.io/public/my%20logo.png';
 
@@ -40,7 +41,7 @@ export default function SiteNavbar() {
               <a href="/">Home</a>
             </li>
             <li>
-              <a href="https://sashaostrow.github.io/about.html">About</a>
+              <Link to="/about">About</Link>
             </li>
             <li>
               <a href="#projects">Work</a>

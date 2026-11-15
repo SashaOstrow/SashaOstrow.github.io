@@ -17,6 +17,7 @@ import ResetPassword from '@/pages/ResetPassword';
 import Mfa from '@/pages/Mfa';
 import UShare from '@/pages/UShare';
 import ProjectPreview from '@/pages/ProjectPreview';
+import About from '@/pages/About';
 // Add page imports here
 
 const AuthenticatedApp = () => {
@@ -54,6 +55,7 @@ const AuthenticatedApp = () => {
         <Route path="/" element={<Home />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/edit-profile" element={<EditProfile />} />
+        <Route path="/about" element={<About />} />
         <Route path="/projects/u-share" element={<UShare />} />
         <Route path="/projects/preview/:id" element={<ProjectPreview />} />
       </Route>

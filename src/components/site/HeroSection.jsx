@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 const HERO_PHOTO =
   'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/df1d28fbb_sasha-hero.jpg';
 
@@ -13,7 +15,7 @@ const GREEN_PILL = `${PILL_BASE} bg-[rgba(24,89,76,0.9)]`;
 const ICON =
   'inline-flex h-[34px] w-[34px] items-center justify-center rounded-full border border-white/30 bg-white/10 text-[13px] leading-none text-[#eae6dd] transition-colors hover:border-black hover:bg-black hover:text-white';
 
-const ABOUT = 'https://sashaostrow.github.io/about.html';
+const ABOUT = '/about';
 const RESUME = `${ASSETS}/public/SashaOstrow_Resume.pdf`;
 const EMAIL = 'mailto:sostrow@uoregon.edu';
 const LINKEDIN = 'https://www.linkedin.com/in/sasha-ostrow/';
@@ -46,14 +48,9 @@ export default function HeroSection() {
           >
             View my projects
           </a>
-          <a
-            className={`${PILL} col-start-1 row-start-2 justify-center`}
-            href={ABOUT}
-            target="_blank"
-            rel="noreferrer"
-          >
+          <Link className={`${PILL} col-start-1 row-start-2 justify-center`} to={ABOUT}>
             About me
-          </a>
+          </Link>
           <a
             className={`${PILL} col-start-2 row-start-2 justify-center`}
             href={RESUME}
