@@ -21,7 +21,7 @@ export default function About() {
     <div>
       <SiteNavbar />
 
-      <main className="mx-auto w-full max-w-6xl px-5 pb-24 pt-28 sm:px-8 sm:pt-32">
+      <main className="mx-auto w-full max-w-[1400px] px-5 pb-24 pt-28 sm:px-10 sm:pt-32">
         <Link
           to="/"
           className="[font-family:Montserrat,sans-serif] text-[11px] uppercase tracking-[0.14em] text-[#eae6dd]/70 transition-colors hover:text-white"
@@ -29,7 +29,7 @@ export default function About() {
           ← Back home
         </Link>
 
-        <div className="mt-8 grid gap-10 md:grid-cols-[1fr_minmax(0,430px)] md:items-start md:gap-14">
+        <div className="mt-8 grid gap-10 md:grid-cols-[1fr_minmax(0,48%)] md:items-start md:gap-16">
           <div>
             <h1 className="[font-family:Georgia,serif] text-[44px] leading-[1.05] text-[#eae6dd] sm:text-[60px]">
               About me
