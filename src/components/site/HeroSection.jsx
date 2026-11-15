@@ -26,7 +26,7 @@ export default function HeroSection() {
       <img
         src={HERO_PHOTO}
         alt="Sasha Ostrow standing in front of dinosaur skeletons at a museum"
-        className="absolute inset-0 -z-10 h-full w-full rounded-none object-cover object-[56%_28%] grayscale"
+        className="absolute inset-0 -z-10 h-full w-full scale-[1.02] rounded-none object-cover object-[56%_28%] grayscale blur-[0.7px] contrast-[0.96] brightness-[1.03]"
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#111111]/80 via-[#111111]/25 to-[#111111]/10 md:bg-gradient-to-r md:from-[#111111]/80 md:via-[#111111]/20 md:to-[#111111]/0" />
 
