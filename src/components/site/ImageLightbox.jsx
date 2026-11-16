@@ -1,8 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function ImageLightbox({ projects = [], index = null, onIndexChange, onClose }) {
   const open = index !== null && projects[index];
+  const lastWheel = useRef(0);
 
   useEffect(() => {
     if (!open) return;
@@ -14,6 +15,20 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open, index, onClose, onIndexChange]);
+
+  useEffect(() => {
+    if (!open || projects.length < 2) return;
+    const onWheel = (event) => {
+      event.preventDefault();
+      if (Math.abs(event.deltaY) < 8) return;
+      const now = Date.now();
+      if (now - lastWheel.current < 450) return;
+      lastWheel.current = now;
+      onIndexChange(index + (event.deltaY > 0 ? 1 : -1));
+    };
+    window.addEventListener('wheel', onWheel, { passive: false });
+    return () => window.removeEventListener('wheel', onWheel);
+  }, [open, index, onIndexChange, projects.length]);
 
   if (!open) return null;
 
