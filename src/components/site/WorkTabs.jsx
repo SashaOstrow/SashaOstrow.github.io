@@ -80,7 +80,12 @@ export default function WorkTabs({ projects }) {
         <div className="mx-auto mt-10 grid w-full max-w-[1200px] grid-cols-1 gap-3 sm:grid-cols-2">
           {items.map((project, i) => (
             <div key={project.id} className="w-full">
-              <WorkCard project={project} large flush onOpen={() => setPreviewIndex(i)} />
+              <WorkCard
+                project={project}
+                large={project.title !== 'Ink Experiments'}
+                flush
+                onOpen={() => setPreviewIndex(i)}
+              />
             </div>
           ))}
         </div>
