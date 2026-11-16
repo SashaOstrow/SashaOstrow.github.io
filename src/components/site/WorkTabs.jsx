@@ -46,8 +46,8 @@ export default function WorkTabs({ projects }) {
     rememberTab(key);
   }
 
-  function step(delta) {
-    setPreviewIndex((current) => (current + delta + tiles.length) % tiles.length);
+  function step(target) {
+    setPreviewIndex((target + tiles.length) % tiles.length);
   }
 
   return (
