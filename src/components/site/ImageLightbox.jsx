@@ -1,9 +1,35 @@
-import { useEffect, useRef } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Minus, Plus } from 'lucide-react';
+
+const MAX_ZOOM = 4;
 
 export default function ImageLightbox({ projects = [], index = null, onIndexChange, onClose }) {
   const open = index !== null && projects[index];
   const lastWheel = useRef(0);
+  const dragStart = useRef(null);
+  const [zoom, setZoom] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+
+  const applyZoom = (next) => {
+    const clamped = Math.min(MAX_ZOOM, Math.max(1, next));
+    setZoom(clamped);
+    if (clamped === 1) setPan({ x: 0, y: 0 });
+  };
+
+  const startDrag = (event) => {
+    if (zoom === 1) return;
+    dragStart.current = { x: event.clientX - pan.x, y: event.clientY - pan.y };
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+  };
+
+  const moveDrag = (event) => {
+    if (!dragStart.current) return;
+    setPan({ x: event.clientX - dragStart.current.x, y: event.clientY - dragStart.current.y });
+  };
+
+  const endDrag = () => {
+    dragStart.current = null;
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -17,8 +43,24 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
   }, [open, index, onClose, onIndexChange]);
 
   useEffect(() => {
-    if (!open || projects.length < 2) return;
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+  }, [index]);
+
+  useEffect(() => {
+    if (!open) return;
     const onWheel = (event) => {
+      // Trackpad pinch arrives as a wheel event with ctrlKey held: zoom instead of paging.
+      if (event.ctrlKey || event.metaKey) {
+        event.preventDefault();
+        setZoom((current) => {
+          const next = Math.min(MAX_ZOOM, Math.max(1, current * (event.deltaY < 0 ? 1.12 : 0.89)));
+          if (next === 1) setPan({ x: 0, y: 0 });
+          return next;
+        });
+        return;
+      }
+      if (projects.length < 2) return;
       event.preventDefault();
       if (Math.abs(event.deltaY) < 8) return;
       const now = Date.now();
@@ -52,6 +94,25 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
         &times;
       </button>
 
+      <div className="absolute left-5 top-4 flex items-center gap-2" onClick={(event) => event.stopPropagation()}>
+        <button
+          type="button"
+          aria-label="Zoom out"
+          onClick={() => applyZoom(zoom / 1.4)}
+          className="rounded-full border border-white/25 bg-black/30 p-2 text-white/80 transition-colors hover:bg-white/15 hover:text-white"
+        >
+          <Minus className="h-4 w-4" />
+        </button>
+        <button
+          type="button"
+          aria-label="Zoom in"
+          onClick={() => applyZoom(zoom * 1.4)}
+          className="rounded-full border border-white/25 bg-black/30 p-2 text-white/80 transition-colors hover:bg-white/15 hover:text-white"
+        >
+          <Plus className="h-4 w-4" />
+        </button>
+      </div>
+
       {loop && (
         <>
           <button
@@ -79,13 +140,27 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
         </>
       )}
 
-      <figure className="max-h-full max-w-6xl" onClick={(event) => event.stopPropagation()}>
-        <img
-          key={project.id}
-          src={project.image}
-          alt={project.title}
-          className="mx-auto max-h-[84vh] w-auto max-w-full object-contain"
-        />
+      <figure
+        className="max-h-full max-w-6xl"
+        onClick={(event) => event.stopPropagation()}
+        onDoubleClick={() => applyZoom(zoom > 1 ? 1 : 2)}
+      >
+        <div className="flex max-h-[84vh] items-center justify-center overflow-hidden">
+          <img
+            key={project.id}
+            src={project.image}
+            alt={project.title}
+            onPointerDown={startDrag}
+            onPointerMove={moveDrag}
+            onPointerUp={endDrag}
+            onPointerCancel={endDrag}
+            draggable={false}
+            className={`max-h-[84vh] w-auto max-w-full select-none object-contain ${
+              zoom > 1 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'
+            }`}
+            style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }}
+          />
+        </div>
         <figcaption className="mt-4 text-center [font-family:Montserrat,sans-serif] text-[12px] uppercase tracking-[0.16em] text-[#eae6dd]/80">
           {project.title}
           {loop && (
