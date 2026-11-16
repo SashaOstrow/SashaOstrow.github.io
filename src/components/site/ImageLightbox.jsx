@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Minus, Plus } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const MAX_ZOOM = 4;
 const clampZoom = (value) => Math.min(MAX_ZOOM, Math.max(1, value));
@@ -123,25 +123,6 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
       >
         &times;
       </button>
-
-      <div className="absolute left-5 top-4 flex items-center gap-2" onClick={(event) => event.stopPropagation()}>
-        <button
-          type="button"
-          aria-label="Zoom out"
-          onClick={() => zoomTo(view.zoom / 1.4)}
-          className="rounded-full border border-white/25 bg-black/30 p-2 text-white/80 transition-colors hover:bg-white/15 hover:text-white"
-        >
-          <Minus className="h-4 w-4" />
-        </button>
-        <button
-          type="button"
-          aria-label="Zoom in"
-          onClick={() => zoomTo(view.zoom * 1.4)}
-          className="rounded-full border border-white/25 bg-black/30 p-2 text-white/80 transition-colors hover:bg-white/15 hover:text-white"
-        >
-          <Plus className="h-4 w-4" />
-        </button>
-      </div>
 
       {loop && (
         <>
