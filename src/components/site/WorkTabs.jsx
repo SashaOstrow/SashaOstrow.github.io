@@ -79,7 +79,7 @@ export default function WorkTabs({ projects }) {
       ) : (
         <div className="mx-auto mt-10 flex flex-col gap-10">
           {items.map((project, i) => (
-            <div key={project.id} className="mx-auto w-full max-w-[520px]">
+            <div key={project.id} className="mx-auto w-full max-w-[1040px]">
               <WorkCard project={project} onOpen={() => setPreviewIndex(i)} />
             </div>
           ))}
