@@ -2,29 +2,53 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Minus, Plus } from 'lucide-react';
 
 const MAX_ZOOM = 4;
+const clampZoom = (value) => Math.min(MAX_ZOOM, Math.max(1, value));
 
 export default function ImageLightbox({ projects = [], index = null, onIndexChange, onClose }) {
   const open = index !== null && projects[index];
   const lastWheel = useRef(0);
   const dragStart = useRef(null);
-  const [zoom, setZoom] = useState(1);
-  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const frameRef = useRef(null);
+  const [view, setView] = useState({ zoom: 1, x: 0, y: 0 });
 
-  const applyZoom = (next) => {
-    const clamped = Math.min(MAX_ZOOM, Math.max(1, next));
-    setZoom(clamped);
-    if (clamped === 1) setPan({ x: 0, y: 0 });
+  // Pointer position relative to the centre of the displayed image.
+  const pointerOffset = (clientX, clientY) => {
+    const rect = frameRef.current?.getBoundingClientRect();
+    if (!rect) return { x: 0, y: 0 };
+    return {
+      x: clientX - (rect.left + rect.width / 2),
+      y: clientY - (rect.top + rect.height / 2),
+    };
+  };
+
+  // Zoom around a point so whatever sits under it stays put.
+  const zoomTo = (nextZoom, offset = { x: 0, y: 0 }) => {
+    setView((current) => {
+      const zoom = clampZoom(nextZoom);
+      if (zoom === current.zoom) return current;
+      if (zoom === 1) return { zoom: 1, x: 0, y: 0 };
+      const ratio = zoom / current.zoom;
+      return {
+        zoom,
+        x: offset.x - ratio * (offset.x - current.x),
+        y: offset.y - ratio * (offset.y - current.y),
+      };
+    });
   };
 
   const startDrag = (event) => {
-    if (zoom === 1) return;
-    dragStart.current = { x: event.clientX - pan.x, y: event.clientY - pan.y };
+    if (view.zoom === 1) return;
+    dragStart.current = { x: event.clientX - view.x, y: event.clientY - view.y };
     event.currentTarget.setPointerCapture?.(event.pointerId);
   };
 
   const moveDrag = (event) => {
     if (!dragStart.current) return;
-    setPan({ x: event.clientX - dragStart.current.x, y: event.clientY - dragStart.current.y });
+    setView((current) => ({
+      ...current,
+      x: event.clientX - dragStart.current.x,
+      y: event.clientY - dragStart.current.y,
+    }));
   };
 
   const endDrag = () => {
@@ -43,8 +67,7 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
   }, [open, index, onClose, onIndexChange]);
 
   useEffect(() => {
-    setZoom(1);
-    setPan({ x: 0, y: 0 });
+    setView({ zoom: 1, x: 0, y: 0 });
   }, [index]);
 
   useEffect(() => {
@@ -53,10 +76,17 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
       // Trackpad pinch arrives as a wheel event with ctrlKey held: zoom instead of paging.
       if (event.ctrlKey || event.metaKey) {
         event.preventDefault();
-        setZoom((current) => {
-          const next = Math.min(MAX_ZOOM, Math.max(1, current * (event.deltaY < 0 ? 1.12 : 0.89)));
-          if (next === 1) setPan({ x: 0, y: 0 });
-          return next;
+        const offset = pointerOffset(event.clientX, event.clientY);
+        setView((current) => {
+          const target = clampZoom(current.zoom * (event.deltaY < 0 ? 1.12 : 0.89));
+          if (target === current.zoom) return current;
+          if (target === 1) return { zoom: 1, x: 0, y: 0 };
+          const ratio = target / current.zoom;
+          return {
+            zoom: target,
+            x: offset.x - ratio * (offset.x - current.x),
+            y: offset.y - ratio * (offset.y - current.y),
+          };
         });
         return;
       }
@@ -98,7 +128,7 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
         <button
           type="button"
           aria-label="Zoom out"
-          onClick={() => applyZoom(zoom / 1.4)}
+          onClick={() => zoomTo(view.zoom / 1.4)}
           className="rounded-full border border-white/25 bg-black/30 p-2 text-white/80 transition-colors hover:bg-white/15 hover:text-white"
         >
           <Minus className="h-4 w-4" />
@@ -106,7 +136,7 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
         <button
           type="button"
           aria-label="Zoom in"
-          onClick={() => applyZoom(zoom * 1.4)}
+          onClick={() => zoomTo(view.zoom * 1.4)}
           className="rounded-full border border-white/25 bg-black/30 p-2 text-white/80 transition-colors hover:bg-white/15 hover:text-white"
         >
           <Plus className="h-4 w-4" />
@@ -143,9 +173,12 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
       <figure
         className="max-h-full max-w-6xl"
         onClick={(event) => event.stopPropagation()}
-        onDoubleClick={() => applyZoom(zoom > 1 ? 1 : 2)}
+        onDoubleClick={(event) => {
+          const offset = pointerOffset(event.clientX, event.clientY);
+          zoomTo(view.zoom > 1 ? 1 : 2.5, offset);
+        }}
       >
-        <div className="flex max-h-[84vh] items-center justify-center overflow-hidden">
+        <div ref={frameRef} className="flex max-h-[84vh] w-full items-center justify-center overflow-hidden">
           <img
             key={project.id}
             src={project.image}
@@ -156,9 +189,9 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
             onPointerCancel={endDrag}
             draggable={false}
             className={`max-h-[84vh] w-auto max-w-full select-none object-contain ${
-              zoom > 1 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'
+              view.zoom > 1 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'
             }`}
-            style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }}
+            style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.zoom})` }}
           />
         </div>
         <figcaption className="mt-4 text-center [font-family:Montserrat,sans-serif] text-[12px] uppercase tracking-[0.16em] text-[#eae6dd]/80">
