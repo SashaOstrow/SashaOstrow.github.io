@@ -1,14 +1,8 @@
 import { Link } from 'react-router-dom';
 
-export default function WorkCard({ project, large = false, flush = false, onOpen }) {
+export default function WorkCard({ project, large = false, onOpen }) {
   return (
-    <div
-      className={
-        flush
-          ? 'h-full text-center'
-          : 'h-full rounded-[20px] p-5 text-center shadow-[0_4px_8px_rgba(0,0,0,0.1)]'
-      }
-    >
+    <div className="h-full rounded-[20px] p-5 text-center shadow-[0_4px_8px_rgba(0,0,0,0.1)]">
       {project.image &&
         (large ? (
           <div

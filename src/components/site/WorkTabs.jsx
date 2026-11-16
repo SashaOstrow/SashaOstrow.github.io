@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import WorkCard from '@/components/site/WorkCard';
 import WorkGrid from '@/components/site/WorkGrid';
+import WorkCollage from '@/components/site/WorkCollage';
 import ImageLightbox from '@/components/site/ImageLightbox';
 
 const TABS = [
@@ -80,18 +80,11 @@ export default function WorkTabs({ projects }) {
       ) : active === 'design' ? (
         <WorkGrid projects={items} />
       ) : (
-        <div className="mx-auto mt-10 grid w-full max-w-[1200px] grid-cols-1 gap-6 sm:grid-cols-2">
-          {tiles.map((project, i) => (
-            <div key={project.id} className={isFullWidth(project) ? 'w-full sm:col-span-2' : 'w-full'}>
-              <WorkCard
-                project={project}
-                large={!isFullWidth(project)}
-                flush
-                onOpen={() => setPreviewIndex(i)}
-              />
-            </div>
-          ))}
-        </div>
+        <WorkCollage
+          lead={items.filter((project) => !isFullWidth(project))}
+          feature={items.find(isFullWidth)}
+          onOpen={setPreviewIndex}
+        />
       )}
 
       <ImageLightbox

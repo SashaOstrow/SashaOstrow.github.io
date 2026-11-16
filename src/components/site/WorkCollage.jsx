@@ -1,0 +1,46 @@
+import { Image } from '@/components/ui/image';
+
+function Tile({ project, className = '', imageClassName = '', fittingType = 'fit', onOpen }) {
+  return (
+    <figure
+      className={`relative w-full cursor-zoom-in overflow-hidden rounded-[10px] ${className}`}
+      onClick={onOpen}
+    >
+      <Image
+        src={project.image}
+        alt={project.title}
+        fittingType={fittingType}
+        className={imageClassName}
+      />
+      <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent p-4 text-center [font-family:Montserrat,sans-serif] text-[12px] uppercase tracking-[0.12em] text-[#eae6dd]">
+        {project.title}
+      </figcaption>
+    </figure>
+  );
+}
+
+export default function WorkCollage({ lead, feature, onOpen }) {
+  return (
+    <div className="mx-auto mt-10 grid w-full max-w-[1200px] grid-cols-1 gap-6 sm:grid-cols-2">
+      {lead.map((project, i) => (
+        <Tile
+          key={project.id}
+          project={project}
+          className="sm:col-start-1"
+          imageClassName="block w-full"
+          onOpen={() => onOpen(i)}
+        />
+      ))}
+      {feature && (
+        <Tile
+          key={feature.id}
+          project={feature}
+          className="aspect-[3/4] sm:col-start-2 sm:row-start-1 sm:row-span-2 sm:aspect-auto sm:h-full"
+          imageClassName="absolute inset-0 h-full w-full"
+          fittingType="fill"
+          onOpen={() => onOpen(lead.length)}
+        />
+      )}
+    </div>
+  );
+}
