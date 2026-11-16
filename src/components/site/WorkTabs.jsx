@@ -77,12 +77,9 @@ export default function WorkTabs({ projects }) {
       ) : active === 'design' ? (
         <WorkGrid projects={items} />
       ) : (
-        <div className="mt-10 flex snap-x snap-mandatory gap-8 overflow-x-auto px-2 pb-6">
+        <div className="mx-auto mt-10 flex flex-col gap-10">
           {items.map((project, i) => (
-            <div
-              key={project.id}
-              className="w-[85vw] shrink-0 snap-center sm:w-[520px]"
-            >
+            <div key={project.id} className="w-full">
               <WorkCard project={project} onOpen={() => setPreviewIndex(i)} />
             </div>
           ))}
