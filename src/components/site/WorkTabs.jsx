@@ -37,6 +37,9 @@ export default function WorkTabs({ projects }) {
   const [active, setActive] = useState(initialTab);
   const [previewIndex, setPreviewIndex] = useState(null);
   const items = projects.filter((project) => project.category === active);
+  // Pieces shown uncropped take a full row, so the cropped tiles stay side by side.
+  const isFullWidth = (project) => project.title === 'Ink Experiments';
+  const tiles = [...items.filter((project) => !isFullWidth(project)), ...items.filter(isFullWidth)];
 
   function selectTab(key) {
     setActive(key);
@@ -44,7 +47,7 @@ export default function WorkTabs({ projects }) {
   }
 
   function step(delta) {
-    setPreviewIndex((current) => (current + delta + items.length) % items.length);
+    setPreviewIndex((current) => (current + delta + tiles.length) % tiles.length);
   }
 
   return (
@@ -77,12 +80,12 @@ export default function WorkTabs({ projects }) {
       ) : active === 'design' ? (
         <WorkGrid projects={items} />
       ) : (
-        <div className="mx-auto mt-10 grid w-full max-w-[1200px] grid-cols-1 gap-3 sm:grid-cols-2">
-          {items.map((project, i) => (
-            <div key={project.id} className="w-full">
+        <div className="mx-auto mt-10 grid w-full max-w-[1200px] grid-cols-1 gap-6 sm:grid-cols-2">
+          {tiles.map((project, i) => (
+            <div key={project.id} className={isFullWidth(project) ? 'w-full sm:col-span-2' : 'w-full'}>
               <WorkCard
                 project={project}
-                large={project.title !== 'Ink Experiments'}
+                large={!isFullWidth(project)}
                 flush
                 onOpen={() => setPreviewIndex(i)}
               />
@@ -92,7 +95,7 @@ export default function WorkTabs({ projects }) {
       )}
 
       <ImageLightbox
-        projects={items}
+        projects={tiles}
         index={previewIndex}
         onIndexChange={step}
         onClose={() => setPreviewIndex(null)}
