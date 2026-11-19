@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { Image } from '@/components/ui/image';
+import ImageLightbox from '@/components/site/ImageLightbox';
 
 export function ContentHeading({ children, centered = false }) {
   return (
@@ -25,17 +27,32 @@ export function ContentNote({ children }) {
 }
 
 export function ContentRow({ images, alt, originalLayout }) {
+  const [index, setIndex] = useState(null);
   const rowClass = originalLayout === 'posters' ? 'image-row2'
     : originalLayout === 'images' ? 'image-row'
     : 'mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3';
+  const slides = images.map((src, i) => ({ id: `${src}-${i}`, image: src, title: alt || '' }));
 
   return (
-    <div className={rowClass}>
-      {images.map((src) => (
-        <Image key={src} src={src} alt={alt}
-          className={originalLayout ? undefined : 'w-full rounded-[10px]'} />
-      ))}
-    </div>
+    <>
+      <div className={rowClass}>
+        {images.map((src, i) => (
+          <Image
+            key={src}
+            src={src}
+            alt={alt}
+            onClick={() => setIndex(i)}
+            className={`cursor-zoom-in ${originalLayout ? '' : 'w-full rounded-[10px]'}`}
+          />
+        ))}
+      </div>
+      <ImageLightbox
+        projects={slides}
+        index={index}
+        onIndexChange={(next) => setIndex((next + slides.length) % slides.length)}
+        onClose={() => setIndex(null)}
+      />
+    </>
   );
 }
 
