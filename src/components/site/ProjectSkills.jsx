@@ -1,9 +1,5 @@
 import SkillTile from '@/components/site/SkillTile';
-
-const TOOL_LOGOS = {
-  Figma: 'https://api.iconify.design/simple-icons/figma.svg',
-  Base44: 'https://media.base44.com/images/public/marketing-site-assets/branded/favicon-branded-v2.png',
-};
+import { TOOL_LOGOS } from '@/components/site/toolLogos';
 
 export default function ProjectSkills({ skills = [] }) {
   const tools = skills.filter((name) => TOOL_LOGOS[name]);

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import CardSkills from '@/components/site/CardSkills';
 
 export default function WorkCard({ project, large = false, onOpen }) {
   return (
@@ -30,6 +31,7 @@ export default function WorkCard({ project, large = false, onOpen }) {
         </div>
       )}
       <div className="h2">{project.title}</div>
+      {project.category === 'design' && <CardSkills skills={project.skills} />}
       {project.embed_url || project.in_progress ? (
         <Link to={`/projects/preview/${project.id}`} className="b1 inline-block">
           Explore
