@@ -3,7 +3,7 @@ import {
   ContentRow,
   ContentText,
 } from '@/components/projects/ProjectContentBlocks';
-import PamphletViewer from '@/components/projects/PamphletViewer';
+import PamphletFlipbook from '@/components/projects/PamphletFlipbook';
 
 const POSTERS = [
   'https://sashaostrow.github.io/public2/introMediaDesign/bearedDragon_ad.png',
@@ -25,11 +25,11 @@ export default function RandellsContent() {
       <ContentRow images={POSTERS} alt="Advertisement poster" />
 
       <ContentHeading>Information Pamphlets</ContentHeading>
-      <PamphletViewer
+      <PamphletFlipbook
         title="Pamphlet 1: Turtles"
         src="https://sashaostrow.github.io/public2/introMediaDesign/turtle.pdf"
       />
-      <PamphletViewer
+      <PamphletFlipbook
         title="Pamphlet 2: Axolotls"
         src="https://sashaostrow.github.io/public2/introMediaDesign/axolodel.pdf"
       />
