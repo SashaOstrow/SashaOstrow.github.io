@@ -26,7 +26,7 @@ export default function WorkCard({ project, large = false, onOpen }) {
         ))}
       {!project.image && (
         <div className="flex aspect-[4/3] w-full items-center justify-center rounded-[10px] bg-muted text-sm text-muted-foreground">
-          Working progress...
+          Working progress... see what I&apos;m doing now
         </div>
       )}
       <div className="h2">{project.title}</div>

@@ -9,7 +9,7 @@ export default function UShareCard({ project }) {
           <Image src={project.image} alt={project.title} className="h-full w-full object-cover" />
         ) : (
           <div className="flex h-full items-center justify-center bg-muted text-sm text-muted-foreground">
-            Working progress...
+            Working progress... see what I&apos;m doing now
           </div>
         )}
       </div>
