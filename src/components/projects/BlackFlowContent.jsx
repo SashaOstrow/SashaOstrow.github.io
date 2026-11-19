@@ -1,12 +1,12 @@
 import {
   ContentHeading,
   ContentImage,
-  ContentLink,
   ContentNote,
   ContentRow,
   ContentText,
 } from '@/components/projects/ProjectContentBlocks';
 import PamphletFlipbook from '@/components/projects/PamphletFlipbook';
+import FigmaSlidesDropdown from '@/components/projects/FigmaSlidesDropdown';
 
 const ADS_ROW_ONE = [
   'https://sashaostrow.github.io/public2/black%20flow/ad_face.png',
@@ -54,9 +54,7 @@ export default function BlackFlowContent() {
         alt="Business card design"
       />
 
-      <ContentLink href="https://www.figma.com/slides/Pc2RVGLlIymdwsgd6dCO9G/Black-Flow-Reality">
-        View the brand in Figma
-      </ContentLink>
+      <FigmaSlidesDropdown />
     </div>
   );
 }
