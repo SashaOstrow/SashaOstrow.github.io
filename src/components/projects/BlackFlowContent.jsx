@@ -6,6 +6,7 @@ import {
   ContentRow,
   ContentText,
 } from '@/components/projects/ProjectContentBlocks';
+import PamphletFlipbook from '@/components/projects/PamphletFlipbook';
 
 const ADS_ROW_ONE = [
   'https://sashaostrow.github.io/public2/black%20flow/ad_face.png',
@@ -31,8 +32,8 @@ export default function BlackFlowContent() {
       </ContentText>
 
       <ContentHeading>Assignment: Redesign company</ContentHeading>
-      <ContentRow images={ADS_ROW_ONE} alt="Advertisement design" />
-      <ContentRow images={ADS_ROW_TWO} alt="Advertisement design" />
+      <ContentRow images={ADS_ROW_ONE} alt="Advertisement design" originalLayout="posters" />
+      <ContentRow images={ADS_ROW_TWO} alt="Advertisement design" originalLayout="images" />
 
       <ContentNote>
         These are not official ads. During my time at this company, these designs didn&apos;t get
@@ -42,10 +43,10 @@ export default function BlackFlowContent() {
       </ContentNote>
 
       <ContentHeading>Designing the brand</ContentHeading>
-      <ContentText>Brand Guide</ContentText>
-      <ContentLink href="https://sashaostrow.github.io/public2/black%20flow/brand-page.pdf">
-        Open brand guide
-      </ContentLink>
+      <PamphletFlipbook
+        title="Brand Guide"
+        src="https://sashaostrow.github.io/public2/black%20flow/brand-page.pdf"
+      />
 
       <ContentText>Business Card</ContentText>
       <ContentImage

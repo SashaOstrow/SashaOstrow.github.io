@@ -24,11 +24,16 @@ export function ContentNote({ children }) {
   );
 }
 
-export function ContentRow({ images, alt }) {
+export function ContentRow({ images, alt, originalLayout }) {
+  const rowClass = originalLayout === 'posters' ? 'image-row2'
+    : originalLayout === 'images' ? 'image-row'
+    : 'mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3';
+
   return (
-    <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className={rowClass}>
       {images.map((src) => (
-        <Image key={src} src={src} alt={alt} className="w-full rounded-[10px]" />
+        <Image key={src} src={src} alt={alt}
+          className={originalLayout ? undefined : 'w-full rounded-[10px]'} />
       ))}
     </div>
   );

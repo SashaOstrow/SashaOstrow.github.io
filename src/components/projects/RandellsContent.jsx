@@ -22,7 +22,7 @@ export default function RandellsContent() {
       </ContentText>
 
       <ContentHeading>Ad Posters</ContentHeading>
-      <ContentRow images={POSTERS} alt="Advertisement poster" />
+      <ContentRow images={POSTERS} alt="Advertisement poster" originalLayout="posters" />
 
       <ContentHeading>Information Pamphlets</ContentHeading>
       <PamphletFlipbook
