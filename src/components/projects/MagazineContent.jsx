@@ -1,9 +1,8 @@
 import {
   ContentHeading,
-  ContentImage,
-  ContentRow,
   ContentText,
 } from '@/components/projects/ProjectContentBlocks';
+import { Image } from '@/components/ui/image';
 
 const pages = Array.from(
   { length: 18 },
@@ -23,9 +22,19 @@ export default function MagazineContent() {
 
       <ContentHeading>Assignment: Redesign company</ContentHeading>
 
-      <ContentImage src={pages[0]} alt="Magazine page 1" />
-      <ContentRow images={pages.slice(1, 17)} alt="Magazine pages" />
-      <ContentImage src={pages[17]} alt="Magazine page 18" />
+      <div className="pages-center">
+        <Image src={pages[0]} alt="Magazine page 1" />
+      </div>
+
+      <div className="pages">
+        {pages.slice(1, 17).map((src, i) => (
+          <Image key={src} src={src} alt={`Magazine page ${i + 2}`} />
+        ))}
+      </div>
+
+      <div className="pages-center">
+        <Image src={pages[17]} alt="Magazine page 18" />
+      </div>
     </div>
   );
 }
