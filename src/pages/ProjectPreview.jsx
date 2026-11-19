@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, ExternalLink, Loader2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import WorkInProgress from '@/components/site/WorkInProgress';
+import ProjectSkills from '@/components/site/ProjectSkills';
 import SiteFooter from '@/components/site/SiteFooter';
 import useSiteStyles from '@/hooks/useSiteStyles';
 
@@ -60,6 +61,8 @@ export default function ProjectPreview() {
               {project.description && (
                 <p className="mb-8 max-w-2xl [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/90">{project.description}</p>
               )}
+
+              <ProjectSkills />
 
               {project.in_progress && project.embed_url && (
                 <p className="mb-4 [font-family:Georgia,serif] text-[22px] leading-[1.05] text-[#eae6dd] sm:text-[30px]">
