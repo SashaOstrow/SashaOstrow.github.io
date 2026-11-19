@@ -30,7 +30,7 @@ export default function ProjectPreview() {
     <>
       <main className="min-h-screen max-w-none bg-transparent px-4 py-8 text-foreground sm:px-10 sm:py-12">
         <div className="mx-auto w-full max-w-[1700px]">
-          <Link to="/#projects" className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+          <Link to="/#projects" className="mb-8 inline-flex items-center gap-2 [font-family:Montserrat,sans-serif] text-[11px] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground">
             <ArrowLeft className="h-4 w-4" />Back to UI/UX
           </Link>
 
@@ -44,7 +44,7 @@ export default function ProjectPreview() {
           ) : (
             <>
               <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-                <h1 className="font-heading text-4xl font-semibold sm:text-5xl">{project.title}</h1>
+                <h1 className="[font-family:Georgia,serif] text-[44px] leading-[1.05] text-[#eae6dd] sm:text-[60px]">{project.title}</h1>
                 {project.embed_url && (
                   <a
                     href={project.embed_url}
@@ -58,7 +58,7 @@ export default function ProjectPreview() {
               </div>
 
               {project.description && (
-                <p className="mb-8 max-w-2xl text-muted-foreground">{project.description}</p>
+                <p className="mb-8 max-w-2xl [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/90">{project.description}</p>
               )}
 
               {project.embed_url ? (
