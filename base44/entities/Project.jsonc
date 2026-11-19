@@ -55,6 +55,14 @@
       "type": "boolean",
       "default": false,
       "description": "Project is still being built, so its page shows the working progress graphic instead of a live preview"
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tools used on this project, shown as logos on its page (e.g. Figma, Base44)",
+      "default": []
     }
   },
   "required": [

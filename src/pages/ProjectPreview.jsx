@@ -62,7 +62,7 @@ export default function ProjectPreview() {
                 <p className="mb-8 max-w-2xl [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/90">{project.description}</p>
               )}
 
-              <ProjectSkills />
+              <ProjectSkills skills={project.skills} />
 
               {project.in_progress && project.embed_url && (
                 <p className="mb-4 [font-family:Georgia,serif] text-[22px] leading-[1.05] text-[#eae6dd] sm:text-[30px]">
