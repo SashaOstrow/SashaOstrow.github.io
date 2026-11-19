@@ -1,9 +1,9 @@
 import {
   ContentHeading,
-  ContentLink,
   ContentRow,
   ContentText,
 } from '@/components/projects/ProjectContentBlocks';
+import PamphletViewer from '@/components/projects/PamphletViewer';
 
 const POSTERS = [
   'https://sashaostrow.github.io/public2/introMediaDesign/bearedDragon_ad.png',
@@ -25,14 +25,14 @@ export default function RandellsContent() {
       <ContentRow images={POSTERS} alt="Advertisement poster" />
 
       <ContentHeading>Information Pamphlets</ContentHeading>
-      <ContentText>Pamphlet 1: Turtles</ContentText>
-      <ContentLink href="https://sashaostrow.github.io/public2/introMediaDesign/turtle.pdf">
-        Open pamphlet 1
-      </ContentLink>
-      <ContentText>Pamphlet 2: Axolotls</ContentText>
-      <ContentLink href="https://sashaostrow.github.io/public2/introMediaDesign/axolodel.pdf">
-        Open pamphlet 2
-      </ContentLink>
+      <PamphletViewer
+        title="Pamphlet 1: Turtles"
+        src="https://sashaostrow.github.io/public2/introMediaDesign/turtle.pdf"
+      />
+      <PamphletViewer
+        title="Pamphlet 2: Axolotls"
+        src="https://sashaostrow.github.io/public2/introMediaDesign/axolodel.pdf"
+      />
     </div>
   );
 }
