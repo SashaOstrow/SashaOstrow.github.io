@@ -5,6 +5,7 @@ import { ArrowLeft, ExternalLink, Loader2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import WorkInProgress from '@/components/site/WorkInProgress';
 import ProjectSkills from '@/components/site/ProjectSkills';
+import ProjectContent, { hasProjectContent } from '@/components/projects/ProjectContent';
 import SiteFooter from '@/components/site/SiteFooter';
 import useSiteStyles from '@/hooks/useSiteStyles';
 
@@ -80,9 +81,11 @@ export default function ProjectPreview() {
                     allow="fullscreen"
                   />
                 </div>
-              ) : project.in_progress ? null : (
+              ) : project.in_progress || hasProjectContent(project.title) ? null : (
                 <p className="text-muted-foreground">No live preview for this project yet.</p>
               )}
+
+              <ProjectContent title={project.title} />
 
               {project.in_progress && <WorkInProgress />}
             </>
