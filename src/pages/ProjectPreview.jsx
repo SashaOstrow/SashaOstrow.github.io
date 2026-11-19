@@ -62,8 +62,8 @@ export default function ProjectPreview() {
               )}
 
               {project.in_progress && project.embed_url && (
-                <p className="mb-4 [font-family:Montserrat,sans-serif] text-[11px] uppercase tracking-[0.14em] text-[#eae6dd]/60">
-                  The live app below is a draft, still in progress
+                <p className="mb-4 [font-family:Georgia,serif] text-[22px] leading-[1.05] text-[#eae6dd] sm:text-[30px]">
+                  drafted app
                 </p>
               )}
 
