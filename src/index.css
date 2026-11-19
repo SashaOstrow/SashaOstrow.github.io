@@ -210,6 +210,19 @@
   }
 }
 
+/* Magazine pages: the front and back covers sit large, and no page has rounded corners. */
+.project-content .pages img,
+.project-content .pages-center img {
+  border-radius: 0;
+}
+
+.project-content .pages-center {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 0;
+}
+
 /* Keep the project layout intact when the original site stylesheet is loaded. */
 .u-share-page {
   @apply max-w-none px-6 py-8 font-body sm:px-10 sm:py-12;
