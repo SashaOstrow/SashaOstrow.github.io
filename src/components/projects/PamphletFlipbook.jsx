@@ -5,7 +5,7 @@ export default function PamphletFlipbook({ title, src }) {
 
   return (
     <section className="pamphlet">
-      <div className="h2">{title}</div>
+      <div className="h2 block w-full !text-center">{title}</div>
       <div className="flipbook" data-pdf={src}>
         <button type="button" className="page-button prevBtn" aria-label="Previous page"
           onClick={() => setPage((p) => Math.max(1, p - 1))}>

@@ -24,7 +24,7 @@ export default function RandellsContent() {
       <ContentHeading>Ad Posters</ContentHeading>
       <ContentRow images={POSTERS} alt="Advertisement poster" originalLayout="posters" />
 
-      <ContentHeading>Information Pamphlets</ContentHeading>
+      <ContentHeading centered>Information Pamphlets</ContentHeading>
       <PamphletFlipbook
         title="Pamphlet 1: Turtles"
         src="https://sashaostrow.github.io/public2/introMediaDesign/turtle.pdf"
