@@ -61,6 +61,12 @@ export default function ProjectPreview() {
                 <p className="mb-8 max-w-2xl [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/90">{project.description}</p>
               )}
 
+              {project.in_progress && project.embed_url && (
+                <p className="mb-4 [font-family:Montserrat,sans-serif] text-[11px] uppercase tracking-[0.14em] text-[#eae6dd]/60">
+                  The live app below is a draft, still in progress
+                </p>
+              )}
+
               {project.embed_url ? (
                 <div className="overflow-hidden rounded-[10px] border border-border bg-transparent">
                   <iframe
