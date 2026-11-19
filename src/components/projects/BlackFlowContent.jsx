@@ -54,7 +54,10 @@ export default function BlackFlowContent() {
         alt="Business card design"
       />
 
-      <FigmaSlidesDropdown />
+      <FigmaSlidesDropdown
+        embedUrl="https://embed.figma.com/slides/Pc2RVGLlIymdwsgd6dCO9G/Black-Flow-Reality?node-id=1-42&embed-host=share"
+        title="Black Flow Reality brand slides"
+      />
     </div>
   );
 }

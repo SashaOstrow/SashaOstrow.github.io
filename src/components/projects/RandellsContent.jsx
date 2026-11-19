@@ -4,6 +4,7 @@ import {
   ContentText,
 } from '@/components/projects/ProjectContentBlocks';
 import PamphletFlipbook from '@/components/projects/PamphletFlipbook';
+import FigmaSlidesDropdown from '@/components/projects/FigmaSlidesDropdown';
 
 const POSTERS = [
   'https://sashaostrow.github.io/public2/introMediaDesign/bearedDragon_ad.png',
@@ -32,6 +33,11 @@ export default function RandellsContent() {
       <PamphletFlipbook
         title="Pamphlet 2: Axolotls"
         src="https://sashaostrow.github.io/public2/introMediaDesign/axolodel.pdf"
+      />
+
+      <FigmaSlidesDropdown
+        embedUrl="https://embed.figma.com/slides/JAN4WgIeHcoY4pJr7Zplad/Randell-s-Brand--Copy-?node-id=1-88&embed-host=share"
+        title="Randell's Reptiles brand slides"
       />
     </div>
   );

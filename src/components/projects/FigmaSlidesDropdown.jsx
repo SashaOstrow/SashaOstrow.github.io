@@ -1,15 +1,12 @@
-const EMBED_URL =
-  'https://embed.figma.com/slides/Pc2RVGLlIymdwsgd6dCO9G/Black-Flow-Reality?node-id=1-42&embed-host=share';
-
-export default function FigmaSlidesDropdown() {
+export default function FigmaSlidesDropdown({ embedUrl, title }) {
   return (
     <div className="slideshow-container">
       <details>
         <summary className="slideshow-toggle">Click here to view extra details</summary>
         <iframe
           className="slideshow-frame"
-          src={EMBED_URL}
-          title="Black Flow Reality brand slides"
+          src={embedUrl}
+          title={title}
           allowFullScreen
         />
       </details>
