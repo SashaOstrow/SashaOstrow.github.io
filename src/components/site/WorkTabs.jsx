@@ -77,7 +77,7 @@ export default function WorkTabs({ projects }) {
 
       {items.length === 0 ? (
         <div className="h3-extra mt-10">Nothing here yet.</div>
-      ) : active === 'design' ? (
+      ) : active === 'design' || active === 'ui_ux' ? (
         <WorkGrid projects={items} />
       ) : (
         <WorkCollage
