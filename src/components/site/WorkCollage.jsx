@@ -26,8 +26,9 @@ export default function WorkCollage({ lead, feature, onOpen }) {
         <Tile
           key={project.id}
           project={project}
-          className="sm:col-start-1"
-          imageClassName="block w-full"
+          className={feature ? 'sm:col-start-1' : 'aspect-[4/3]'}
+          imageClassName={feature ? 'block w-full' : 'absolute inset-0 h-full w-full'}
+          fittingType={feature ? 'fit' : 'fill'}
           onOpen={() => onOpen(i)}
         />
       ))}
