@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Loader2 } from 'lucide-react';
 import WorkGrid from '@/components/site/WorkGrid';
 import WorkCollage from '@/components/site/WorkCollage';
 import ImageLightbox from '@/components/site/ImageLightbox';
@@ -76,7 +77,10 @@ export default function WorkTabs({ projects }) {
       </div>
 
       {items.length === 0 ? (
-        <div className="h3-extra mt-10">Nothing here yet.</div>
+        <div role="status" className="mt-16 flex justify-center">
+          <Loader2 className="h-8 w-8 animate-spin text-[#a8aba8]" />
+          <span className="sr-only">Loading</span>
+        </div>
       ) : active === 'design' || active === 'ui_ux' ? (
         <WorkGrid projects={items} />
       ) : (
