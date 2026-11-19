@@ -171,6 +171,30 @@
   filter: grayscale(1);
 }
 
+/* Keep the original poster rows inside the project page instead of overflowing it. */
+.project-content .image-row,
+.project-content .image-row2 {
+  flex-wrap: wrap;
+  max-width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.project-content .image-row img,
+.project-content .image-row2 img {
+  width: 100%;
+  height: auto;
+  padding: 0;
+}
+
+.project-content .image-row2 img {
+  max-width: 450px;
+}
+
+.project-content .image-row img {
+  max-width: 500px;
+}
+
 /* Keep the project layout intact when the original site stylesheet is loaded. */
 .u-share-page {
   @apply max-w-none px-6 py-8 font-body sm:px-10 sm:py-12;

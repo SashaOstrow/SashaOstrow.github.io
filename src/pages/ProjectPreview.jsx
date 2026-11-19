@@ -7,6 +7,7 @@ import WorkInProgress from '@/components/site/WorkInProgress';
 import ProjectSkills from '@/components/site/ProjectSkills';
 import ProjectContent, { hasProjectContent } from '@/components/projects/ProjectContent';
 import SiteFooter from '@/components/site/SiteFooter';
+import SiteNavbar from '@/components/site/SiteNavbar';
 import useSiteStyles from '@/hooks/useSiteStyles';
 
 export default function ProjectPreview() {
@@ -30,8 +31,9 @@ export default function ProjectPreview() {
 
   return (
     <>
+      <SiteNavbar alwaysVisible />
       <main className="min-h-screen max-w-none bg-transparent px-4 py-8 text-foreground sm:px-10 sm:py-12">
-        <div className="mx-auto w-full max-w-[1700px]">
+        <div className="project-content mx-auto w-full max-w-[1700px] overflow-hidden">
           <Link to="/#projects" className="mb-8 inline-flex items-center gap-2 [font-family:Montserrat,sans-serif] text-[11px] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground">
             <ArrowLeft className="h-4 w-4" />Back to UI/UX
           </Link>

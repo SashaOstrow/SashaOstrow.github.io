@@ -3,11 +3,12 @@ import { Link } from 'react-router-dom';
 
 const LOGO = 'https://sashaostrow.github.io/public/my%20logo.png';
 
-export default function SiteNavbar() {
+export default function SiteNavbar({ alwaysVisible = false }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
+    if (alwaysVisible) return;
     let lastScrollY = window.scrollY;
 
     const onScroll = () => {
@@ -18,10 +19,10 @@ export default function SiteNavbar() {
 
     window.addEventListener('scroll', onScroll);
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [alwaysVisible]);
 
   return (
-    <header className={`navbar${hidden ? ' is-hidden' : ''}`} id="main-navbar">
+    <header className={`navbar${!alwaysVisible && hidden ? ' is-hidden' : ''}`} id="main-navbar">
       <div className="navbar__container">
         <a href="/" className="navbar__brand">
           <img src={LOGO} alt="Site Logo" className="navbar-logo" />
