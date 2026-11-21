@@ -63,7 +63,9 @@ export default function ProjectPreview() {
                 </div>
               </div>
 
-              <hr className="mb-8 border-0 border-t border-[#eae6dd]/15" />
+              {(project.embed_url || hasProjectContent(project.title)) && (
+                <hr className="mb-8 border-0 border-t border-[#eae6dd]/15" />
+              )}
 
               {project.description && (
                 <p className="mx-auto mb-8 max-w-2xl text-center [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/90">{project.description}</p>
