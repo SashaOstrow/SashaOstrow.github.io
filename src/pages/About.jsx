@@ -43,6 +43,10 @@ export default function About() {
               creative side and do something I love.
             </p>
 
+            <p className="mt-6 -rotate-3 [font-family:'Great Vibes',cursive] text-[38px] leading-none text-[#eae6dd]">
+              Sasha Ostrow
+            </p>
+
             <div className="mt-8 flex flex-wrap items-center gap-2.5">
               <a className={PILL} href={RESUME} target="_blank" rel="noreferrer">
                 Resume
