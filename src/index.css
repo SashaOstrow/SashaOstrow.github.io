@@ -228,17 +228,6 @@
   background-color: #1a1d23;
 }
 
-/* Photography page Back button: outline only, filled with a lighter tone on hover. */
-.photography-page .b2 {
-  background-color: transparent;
-  color: #eae6dd;
-  border: 1px solid #ffffff;
-}
-
-.photography-page .b2:hover {
-  background-color: #2e333c;
-  color: #ffffff;
-}
 
 /* Keep the project layout intact when the original site stylesheet is loaded. */
 .u-share-page {

@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import ProjectSkills from '@/components/site/ProjectSkills';
 import BackToWorkLink from '@/components/site/BackToWorkLink';
+import BackButton from '@/components/site/BackButton';
 import PhotographyLightbox from '@/components/projects/PhotographyLightbox';
 
 const SKILLS = ['Premiere Pro', 'Photoshop'];
@@ -109,13 +109,7 @@ export default function PhotographyContent() {
         ))}
       </div>
 
-      <div className="center">
-        <Link to="/#projects">
-          <button className="b2" type="button">
-            Back
-          </button>
-        </Link>
-      </div>
+      <BackButton />
     </>
   );
 }

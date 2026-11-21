@@ -9,6 +9,7 @@ import ProjectContent, { hasProjectContent } from '@/components/projects/Project
 import SiteFooter from '@/components/site/SiteFooter';
 import SiteNavbar from '@/components/site/SiteNavbar';
 import BackToWorkLink from '@/components/site/BackToWorkLink';
+import BackButton from '@/components/site/BackButton';
 import useSiteStyles from '@/hooks/useSiteStyles';
 
 export default function ProjectPreview() {
@@ -90,6 +91,8 @@ export default function ProjectPreview() {
               <ProjectContent title={project.title} />
 
               {project.in_progress && <WorkInProgress />}
+
+              <BackButton />
             </>
           )}
         </div>

@@ -6,6 +6,7 @@ import { base44 } from '@/api/base44Client';
 import CanvaSlideshow from '@/components/site/CanvaSlideshow';
 import ProjectSkills from '@/components/site/ProjectSkills';
 import SiteNavbar from '@/components/site/SiteNavbar';
+import BackButton from '@/components/site/BackButton';
 import useSiteStyles from '@/hooks/useSiteStyles';
 
 export default function UShare() {
@@ -55,6 +56,7 @@ export default function UShare() {
                 through photo and video content.
               </p>
               <CanvaSlideshow title={project.title} />
+              <BackButton />
             </>
           ) : <h1 className="font-heading text-3xl">Project not found</h1>}
         </div>
