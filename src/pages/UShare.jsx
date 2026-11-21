@@ -45,6 +45,12 @@ export default function UShare() {
               Through its housing services and community-oriented spaces, U-share helps people connect, settle into
               life in Japan, and experience a more welcoming living environment.
             </p>
+            <hr className="mx-auto mb-8 max-w-3xl border-0 border-t border-[#eae6dd]/15" />
+            <p className="mx-auto mb-10 max-w-3xl text-center [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/90">
+              Created and edited video content for TikTok and Instagram to support social media engagement and brand
+              visibility. Conducted international phone calls, assisted with event hosting, and documented events
+              through photo and video content.
+            </p>
             <CanvaSlideshow title={project.title} />
           </>
         ) : <h1 className="font-heading text-3xl">Project not found</h1>}
