@@ -61,7 +61,7 @@ export default function About() {
               Sasha Ostrow
             </p>
 
-            <div className="footer-actions mt-8 flex-wrap">
+            <div className="footer-actions about-actions mt-8 flex-wrap">
               <a className="b1" href={RESUME} target="_blank" rel="noreferrer">
                 Resume
               </a>

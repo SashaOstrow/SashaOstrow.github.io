@@ -108,6 +108,23 @@
   }
 }
 
+/* Smaller versions of the footer buttons for the About page. */
+.about-actions .b1 {
+  padding: 12px 36px;
+  font-size: 13px;
+}
+
+.about-actions .social-buttons {
+  padding: 0;
+  gap: 10px;
+}
+
+.about-actions .icon-button {
+  width: 38px;
+  height: 38px;
+  font-size: 15px;
+}
+
 /* Handwritten signature used at the end of the About text. */
 .signature {
   font-family: 'Chopin Script', 'Snell Roundhand', cursive;
