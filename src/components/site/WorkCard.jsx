@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom';
 
 export default function WorkCard({ project, large = false, onOpen }) {
+  const hasOwnPage = project.title === 'Photography';
+  const pagePath = hasOwnPage ? '/projects/photography' : `/projects/preview/${project.id}`;
+
   return (
     <div className="h-full rounded-[20px] p-5 text-center shadow-[0_4px_8px_rgba(0,0,0,0.1)]">
       {project.image &&
@@ -30,8 +33,8 @@ export default function WorkCard({ project, large = false, onOpen }) {
         </div>
       )}
       <div className="h2">{project.title}</div>
-      {project.embed_url || project.in_progress || project.skills?.length ? (
-        <Link to={`/projects/preview/${project.id}`} className="b1 inline-block">
+      {project.embed_url || project.in_progress || project.skills?.length || hasOwnPage ? (
+        <Link to={pagePath} className="b1 inline-block">
           Explore
         </Link>
       ) : (

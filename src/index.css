@@ -223,6 +223,11 @@
   padding: 0;
 }
 
+/* Photography page keeps the original site's own page background. */
+.photography-page {
+  background-color: #1a1d23;
+}
+
 /* Keep the project layout intact when the original site stylesheet is loaded. */
 .u-share-page {
   @apply max-w-none px-6 py-8 font-body sm:px-10 sm:py-12;

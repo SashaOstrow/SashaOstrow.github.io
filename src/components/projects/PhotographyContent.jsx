@@ -75,7 +75,8 @@ export default function PhotographyContent() {
             <iframe
               src={video.src}
               title="JCOM 241 video project"
-              className="aspect-video w-full rounded-[10px]"
+              width="560"
+              height="315"
               frameBorder="0"
               allowFullScreen
             />
