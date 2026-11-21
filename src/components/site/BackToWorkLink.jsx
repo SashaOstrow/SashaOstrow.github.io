@@ -28,7 +28,7 @@ export default function BackToWorkLink({ category }) {
   return (
     <Link
       to="/#projects"
-      className={`fixed left-6 top-[86px] z-[900] inline-flex items-center gap-3 rounded-none bg-[#1a1d23] px-6 py-4 [font-family:Montserrat,sans-serif] text-[11px] uppercase tracking-[0.14em] text-muted-foreground transition-all duration-300 hover:text-foreground ${
+      className={`fixed left-6 top-[86px] z-[900] inline-flex items-center gap-2 rounded-none bg-[#1a1d23] px-4 py-2.5 [font-family:Montserrat,sans-serif] text-[11px] uppercase tracking-[0.14em] text-muted-foreground transition-all duration-300 hover:text-foreground ${
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-4 opacity-0'
       }`}
     >
