@@ -12,7 +12,7 @@ export function ContentHeading({ children, centered = false }) {
 
 export function ContentText({ children }) {
   return (
-    <p className="mb-6 max-w-3xl [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/90">
+    <p className="mx-auto mb-6 max-w-3xl text-center [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/90">
       {children}
     </p>
   );
@@ -20,7 +20,7 @@ export function ContentText({ children }) {
 
 export function ContentNote({ children }) {
   return (
-    <p className="mb-8 max-w-3xl [font-family:Montserrat,sans-serif] text-[13px] leading-relaxed text-[#eae6dd]/60">
+    <p className="mx-auto mb-8 max-w-3xl text-center [font-family:Montserrat,sans-serif] text-[13px] leading-relaxed text-[#eae6dd]/60">
       {children}
     </p>
   );

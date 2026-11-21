@@ -64,7 +64,7 @@ export default function ProjectPreview() {
               </div>
 
               {project.description && (
-                <p className="mb-8 max-w-2xl [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/90">{project.description}</p>
+                <p className="mx-auto mb-8 max-w-2xl text-center [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/90">{project.description}</p>
               )}
 
               {project.in_progress && project.embed_url && (
