@@ -81,14 +81,13 @@ export default function PhotographyContent() {
         </div>
       </div>
 
-      <div className="image-row">
+      <div className="image-row items-start">
         {VIDEOS.map((video) => (
           <div key={video.src} className="video-card">
             <iframe
               src={video.src}
               title="JCOM 241 video project"
-              width="560"
-              height="315"
+              className="aspect-video w-full rounded-[10px]"
               frameBorder="0"
               referrerPolicy="strict-origin-when-cross-origin"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
