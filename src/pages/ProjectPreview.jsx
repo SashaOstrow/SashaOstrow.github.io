@@ -1,13 +1,14 @@
 import { useEffect } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowLeft, ExternalLink, Loader2 } from 'lucide-react';
+import { ExternalLink, Loader2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import WorkInProgress from '@/components/site/WorkInProgress';
 import ProjectSkills from '@/components/site/ProjectSkills';
 import ProjectContent, { hasProjectContent } from '@/components/projects/ProjectContent';
 import SiteFooter from '@/components/site/SiteFooter';
 import SiteNavbar from '@/components/site/SiteNavbar';
+import BackToWorkLink from '@/components/site/BackToWorkLink';
 import useSiteStyles from '@/hooks/useSiteStyles';
 
 export default function ProjectPreview() {
@@ -34,9 +35,7 @@ export default function ProjectPreview() {
       <SiteNavbar alwaysVisible />
       <main className="min-h-screen max-w-none bg-transparent px-4 py-8 text-foreground sm:px-10 sm:py-12">
         <div className="project-content mx-auto w-full max-w-[1700px] overflow-hidden">
-          <Link to="/#projects" className="fixed left-6 top-[86px] z-[900] inline-flex items-center gap-2 rounded-none bg-[#1a1d23] px-4 py-2.5 [font-family:Montserrat,sans-serif] text-[11px] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="h-4 w-4" />Back to UI/UX
-          </Link>
+          <BackToWorkLink />
 
           {isPending ? (
             <div role="status" className="flex min-h-72 items-center justify-center">
