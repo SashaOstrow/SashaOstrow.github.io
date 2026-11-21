@@ -8,9 +8,9 @@ export default function Photography() {
   return (
     <>
       <SiteNavbar alwaysVisible />
-      <main className="photography-page min-h-screen text-foreground">
+      <div className="photography-page min-h-screen text-foreground">
         <PhotographyContent />
-      </main>
+      </div>
     </>
   );
 }
