@@ -4,7 +4,7 @@ import ImageLightbox from '@/components/site/ImageLightbox';
 
 export function ContentHeading({ children, centered = false }) {
   return (
-    <h2 className={`mb-4 mt-12 [font-family:Georgia,serif] text-[22px] leading-tight text-[#eae6dd] sm:text-[28px] ${centered ? 'w-full text-center' : ''}`}>
+    <h2 className={`mb-4 mt-12 w-full text-center [font-family:Georgia,serif] text-[22px] leading-tight text-[#eae6dd] sm:text-[28px] ${centered ? 'w-full text-center' : ''}`}>
       {children}
     </h2>
   );
