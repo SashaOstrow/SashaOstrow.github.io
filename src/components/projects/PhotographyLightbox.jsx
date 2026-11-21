@@ -46,7 +46,7 @@ export default function PhotographyLightbox({ photos, index, onClose, onNavigate
       <img
         src={photos[index]}
         alt="JCOM 241 photography project"
-        className="max-h-[88vh] max-w-full object-contain"
+        className="h-[86vh] w-full object-contain"
         onClick={(e) => e.stopPropagation()}
       />
 
