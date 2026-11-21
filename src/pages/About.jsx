@@ -12,12 +12,6 @@ const RESUME = 'https://sashaostrow.github.io/public/SashaOstrow_Resume.pdf';
 const EMAIL = 'mailto:sostrow@uoregon.edu';
 const LINKEDIN = 'https://www.linkedin.com/in/sasha-ostrow/';
 
-const PILL =
-  'inline-flex items-center rounded-full border border-white/30 bg-white/10 px-4 py-2 [font-family:Montserrat,sans-serif] text-[11px] uppercase tracking-[0.14em] text-[#eae6dd] backdrop-blur-md transition-colors hover:border-black hover:bg-black hover:text-white';
-
-const ICON =
-  'inline-flex h-[34px] w-[34px] items-center justify-center rounded-full border border-white/30 bg-white/10 text-[13px] leading-none text-[#eae6dd] backdrop-blur-md transition-colors hover:border-black hover:bg-black hover:text-white';
-
 export default function About() {
   useSiteStyles();
 
@@ -67,16 +61,24 @@ export default function About() {
               Sasha Ostrow
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-2.5">
-              <a className={PILL} href={RESUME} target="_blank" rel="noreferrer">
+            <div className="footer-actions mt-8 flex-wrap">
+              <a className="b1" href={RESUME} target="_blank" rel="noreferrer">
                 Resume
               </a>
-              <a className={ICON} href={EMAIL} aria-label="Email me">
-                <i className="fas fa-envelope"></i>
-              </a>
-              <a className={ICON} href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                <i className="fab fa-linkedin-in"></i>
-              </a>
+              <div className="social-buttons">
+                <a className="icon-button" href={EMAIL} aria-label="Email me">
+                  <i className="fas fa-envelope"></i>
+                </a>
+                <a
+                  className="icon-button"
+                  href={LINKEDIN}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn"
+                >
+                  <i className="fab fa-linkedin-in"></i>
+                </a>
+              </div>
             </div>
           </div>
 
