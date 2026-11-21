@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import ProjectSkills from '@/components/site/ProjectSkills';
 
-const SKILLS = ['Premiere Pro'];
+const SKILLS = ['Premiere Pro', 'Photoshop'];
 
 const BASE = 'https://sashaostrow.github.io/public2/JCOM_photos/JCOM_photos';
 
