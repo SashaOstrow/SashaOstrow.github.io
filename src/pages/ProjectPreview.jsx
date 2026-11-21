@@ -34,10 +34,7 @@ export default function ProjectPreview() {
       <SiteNavbar alwaysVisible />
       <main className="min-h-screen max-w-none bg-transparent px-4 py-8 text-foreground sm:px-10 sm:py-12">
         <div className="project-content mx-auto w-full max-w-[1700px] overflow-hidden">
-          <Link
-            to="/#projects"
-            className="liquid-glass fixed bottom-6 left-6 z-50 inline-flex items-center gap-2 rounded-full px-4 py-2.5 [font-family:Montserrat,sans-serif] text-[11px] uppercase tracking-[0.14em] text-[#eae6dd] transition-colors hover:bg-[#eae6dd] hover:text-[#1a1d23]"
-          >
+          <Link to="/#projects" className="mb-8 inline-flex items-center gap-2 [font-family:Montserrat,sans-serif] text-[11px] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground">
             <ArrowLeft className="h-4 w-4" />Back to UI/UX
           </Link>
 
