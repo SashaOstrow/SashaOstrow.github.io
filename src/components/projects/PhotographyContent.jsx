@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import ProjectSkills from '@/components/site/ProjectSkills';
 import BackToWorkLink from '@/components/site/BackToWorkLink';
+import PhotographyLightbox from '@/components/projects/PhotographyLightbox';
 
 const SKILLS = ['Premiere Pro', 'Photoshop'];
 
@@ -37,6 +38,9 @@ const VIDEOS = [
 export default function PhotographyContent() {
   const [active, setActive] = useState(null);
 
+  const navigate = (step) =>
+    setActive((current) => (current + step + PHOTOS.length) % PHOTOS.length);
+
   return (
     <>
       <BackToWorkLink category="design" />
@@ -58,21 +62,23 @@ export default function PhotographyContent() {
       </div>
 
       <div className="gallery">
-        {PHOTOS.map((photo) => (
+        {PHOTOS.map((photo, i) => (
           <img
             key={photo.src}
             src={photo.src}
             alt="JCOM 241 photography project"
             className={`clickable-img ${photo.size}`.trim()}
-            onClick={() => setActive(photo.src)}
+            onClick={() => setActive(i)}
           />
         ))}
       </div>
 
-      <div className="lightbox" style={{ display: active ? 'block' : 'none' }} onClick={() => setActive(null)}>
-        <span className="close">×</span>
-        <img className="lightbox-content" id="lightbox-img" src={active || ''} alt="" />
-      </div>
+      <PhotographyLightbox
+        photos={PHOTOS.map((photo) => photo.src)}
+        index={active}
+        onClose={() => setActive(null)}
+        onNavigate={navigate}
+      />
 
       <div className="padding">
         <h2 className="my-[10px] text-center [font-family:Georgia,serif] text-[44px] leading-[1.05] text-[#eae6dd] sm:text-[60px]">
