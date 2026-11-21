@@ -35,6 +35,12 @@ export default function UShare() {
         ) : project ? (
           <>
             <h1 className="h1-small mb-8 font-normal !text-left !text-foreground">{project.title}</h1>
+            <p className="mx-auto mb-10 max-w-3xl text-center [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/90">
+              During my time abroad in Tokyo, Japan I worked for U-share, a Tokyo-based housing company focused on
+              providing accessible housing and shared living experiences for both local and international residents.
+              Through its housing services and community-oriented spaces, U-share helps people connect, settle into
+              life in Japan, and experience a more welcoming living environment.
+            </p>
             <CanvaSlideshow title={project.title} />
           </>
         ) : <h1 className="font-heading text-3xl">Project not found</h1>}
