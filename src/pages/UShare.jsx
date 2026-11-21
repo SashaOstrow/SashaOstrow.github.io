@@ -39,6 +39,7 @@ export default function UShare() {
               <h1 className="h1-small font-normal !text-left !text-foreground">{project.title}</h1>
               <ProjectSkills skills={project.skills} />
             </div>
+            <hr className="mb-8 border-0 border-t border-[#eae6dd]/15" />
             <p className="mx-auto mb-10 max-w-3xl text-center [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/90">
               During my time abroad in Tokyo, Japan I worked for U-share, a Tokyo-based housing company focused on
               providing accessible housing and shared living experiences for both local and international residents.
