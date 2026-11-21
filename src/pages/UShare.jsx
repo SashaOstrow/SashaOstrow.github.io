@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import CanvaSlideshow from '@/components/site/CanvaSlideshow';
+import ProjectSkills from '@/components/site/ProjectSkills';
 import useSiteStyles from '@/hooks/useSiteStyles';
 
 export default function UShare() {
@@ -34,7 +35,10 @@ export default function UShare() {
           <div role="status" className="flex min-h-72 items-center justify-center"><Loader2 className="h-6 w-6 animate-spin" /><span className="sr-only">Loading u-share</span></div>
         ) : project ? (
           <>
-            <h1 className="h1-small mb-8 font-normal !text-left !text-foreground">{project.title}</h1>
+            <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+              <h1 className="h1-small font-normal !text-left !text-foreground">{project.title}</h1>
+              <ProjectSkills skills={project.skills} />
+            </div>
             <p className="mx-auto mb-10 max-w-3xl text-center [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/90">
               During my time abroad in Tokyo, Japan I worked for U-share, a Tokyo-based housing company focused on
               providing accessible housing and shared living experiences for both local and international residents.
