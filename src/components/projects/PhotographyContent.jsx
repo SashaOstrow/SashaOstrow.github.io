@@ -74,11 +74,12 @@ export default function PhotographyContent() {
         <img className="lightbox-content" id="lightbox-img" src={active || ''} alt="" />
       </div>
 
-      <div className="padding">
-        <div className="h1">Videos</div>
-        <div className="h2">
+      <div className="mx-auto w-full max-w-[1700px] px-4 pb-10 pt-14 sm:px-10">
+        <h2 className="[font-family:Georgia,serif] text-[44px] leading-[1.05] text-[#eae6dd] sm:text-[60px]">Videos</h2>
+        <hr className="mb-8 mt-6 border-0 border-t border-[#eae6dd]/15" />
+        <p className="mx-auto mb-8 max-w-2xl text-center [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/90">
           The final part of this class was about learning how to make a short video and tell a story.
-        </div>
+        </p>
       </div>
 
       <div className="image-row">
@@ -94,7 +95,9 @@ export default function PhotographyContent() {
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
             />
-            <div className="h2">{video.caption}</div>
+            <p className="mx-auto mt-4 max-w-2xl text-center [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/90">
+              {video.caption}
+            </p>
           </div>
         ))}
       </div>
