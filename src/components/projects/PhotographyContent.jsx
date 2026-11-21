@@ -78,6 +78,8 @@ export default function PhotographyContent() {
               width="560"
               height="315"
               frameBorder="0"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
             />
             <div className="h2">{video.caption}</div>
