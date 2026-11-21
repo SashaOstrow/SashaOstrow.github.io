@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import ProjectSkills from '@/components/site/ProjectSkills';
+import BackToWorkLink from '@/components/site/BackToWorkLink';
 
 const SKILLS = ['Premiere Pro', 'Photoshop'];
 
@@ -38,7 +39,9 @@ export default function PhotographyContent() {
 
   return (
     <>
-      <div className="mx-auto w-full max-w-[1700px] px-4 pt-8 sm:px-10 sm:pt-12">
+      <BackToWorkLink category="design" />
+
+      <div className="mx-auto w-full max-w-[1700px] px-4 pt-16 sm:px-10 sm:pt-20">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <h1 className="[font-family:Georgia,serif] text-[44px] leading-[1.05] text-[#eae6dd] sm:text-[60px]">Photos</h1>
           <ProjectSkills skills={SKILLS} />
