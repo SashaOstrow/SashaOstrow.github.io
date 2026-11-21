@@ -96,7 +96,9 @@ export default function PhotographyContent() {
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
             />
-            <div className="h2">{video.caption}</div>
+            <p className="mt-[10px] px-[50px] py-5 text-center [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/90">
+              {video.caption}
+            </p>
           </div>
         ))}
       </div>
