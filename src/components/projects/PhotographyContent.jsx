@@ -1,5 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import ProjectSkills from '@/components/site/ProjectSkills';
+
+const SKILLS = ['Premiere Pro'];
 
 const BASE = 'https://sashaostrow.github.io/public2/JCOM_photos/JCOM_photos';
 
@@ -35,14 +38,20 @@ export default function PhotographyContent() {
 
   return (
     <>
-      <div className="padding">
-        <div className="h1">Photos</div>
-        <div className="h2">
+      <div className="mx-auto w-full max-w-[1700px] px-4 pt-8 sm:px-10 sm:pt-12">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <h1 className="[font-family:Georgia,serif] text-[44px] leading-[1.05] text-[#eae6dd] sm:text-[60px]">Photos</h1>
+          <ProjectSkills skills={SKILLS} />
+        </div>
+
+        <hr className="mb-8 border-0 border-t border-[#eae6dd]/15" />
+
+        <p className="mx-auto mb-8 max-w-2xl text-center [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/90">
           A class I took my junior year as one of my elective classes is JCOM 241, Multimedia Techniques.
           This class is about guiding the students through the learning process of understanding how to use a
           camera and mics. Although, the class isn&apos;t about just learning how to use these tools, its about
           telling a story through these medias and how to make something ordinary interesting
-        </div>
+        </p>
       </div>
 
       <div className="gallery">
