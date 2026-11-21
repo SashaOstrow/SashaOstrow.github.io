@@ -46,8 +46,11 @@ export default function ProjectPreview() {
             <h1 className="font-heading text-3xl">Project not found</h1>
           ) : (
             <>
-              <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-                <h1 className="[font-family:Georgia,serif] text-[44px] leading-[1.05] text-[#eae6dd] sm:text-[60px]">{project.title}</h1>
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+                  <h1 className="[font-family:Georgia,serif] text-[44px] leading-[1.05] text-[#eae6dd] sm:text-[60px]">{project.title}</h1>
+                  <ProjectSkills skills={project.skills} />
+                </div>
                 {project.embed_url && (
                   <a
                     href={project.embed_url}
@@ -59,8 +62,6 @@ export default function ProjectPreview() {
                   </a>
                 )}
               </div>
-
-              <ProjectSkills skills={project.skills} />
 
               {project.description && (
                 <p className="mb-8 max-w-2xl [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/90">{project.description}</p>

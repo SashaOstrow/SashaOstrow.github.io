@@ -6,7 +6,7 @@ export default function ProjectSkills({ skills = [] }) {
   if (tools.length === 0) return null;
 
   return (
-    <div className="mb-8 flex flex-wrap items-center gap-4">
+    <div className="flex flex-wrap items-center gap-4">
       <span className="[font-family:Montserrat,sans-serif] text-[11px] uppercase tracking-[0.14em] text-[#eae6dd]/60">
         Skills used:
       </span>
