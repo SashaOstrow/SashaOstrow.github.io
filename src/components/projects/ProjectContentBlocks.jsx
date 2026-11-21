@@ -26,10 +26,11 @@ export function ContentNote({ children }) {
   );
 }
 
-export function ContentRow({ images, alt, originalLayout }) {
+export function ContentRow({ images, alt, originalLayout, columns }) {
   const [index, setIndex] = useState(null);
   const rowClass = originalLayout === 'posters' ? 'image-row2'
     : originalLayout === 'images' ? 'image-row'
+    : columns === 2 ? 'mx-auto mb-8 grid w-full max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2'
     : 'mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3';
   const slides = images.map((src, i) => ({ id: `${src}-${i}`, image: src, title: alt || '' }));
 

@@ -66,6 +66,7 @@ export default function WritingConceptsContent() {
           'https://sashaostrow.github.io/public2/Campaign/campaign/Webpage2.png',
         ]}
         alt="Prismacolor advertising webpage"
+        columns={2}
       />
       <ContentText>
         For my second idea, Prismacolor would add a new tab on their website, where they would have a
