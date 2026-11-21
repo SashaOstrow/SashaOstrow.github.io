@@ -1,0 +1,96 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+
+const BASE = 'https://sashaostrow.github.io/public2/JCOM_photos/JCOM_photos';
+
+const PHOTOS = [
+  { src: `${BASE}/Detail.png`, size: 'tall' },
+  { src: `${BASE}/676A9311.png`, size: '' },
+  { src: `${BASE}/headshot2.png`, size: '' },
+  { src: `${BASE}/alt_action.png`, size: 'wide' },
+  { src: `${BASE}/alternative_angle.png`, size: 'normal' },
+  { src: `${BASE}/Close-up.png`, size: 'big' },
+  { src: `${BASE}/Medium.png`, size: 'normal' },
+  { src: `${BASE}/Ostrow_Indoor_portrait.png`, size: '' },
+  { src: `${BASE}/Overall.png`, size: 'normal' },
+  { src: `${BASE}/SashaOstrow_Techniques03.png`, size: '' },
+  { src: `${BASE}/headshot1.png`, size: '' },
+];
+
+const VIDEOS = [
+  {
+    src: 'https://www.youtube.com/embed/zbZZxQ9dqHE',
+    caption:
+      'This video was meant to be a practice assignment to be able to put together everything we learned in the class so far in a way that all worked together',
+  },
+  {
+    src: 'https://www.youtube.com/embed/2uK_c8lyyuw',
+    caption:
+      'This was our final assignment for the class. Through the term we worked on many subjects, and this is meant to display how much we learned and how far we could push ourselves',
+  },
+];
+
+export default function PhotographyContent() {
+  const [active, setActive] = useState(null);
+
+  return (
+    <>
+      <div className="padding">
+        <div className="h1">Photos</div>
+        <div className="h2">
+          A class I took my junior year as one of my elective classes is JCOM 241, Multimedia Techniques.
+          This class is about guiding the students through the learning process of understanding how to use a
+          camera and mics. Although, the class isn&apos;t about just learning how to use these tools, its about
+          telling a story through these medias and how to make something ordinary interesting
+        </div>
+      </div>
+
+      <div className="gallery">
+        {PHOTOS.map((photo) => (
+          <img
+            key={photo.src}
+            src={photo.src}
+            alt="JCOM 241 photography project"
+            className={`clickable-img ${photo.size}`.trim()}
+            onClick={() => setActive(photo.src)}
+          />
+        ))}
+      </div>
+
+      <div className="lightbox" style={{ display: active ? 'block' : 'none' }} onClick={() => setActive(null)}>
+        <span className="close">×</span>
+        <img className="lightbox-content" id="lightbox-img" src={active || ''} alt="" />
+      </div>
+
+      <div className="padding">
+        <div className="h1">Videos</div>
+        <div className="h2">
+          The final part of this class was about learning how to make a short video and tell a story.
+        </div>
+      </div>
+
+      <div className="image-row">
+        {VIDEOS.map((video) => (
+          <div key={video.src} className="video-card">
+            <iframe
+              src={video.src}
+              title="JCOM 241 video project"
+              className="aspect-video w-full rounded-[10px]"
+              frameBorder="0"
+              allowFullScreen
+            />
+            <div className="h2">{video.caption}</div>
+          </div>
+        ))}
+      </div>
+
+      <div className="center">
+        <Link to="/#projects">
+          <button className="b2" type="button">
+            Back
+          </button>
+        </Link>
+      </div>
+    </>
+  );
+}
