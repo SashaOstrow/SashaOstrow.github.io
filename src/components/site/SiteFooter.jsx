@@ -1,3 +1,5 @@
+import { PILL, ICON } from '@/components/site/pillStyles';
+
 const ASSETS = 'https://sashaostrow.github.io';
 
 export default function SiteFooter() {
@@ -8,18 +10,19 @@ export default function SiteFooter() {
           <div className="h1">____________</div>
           <div className="footer-row">
             <div className="footer-actions">
-              <a className="b1" href={`${ASSETS}/public/SashaOstrow_Resume.pdf`} target="_blank" rel="noreferrer">
+              <a className={PILL} href={`${ASSETS}/public/SashaOstrow_Resume.pdf`} target="_blank" rel="noreferrer">
                 Resume
               </a>
               <div className="social-buttons">
-                <a href="mailto:sostrow@uoregon.edu" className="icon-button">
+                <a href="mailto:sostrow@uoregon.edu" className={ICON} aria-label="Email me">
                   <i className="fas fa-envelope"></i>
                 </a>
                 <a
                   href="https://www.linkedin.com/in/sasha-ostrow/"
                   target="_blank"
                   rel="noreferrer"
-                  className="icon-button"
+                  className={ICON}
+                  aria-label="LinkedIn"
                 >
                   <i className="fab fa-linkedin-in"></i>
                 </a>
