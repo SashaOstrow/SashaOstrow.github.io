@@ -52,7 +52,7 @@ export default function WritingConceptsContent() {
       </ContentText>
 
       <ContentHeading>Bus Design</ContentHeading>
-      <ContentImage src="https://sashaostrow.github.io/public2/Campaign/campaign/bus.1.png" alt="Prismacolor bus design" wide />
+      <ContentImage src="https://sashaostrow.github.io/public2/Campaign/campaign/bus.1.png" alt="Prismacolor bus design" wide small />
       <ContentText>
         For the bus, I&apos;d hope to be able to take advantage of the city life and have multiple buses
         with this design so the world could see what Prismacolor has to offer outside of the digital

@@ -56,12 +56,12 @@ export function ContentRow({ images, alt, originalLayout }) {
   );
 }
 
-export function ContentImage({ src, alt, wide = false }) {
+export function ContentImage({ src, alt, wide = false, small = false }) {
   return (
     <Image
       src={src}
       alt={alt}
-      className={`mb-8 w-full rounded-[10px] ${wide ? '' : 'mx-auto max-w-xl'}`}
+      className={`mb-8 w-full rounded-[10px] ${wide ? (small ? 'mx-auto max-w-[50%]' : '') : 'mx-auto max-w-xl'}`}
     />
   );
 }
