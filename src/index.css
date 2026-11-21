@@ -108,6 +108,13 @@
   }
 }
 
+/* Handwritten signature used at the end of the About text. */
+.signature {
+  font-family: 'Chopin Script', 'Snell Roundhand', cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
 /* Smoked, translucent glass with a fine bevel, matching the reference. */
 .liquid-glass {
   position: relative;
