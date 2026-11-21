@@ -15,6 +15,9 @@ const LINKEDIN = 'https://www.linkedin.com/in/sasha-ostrow/';
 const PILL =
   'inline-flex items-center rounded-full border border-white/30 bg-white/10 px-4 py-2 [font-family:Montserrat,sans-serif] text-[11px] uppercase tracking-[0.14em] text-[#eae6dd] backdrop-blur-md transition-colors hover:border-black hover:bg-black hover:text-white';
 
+const ICON =
+  'inline-flex h-[34px] w-[34px] items-center justify-center rounded-full border border-white/30 bg-white/10 text-[13px] leading-none text-[#eae6dd] backdrop-blur-md transition-colors hover:border-black hover:bg-black hover:text-white';
+
 export default function About() {
   useSiteStyles();
 
@@ -68,10 +71,10 @@ export default function About() {
               <a className={PILL} href={RESUME} target="_blank" rel="noreferrer">
                 Resume
               </a>
-              <a className={PILL} href={EMAIL} aria-label="Email me">
+              <a className={ICON} href={EMAIL} aria-label="Email me">
                 <i className="fas fa-envelope"></i>
               </a>
-              <a className={PILL} href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <a className={ICON} href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="LinkedIn">
                 <i className="fab fa-linkedin-in"></i>
               </a>
             </div>
