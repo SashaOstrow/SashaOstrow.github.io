@@ -35,7 +35,7 @@ export default function ProjectPreview() {
       <SiteNavbar alwaysVisible />
       <main className="min-h-screen max-w-none bg-transparent px-4 py-8 text-foreground sm:px-10 sm:py-12">
         <div className="project-content mx-auto w-full max-w-[1700px] overflow-hidden">
-          <BackToWorkLink />
+          <BackToWorkLink category={project?.category} />
 
           {isPending ? (
             <div role="status" className="flex min-h-72 items-center justify-center">

@@ -2,8 +2,15 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 
-export default function BackToWorkLink({ label = 'Back to UI/UX' }) {
+const LABELS = {
+  illustration: 'Back to Illustration',
+  ui_ux: 'Back to UI/UX',
+  design: 'Back to Design',
+};
+
+export default function BackToWorkLink({ category }) {
   const [visible, setVisible] = useState(true);
+  const label = LABELS[category] || 'Back to UI/UX';
 
   useEffect(() => {
     let lastScrollY = window.scrollY;
