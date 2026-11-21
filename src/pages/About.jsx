@@ -36,11 +36,32 @@ export default function About() {
               About me
             </h1>
 
-            <p className="mt-6 [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/90">
-              Hello! I'm Sasha Ostrow. I love anything that allows me to be creative and push me to my full
-              potential. I've always been a creative kid, which got me in trouble a few times doodling on
-              homework, but I use those flaws to make myself stronger. I knew that I needed to pursue my
-              creative side and do something I love.
+            <div className="mt-6 space-y-5 [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/90">
+              <p className="text-[#eae6dd]">Hello! I’m Sasha Ostrow</p>
+              <p>
+                I've grown up in the Portland Metro area my whole life and growing up surrounded by Oregon’s
+                nature, from its diverse landscapes and trees to its wildlife and changing seasons, has shaped
+                the way I see and appreciate the world around me.
+              </p>
+              <p>
+                One thing to know about me is, I love being creative and I have a passion to be the most
+                creative version of myself. I believe that everyone has a different way of thinking and finding
+                inspiration, and I’m constantly exploring what sparks my own creative process. Through
+                advertising, I hope to continue discovering new perspectives, experimenting with ideas, and
+                turning creative thinking into meaningful work.
+              </p>
+              <p>
+                I want to make myself proud of the work I create. I approach every opportunity as a chance to
+                learn, whether it leads to success or challenges me in unexpected ways. I believe growth comes
+                from being willing to try, make mistakes, and take something valuable away from every
+                experience. My main goal is to grow from my experiences and understand how to benefit from the
+                things I learn no matter the lesson.
+              </p>
+              <p>Thanks for taking the time to learn about me,</p>
+            </div>
+
+            <p className="mt-4 -rotate-3 [font-family:'Great Vibes',cursive] text-[40px] leading-none text-[#eae6dd]">
+              Sasha Ostrow
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-2.5">
