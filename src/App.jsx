@@ -52,14 +52,14 @@ const AuthenticatedApp = () => {
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
       <Route path="/mfa" element={<Mfa />} />
+      <Route path="/" element={<Home />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/projects/u-share" element={<UShare />} />
+      <Route path="/projects/photography" element={<Photography />} />
+      <Route path="/projects/preview/:id" element={<ProjectPreview />} />
       <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
-        <Route path="/" element={<Home />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/edit-profile" element={<EditProfile />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/projects/u-share" element={<UShare />} />
-        <Route path="/projects/photography" element={<Photography />} />
-        <Route path="/projects/preview/:id" element={<ProjectPreview />} />
       </Route>
       {/* Add your page Route elements here */}
       <Route path="*" element={<PageNotFound />} />
