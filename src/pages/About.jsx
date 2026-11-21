@@ -60,7 +60,7 @@ export default function About() {
               <p>Thanks for taking the time to learn about me,</p>
             </div>
 
-            <p className="mt-4 -rotate-3 [font-family:'Great Vibes',cursive] text-[40px] leading-none text-[#eae6dd]">
+            <p className="mt-4 -rotate-3 [font-family:'Chopin Script',cursive] text-[46px] leading-none text-[#eae6dd]">
               Sasha Ostrow
             </p>
 
