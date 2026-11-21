@@ -75,10 +75,12 @@ export default function PhotographyContent() {
       </div>
 
       <div className="padding">
-        <div className="h1">Videos</div>
-        <div className="h2">
+        <h2 className="my-[10px] text-center [font-family:Georgia,serif] text-[44px] leading-[1.05] text-[#eae6dd] sm:text-[60px]">
+          Videos
+        </h2>
+        <p className="px-[50px] py-5 text-center [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/90">
           The final part of this class was about learning how to make a short video and tell a story.
-        </div>
+        </p>
       </div>
 
       <div className="image-row" style={{ alignItems: 'stretch' }}>
