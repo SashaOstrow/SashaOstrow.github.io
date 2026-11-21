@@ -59,7 +59,7 @@ export default function About() {
             <Image
               src={PHOTO}
               alt="Portrait of Sasha Ostrow"
-              className="aspect-[3/4] w-full overflow-hidden rounded-[14px]"
+              className="aspect-[2/3] w-full overflow-hidden rounded-[14px]"
               fittingType="fill"
               focalPointY={0.3}
             />
