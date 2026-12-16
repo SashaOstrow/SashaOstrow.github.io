@@ -1,4 +1,4 @@
-import DesktopEmbed from '@/components/site/DesktopEmbed';
+import AppScreenshots from '@/components/site/AppScreenshots';
 import DrawingCarousel from '@/components/projects/DrawingCarousel';
 import GreenhillCharacters from '@/components/projects/GreenhillCharacters';
 
@@ -18,7 +18,7 @@ export default function GreenhillContent({ project }) {
             one. This is the version I made on my own, built as a desktop experience before the team merged them.
           </p>
           <div className="mt-8">
-            <DesktopEmbed src={solo} title="My solo version of the Greenhill app" />
+            <AppScreenshots title="My solo version of the Greenhill app" />
           </div>
         </section>
       )}
