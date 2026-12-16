@@ -27,11 +27,6 @@ export default function CreationForCuresContent() {
       <ContentRow images={CAMPAIGN_IMAGES} alt="Creation for Cures campaign design" originalLayout="images" />
 
       <div className="mx-auto mb-8 grid w-full max-w-5xl grid-cols-1 items-center gap-8 sm:grid-cols-2">
-        <Image
-          src={`${BASE}/CC.png`}
-          alt="Creation for Cures volunteer campaign poster"
-          className="w-full rounded-[10px]"
-        />
         <div className="space-y-5 [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/90">
           <p>
             The Creations for Cures Art Program gives kids time to get creative and have a moment of
@@ -44,6 +39,11 @@ export default function CreationForCuresContent() {
             analytics of the posts.
           </p>
         </div>
+        <Image
+          src={`${BASE}/CC.png`}
+          alt="Creation for Cures volunteer campaign poster"
+          className="mx-auto w-full max-w-[320px] rounded-[10px] sm:mr-0"
+        />
       </div>
     </div>
   );
