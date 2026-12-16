@@ -125,6 +125,12 @@
   font-size: 15px;
 }
 
+/* Keeps the hero scroll cue legible over the photo. */
+.scroll-cue {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 2px 10px rgba(0, 0, 0, 0.8);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.95)) drop-shadow(0 3px 12px rgba(0, 0, 0, 0.85));
+}
+
 /* Handwritten signature used at the end of the About text. */
 .signature {
   font-family: 'Chopin Script', 'Snell Roundhand', cursive;
