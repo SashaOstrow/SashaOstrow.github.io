@@ -20,7 +20,7 @@ function Tile({ project, className = '', imageClassName = '', fittingType = 'fit
             target="_blank"
             rel="noreferrer noopener"
             onClick={(event) => event.stopPropagation()}
-            className="pointer-events-auto mt-1 block text-[11px] normal-case tracking-normal text-[#eae6dd]/85 underline underline-offset-4"
+            className="pointer-events-auto mt-1 block text-[11px] normal-case tracking-normal text-[#eae6dd]/85 underline underline-offset-4 hover:text-[#eae6dd]/85"
           >
             Read the issue
           </a>
