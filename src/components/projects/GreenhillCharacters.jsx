@@ -3,27 +3,27 @@ import { Image } from '@/components/ui/image';
 const CHARACTERS = [
   {
     name: 'Batty',
-    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/dd220804a3c5fc1516f6f96d00bfc4b7_Batty.png',
+    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/bc36c377e9de849d048a521d62ebf0c4_Batty-clean.png',
   },
   {
     name: 'Cally',
-    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/c1545c76b570b0bd6ea8a159a29c6fa1_Cally.png',
+    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/b43d9e8aabb270eaaa1d35b670cb5c7c_Cally-clean.png',
   },
   {
     name: 'Dount',
-    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/1730aaaf9a7e68bd3c445e6a2c739947_Dount.png',
+    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/24a44a2e49e0b22651a7cb0794ad569f_Dount-clean.png',
   },
   {
     name: 'Mr. Tabbs',
-    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/f138a16d62ac0728e2f698a1a95e0a7d_MrTabbs.png',
+    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/7822e0fabafa337765e649dd9605e7f8_MrTabbs-clean.png',
   },
   {
     name: 'Muddy',
-    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/27eaf706c7884b584e3fc3f09c1ef430_Muddy.png',
+    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/ff10a14ca3a68861f81fc689d01391a4_Muddy-clean.png',
   },
   {
     name: 'Overcooked',
-    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/90b37a907348c95fe6208c356c71fab1_Overcooked.png',
+    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/53249630a68366af6634c5b7b90850f4_Overcooked-clean.png',
   },
 ];
 
