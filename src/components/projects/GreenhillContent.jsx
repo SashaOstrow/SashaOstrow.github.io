@@ -24,8 +24,9 @@ export default function GreenhillContent({ project }) {
       )}
 
       <div className="space-y-14">
-        <GreenhillCharacters />
-        <DrawingCarousel images={drawings} />
+        <DrawingCarousel images={drawings}>
+          <GreenhillCharacters />
+        </DrawingCarousel>
       </div>
     </div>
   );

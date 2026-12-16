@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Image } from '@/components/ui/image';
 
-export default function DrawingCarousel({ images = [] }) {
+export default function DrawingCarousel({ images = [], children }) {
   const [index, setIndex] = useState(0);
   if (!images.length) return null;
 
@@ -17,6 +17,8 @@ export default function DrawingCarousel({ images = [] }) {
         Each pet in the app started as a digital drawing I made, then went straight into the product as the
         character behind the desk.
       </p>
+
+      {children && <div className="mt-8">{children}</div>}
 
       <div className="relative mx-auto mt-8 w-full max-w-3xl">
         <div className="overflow-hidden rounded-[10px] border border-white/15 bg-white">
