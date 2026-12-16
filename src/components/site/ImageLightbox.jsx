@@ -182,6 +182,17 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
               {index + 1} / {projects.length}
             </span>
           )}
+          {project.url && (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noreferrer noopener"
+              onClick={(event) => event.stopPropagation()}
+              className="mt-2 block text-[11px] normal-case tracking-normal text-[#eae6dd]/80 underline underline-offset-4 hover:text-[#eae6dd]"
+            >
+              Read the issue
+            </a>
+          )}
         </figcaption>
       </figure>
     </div>
