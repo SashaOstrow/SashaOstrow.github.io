@@ -11,6 +11,7 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
   const dragStart = useRef(null);
   const dragged = useRef(false);
   const frameRef = useRef(null);
+  const imgRef = useRef(null);
   const scrollRef = useRef(null);
   const [view, setView] = useState({ zoom: 1, x: 0, y: 0 });
 
@@ -39,6 +40,19 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
     });
   };
 
+  // Keep the piece reachable: never let it be dragged clear of the frame.
+  const clampPan = (next) => {
+    const node = imgRef.current;
+    if (!node || next.zoom <= 1) return next;
+    const maxX = ((next.zoom - 1) * node.offsetWidth) / 2;
+    const maxY = ((next.zoom - 1) * node.offsetHeight) / 2;
+    return {
+      ...next,
+      x: Math.min(maxX, Math.max(-maxX, next.x)),
+      y: Math.min(maxY, Math.max(-maxY, next.y)),
+    };
+  };
+
   const startDrag = (event) => {
     dragged.current = false;
     if (view.zoom === 1) return;
@@ -48,6 +62,7 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
       originX: event.clientX,
       originY: event.clientY,
     };
+    event.preventDefault();
     event.currentTarget.setPointerCapture?.(event.pointerId);
   };
 
@@ -59,11 +74,13 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
     ) {
       dragged.current = true;
     }
-    setView((current) => ({
-      ...current,
-      x: event.clientX - dragStart.current.x,
-      y: event.clientY - dragStart.current.y,
-    }));
+    setView((current) =>
+      clampPan({
+        ...current,
+        x: event.clientX - dragStart.current.x,
+        y: event.clientY - dragStart.current.y,
+      })
+    );
   };
 
   // A click zooms in on that spot, and a click while zoomed brings the whole piece back.
@@ -94,6 +111,19 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
     setView({ zoom: 1, x: 0, y: 0 });
   }, [index]);
 
+  // Hold the page still while the viewer is open so nothing behind it scrolls.
+  useEffect(() => {
+    if (!open) return;
+    const { overflow, paddingRight } = document.body.style;
+    const gap = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.overflow = 'hidden';
+    if (gap > 0) document.body.style.paddingRight = `${gap}px`;
+    return () => {
+      document.body.style.overflow = overflow;
+      document.body.style.paddingRight = paddingRight;
+    };
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
     const onWheel = (event) => {
@@ -114,6 +144,18 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
         });
         return;
       }
+      // While zoomed, the wheel moves around the piece instead of scrolling anything.
+      if (view.zoom > 1) {
+        event.preventDefault();
+        setView((current) =>
+          clampPan({
+            ...current,
+            x: current.x - event.deltaX,
+            y: current.y - event.deltaY,
+          })
+        );
+        return;
+      }
       // Let the viewer scroll a tall piece instead of paging when it overflows.
       const scroller = scrollRef.current;
       if (scroller && scroller.contains(event.target) && scroller.scrollHeight > scroller.clientHeight + 1) {
@@ -129,7 +171,7 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
     };
     window.addEventListener('wheel', onWheel, { passive: false });
     return () => window.removeEventListener('wheel', onWheel);
-  }, [open, index, onIndexChange, projects.length]);
+  }, [open, index, onIndexChange, projects.length, view.zoom]);
 
   if (!open) return null;
 
@@ -188,6 +230,7 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
           <div ref={frameRef} className="flex max-h-[84vh] w-full items-center justify-center overflow-hidden">
             <img
               key={project.id}
+              ref={imgRef}
               src={project.image}
               alt={project.title}
               onPointerDown={startDrag}
@@ -199,7 +242,10 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
               className={`max-h-[84vh] w-auto max-w-full select-none object-contain ${
                 view.zoom > 1 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'
               }`}
-              style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.zoom})` }}
+              style={{
+                transform: `translate(${view.x}px, ${view.y}px) scale(${view.zoom})`,
+                touchAction: view.zoom > 1 ? 'none' : undefined,
+              }}
             />
           </div>
           {project.detail_image && (
