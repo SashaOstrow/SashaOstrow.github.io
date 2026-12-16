@@ -9,6 +9,7 @@ const TOOLS = [
   { name: 'Figma', src: 'https://api.iconify.design/simple-icons/figma.svg' },
   { name: 'Canva', src: 'https://api.iconify.design/simple-icons/canva.svg' },
   { name: 'CapCut', src: 'https://api.iconify.design/arcticons/capcut.svg' },
+  { name: 'Meta Business Suite', src: 'https://api.iconify.design/simple-icons/meta.svg' },
   { name: 'Blender', src: 'https://api.iconify.design/simple-icons/blender.svg' },
   { name: 'WordPress', src: 'https://api.iconify.design/simple-icons/wordpress.svg' },
   { name: 'GitHub', src: 'https://api.iconify.design/simple-icons/github.svg' },
