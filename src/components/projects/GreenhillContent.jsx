@@ -1,4 +1,4 @@
-import PhoneEmbed from '@/components/site/PhoneEmbed';
+import DesktopEmbed from '@/components/site/DesktopEmbed';
 import DrawingCarousel from '@/components/projects/DrawingCarousel';
 
 export default function GreenhillContent({ project }) {
@@ -16,10 +16,10 @@ export default function GreenhillContent({ project }) {
           </h2>
           <p className="mt-3 max-w-2xl [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/85">
             The three of us each built our own version of the app first, then combined the strongest ideas into
-            one. This is the version I made on my own, before the team merged them.
+            one. This is the version I made on my own, built as a desktop experience before the team merged them.
           </p>
           <div className="mt-8">
-            <PhoneEmbed src={solo} title="My solo version of the Greenhill app" compact />
+            <DesktopEmbed src={solo} title="My solo version of the Greenhill app" />
           </div>
         </section>
       )}
