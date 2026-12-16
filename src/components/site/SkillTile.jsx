@@ -14,7 +14,7 @@ export default function SkillTile({ name, src, light }) {
         className={`skill-logo${name === 'Base44' ? ' skill-logo-brand' : ''}`}
         loading="lazy"
       />
-      <span className="pointer-events-none absolute -top-9 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-background px-2.5 py-1 text-[11px] leading-none text-foreground opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100">
+      <span className="pointer-events-none absolute right-0 top-full z-20 mt-2 whitespace-nowrap rounded-full bg-background px-2.5 py-1 text-[11px] leading-none text-foreground opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100">
         {name}
       </span>
     </span>
