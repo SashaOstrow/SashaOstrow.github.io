@@ -14,6 +14,17 @@ function Tile({ project, className = '', imageClassName = '', fittingType = 'fit
       />
       <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent p-4 text-center [font-family:Montserrat,sans-serif] text-[12px] uppercase tracking-[0.12em] text-[#eae6dd]">
         {project.title}
+        {project.url && (
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noreferrer noopener"
+            onClick={(event) => event.stopPropagation()}
+            className="pointer-events-auto mt-1 block text-[11px] normal-case tracking-normal text-[#eae6dd]/85 underline underline-offset-4"
+          >
+            Read the issue
+          </a>
+        )}
       </figcaption>
     </figure>
   );
