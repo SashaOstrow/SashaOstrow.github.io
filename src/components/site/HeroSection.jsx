@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { ChevronDown } from 'lucide-react';
 
 const HERO_PHOTO =
   'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/df1d28fbb_sasha-hero.jpg';
@@ -22,7 +23,7 @@ const LINKEDIN = 'https://www.linkedin.com/in/sasha-ostrow/';
 
 export default function HeroSection() {
   return (
-    <section className="relative isolate flex min-h-screen w-full items-end justify-start overflow-hidden px-5 py-8 sm:px-8 md:items-center md:py-16">
+    <section className="relative isolate flex min-h-screen w-full items-end justify-start overflow-hidden px-5 pb-16 pt-8 sm:px-8 md:items-center md:py-16">
       <img
         src={HERO_PHOTO}
         alt="Sasha Ostrow standing in front of dinosaur skeletons at a museum"
@@ -69,6 +70,16 @@ export default function HeroSection() {
           </div>
         </div>
       </div>
+
+      <a
+        href="#programs"
+        className="absolute inset-x-0 bottom-5 z-10 flex flex-col items-center gap-1 text-[#eae6dd] transition-opacity hover:opacity-70"
+      >
+        <span className="[font-family:Montserrat,sans-serif] text-[11px] tracking-[0.08em]">
+          scroll to learn more
+        </span>
+        <ChevronDown className="h-4 w-4 animate-bounce" strokeWidth={1.5} aria-hidden="true" />
+      </a>
     </section>
   );
 }
