@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import ScrollCue from '@/components/site/ScrollCue';
+import LightboxViewport from '@/components/site/LightboxViewport';
 
 const MAX_ZOOM = 4;
 const clampZoom = (value) => Math.min(MAX_ZOOM, Math.max(1, value));
@@ -181,10 +181,10 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
       )}
 
       <figure
-        className="max-h-full max-w-6xl"
+        className="flex max-h-full min-h-0 max-w-6xl flex-col"
         onClick={(event) => event.stopPropagation()}
       >
-        <div ref={scrollRef} className="max-h-[84vh] overflow-y-auto">
+        <LightboxViewport key={project.id} scrollRef={scrollRef} showCue={Boolean(project.detail_image)}>
           <div ref={frameRef} className="flex max-h-[84vh] w-full items-center justify-center overflow-hidden">
             <img
               key={project.id}
@@ -210,9 +210,8 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
               className="mx-auto mt-4 w-full select-none object-contain"
             />
           )}
-        </div>
-        {project.detail_image && <ScrollCue className="mt-3" />}
-        <figcaption className="mt-4 text-center [font-family:Montserrat,sans-serif] text-[12px] uppercase tracking-[0.16em] text-[#eae6dd]/80">
+        </LightboxViewport>
+        <figcaption className="mt-4 shrink-0 text-center [font-family:Montserrat,sans-serif] text-[12px] uppercase tracking-[0.16em] text-[#eae6dd]/80">
           {project.title}
           {loop && (
             <span className="ml-3 text-[#eae6dd]/50">
