@@ -9,6 +9,7 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
   const open = index !== null && projects[index];
   const lastWheel = useRef(0);
   const dragStart = useRef(null);
+  const dragged = useRef(false);
   const frameRef = useRef(null);
   const scrollRef = useRef(null);
   const [view, setView] = useState({ zoom: 1, x: 0, y: 0 });
@@ -39,18 +40,39 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
   };
 
   const startDrag = (event) => {
+    dragged.current = false;
     if (view.zoom === 1) return;
-    dragStart.current = { x: event.clientX - view.x, y: event.clientY - view.y };
+    dragStart.current = {
+      x: event.clientX - view.x,
+      y: event.clientY - view.y,
+      originX: event.clientX,
+      originY: event.clientY,
+    };
     event.currentTarget.setPointerCapture?.(event.pointerId);
   };
 
   const moveDrag = (event) => {
     if (!dragStart.current) return;
+    if (
+      Math.abs(event.clientX - dragStart.current.originX) > 4 ||
+      Math.abs(event.clientY - dragStart.current.originY) > 4
+    ) {
+      dragged.current = true;
+    }
     setView((current) => ({
       ...current,
       x: event.clientX - dragStart.current.x,
       y: event.clientY - dragStart.current.y,
     }));
+  };
+
+  // A click zooms in on that spot, and a click while zoomed brings the whole piece back.
+  const toggleZoom = (event) => {
+    if (dragged.current) {
+      dragged.current = false;
+      return;
+    }
+    zoomTo(view.zoom > 1 ? 1 : 2.5, pointerOffset(event.clientX, event.clientY));
   };
 
   const endDrag = () => {
@@ -161,10 +183,6 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
       <figure
         className="max-h-full max-w-6xl"
         onClick={(event) => event.stopPropagation()}
-        onDoubleClick={(event) => {
-          const offset = pointerOffset(event.clientX, event.clientY);
-          zoomTo(view.zoom > 1 ? 1 : 2.5, offset);
-        }}
       >
         <div ref={scrollRef} className="max-h-[84vh] overflow-y-auto">
           <div ref={frameRef} className="flex max-h-[84vh] w-full items-center justify-center overflow-hidden">
@@ -176,6 +194,7 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
               onPointerMove={moveDrag}
               onPointerUp={endDrag}
               onPointerCancel={endDrag}
+              onClick={toggleZoom}
               draggable={false}
               className={`max-h-[84vh] w-auto max-w-full select-none object-contain ${
                 view.zoom > 1 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'
