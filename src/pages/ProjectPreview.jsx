@@ -10,6 +10,7 @@ import SiteFooter from '@/components/site/SiteFooter';
 import SiteNavbar from '@/components/site/SiteNavbar';
 import BackToWorkLink from '@/components/site/BackToWorkLink';
 import BackButton from '@/components/site/BackButton';
+import PhoneEmbed from '@/components/site/PhoneEmbed';
 import useSiteStyles from '@/hooks/useSiteStyles';
 
 export default function ProjectPreview() {
@@ -74,7 +75,9 @@ export default function ProjectPreview() {
                 </p>
               )}
 
-              {project.embed_url ? (
+              {project.embed_url && project.embed_display === 'phone' ? (
+                <PhoneEmbed src={project.embed_url} title={project.title} />
+              ) : project.embed_url ? (
                 <div className="overflow-hidden rounded-[10px] border border-border bg-transparent">
                   <iframe
                     src={project.embed_url}

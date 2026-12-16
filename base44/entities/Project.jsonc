@@ -15,6 +15,19 @@
       "type": "string",
       "description": "Live app URL shown as an embedded preview on its own page"
     },
+    "embed_display": {
+      "type": "string",
+      "description": "How the embedded app is shown: in a phone frame or full width",
+      "enum": [
+        "browser",
+        "phone"
+      ],
+      "enumColors": [
+        "gray",
+        "blue"
+      ],
+      "default": "browser"
+    },
     "tags": {
       "type": "array",
       "items": {
