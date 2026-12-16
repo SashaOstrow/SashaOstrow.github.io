@@ -125,10 +125,14 @@
   font-size: 15px;
 }
 
-/* Keeps the hero scroll cue legible over the photo. */
+/* Soft, light bleed without stacking a dark halo around the scroll cue. */
 .scroll-cue {
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 2px 10px rgba(0, 0, 0, 0.8);
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.95)) drop-shadow(0 3px 12px rgba(0, 0, 0, 0.85));
+  text-shadow: 0 2px 10px hsl(var(--muted-foreground) / 0.8), 0 3px 22px hsl(var(--foreground) / 0.55);
+  filter: none;
+}
+
+.scroll-cue svg {
+  filter: drop-shadow(0 3px 12px hsl(var(--muted-foreground) / 0.8));
 }
 
 /* Handwritten signature used at the end of the About text. */
