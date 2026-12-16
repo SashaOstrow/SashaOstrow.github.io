@@ -10,7 +10,7 @@ export default function useScrollCueOpacity(href, scrollRef) {
     const onScroll = () => {
       const top = container ? container.scrollTop : window.scrollY;
       const height = container ? container.clientHeight : window.innerHeight;
-      setOpacity(Math.min(1, Math.max(0, 1 - top / Math.max(1, height * 0.6))));
+      setOpacity(Math.min(1, Math.max(0, 1 - top / Math.max(1, height * 0.8))));
     };
     onScroll();
     target.addEventListener('scroll', onScroll, { passive: true });
