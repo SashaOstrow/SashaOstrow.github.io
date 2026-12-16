@@ -2,7 +2,7 @@ import { ChevronDown } from 'lucide-react';
 import useScrollCueOpacity from '@/components/site/useScrollCueOpacity';
 
 const BASE =
-  'scroll-cue flex flex-col items-center gap-1 text-[#eae6dd] hover:text-[#eae6dd] focus:text-[#eae6dd] transition-opacity duration-150';
+  'scroll-cue flex flex-col items-center gap-1 text-white hover:text-white focus:text-white transition-opacity duration-150';
 
 function CueLabel({ label }) {
   return (
