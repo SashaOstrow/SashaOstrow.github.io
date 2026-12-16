@@ -6,7 +6,7 @@ const BASE =
 
 function CueLabel({ label }) {
   return (
-    <span className="scroll-cue-label [font-family:Montserrat,sans-serif] text-[16px] tracking-[0.08em]">
+    <span className="scroll-cue-label [font-family:Montserrat,sans-serif] text-[16px] font-bold tracking-[0.08em]">
       <span className="scroll-cue-shadow" aria-hidden="true">{label}</span>
       {label}
     </span>
