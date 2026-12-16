@@ -3,27 +3,27 @@ import { Image } from '@/components/ui/image';
 const CHARACTERS = [
   {
     name: 'Batty',
-    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/bc36c377e9de849d048a521d62ebf0c4_Batty-clean.png',
+    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/a885beeebb7d90cf30f86b16959af643_Batty-halo.png',
   },
   {
     name: 'Cally',
-    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/b43d9e8aabb270eaaa1d35b670cb5c7c_Cally-clean.png',
+    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/7d83610c90b2db45bd32f86658c3356a_Cally-halo.png',
   },
   {
     name: 'Dount',
-    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/24a44a2e49e0b22651a7cb0794ad569f_Dount-clean.png',
+    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/706ce0910bc6c0c9a658dae61a812422_Dount-halo.png',
   },
   {
     name: 'Mr. Tabbs',
-    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/7822e0fabafa337765e649dd9605e7f8_MrTabbs-clean.png',
+    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/9d239094e69e2413c164ed6a61801ffa_MrTabbs-halo.png',
   },
   {
     name: 'Muddy',
-    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/ff10a14ca3a68861f81fc689d01391a4_Muddy-clean.png',
+    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/d33b216bd069f3f76694ef3b238bc683_Muddy-halo.png',
   },
   {
     name: 'Overcooked',
-    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/53249630a68366af6634c5b7b90850f4_Overcooked-clean.png',
+    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/b9d58ed0e8ab1012662702c4ac5a7e18_Overcooked-halo.png',
   },
 ];
 
