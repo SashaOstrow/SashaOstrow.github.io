@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ChevronDown } from 'lucide-react';
+import ScrollCue from '@/components/site/ScrollCue';
 
 const HERO_PHOTO =
   'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/df1d28fbb_sasha-hero.jpg';
@@ -71,16 +71,7 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <a
-        href="#programs"
-        className="scroll-cue absolute inset-x-0 bottom-5 z-10 flex flex-col items-center gap-1 text-[#eae6dd] hover:text-[#eae6dd] focus:text-[#eae6dd]"
-      >
-        <span className="scroll-cue-label [font-family:Montserrat,sans-serif] text-[16px] tracking-[0.08em]">
-          <span className="scroll-cue-shadow" aria-hidden="true">scroll to learn more</span>
-          scroll to learn more
-        </span>
-        <ChevronDown className="h-4 w-4 animate-bounce" strokeWidth={1.5} aria-hidden="true" />
-      </a>
+      <ScrollCue href="#programs" className="absolute inset-x-0 bottom-5 z-10" />
     </section>
   );
 }

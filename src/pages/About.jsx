@@ -4,6 +4,7 @@ import useSiteStyles from '@/hooks/useSiteStyles';
 import SiteNavbar from '@/components/site/SiteNavbar';
 import SiteFooter from '@/components/site/SiteFooter';
 import BackButton from '@/components/site/BackButton';
+import ScrollCue from '@/components/site/ScrollCue';
 
 const PHOTO =
   'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/3d36fc608_Sasha_03.JPG';
@@ -92,6 +93,8 @@ export default function About() {
             />
           </figure>
         </div>
+
+        <ScrollCue href="#main-footer" className="mt-14" />
 
         <BackButton to="/" />
       </main>
