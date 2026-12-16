@@ -14,8 +14,8 @@ export default function DrawingCarousel({ images = [], children }) {
         Drawn for the app
       </h2>
       <p className="mt-3 max-w-2xl [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/85">
-        Each pet in the app started as a digital drawing I made, then went straight into the product as the
-        character behind the desk.
+        Having the option to choose a pet to help you through the adoption process is meant to make the user
+        feel a personal connection to the app to make it feel more engaging.
       </p>
 
       {children && <div className="mt-8">{children}</div>}
