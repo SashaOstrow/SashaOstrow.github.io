@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { ExternalLink, Loader2 } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import WorkInProgress from '@/components/site/WorkInProgress';
 import ProjectSkills from '@/components/site/ProjectSkills';
@@ -52,16 +52,6 @@ export default function ProjectPreview() {
                 <h1 className="[font-family:Georgia,serif] text-[44px] leading-[1.05] text-[#eae6dd] sm:text-[60px]">{project.title}</h1>
                 <div className="ml-auto flex flex-wrap items-center justify-end gap-x-6 gap-y-3">
                   <ProjectSkills skills={project.skills} />
-                  {project.embed_url && (
-                    <a
-                      href={project.embed_url}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="inline-flex items-center gap-2 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-                    >
-                      Open live app<ExternalLink className="h-4 w-4" />
-                    </a>
-                  )}
                 </div>
               </div>
 
