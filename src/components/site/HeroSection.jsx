@@ -73,7 +73,7 @@ export default function HeroSection() {
 
       <a
         href="#programs"
-        className="absolute inset-x-0 bottom-5 z-10 flex flex-col items-center gap-1 text-[#eae6dd] transition-opacity hover:opacity-70"
+        className="absolute inset-x-0 bottom-5 z-10 flex flex-col items-center gap-1 text-[#eae6dd] drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] transition-opacity hover:opacity-70"
       >
         <span className="[font-family:Montserrat,sans-serif] text-[11px] tracking-[0.08em]">
           scroll to learn more
