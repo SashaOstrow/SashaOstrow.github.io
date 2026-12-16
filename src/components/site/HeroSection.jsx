@@ -75,7 +75,8 @@ export default function HeroSection() {
         href="#programs"
         className="scroll-cue absolute inset-x-0 bottom-5 z-10 flex flex-col items-center gap-1 text-[#eae6dd]"
       >
-        <span className="[font-family:Montserrat,sans-serif] text-[11px] tracking-[0.08em]">
+        <span className="scroll-cue-label [font-family:Montserrat,sans-serif] text-[11px] tracking-[0.08em]">
+          <span className="scroll-cue-shadow" aria-hidden="true">scroll to learn more</span>
           scroll to learn more
         </span>
         <ChevronDown className="h-4 w-4 animate-bounce" strokeWidth={1.5} aria-hidden="true" />
