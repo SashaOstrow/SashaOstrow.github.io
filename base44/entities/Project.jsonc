@@ -28,6 +28,10 @@
       "type": "string",
       "description": "Artwork shown on the work card"
     },
+    "detail_image": {
+      "type": "string",
+      "description": "Extra image shown under the artwork when it is opened full screen"
+    },
     "slideshow_images": {
       "type": "array",
       "items": {

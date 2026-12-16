@@ -159,21 +159,31 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
           zoomTo(view.zoom > 1 ? 1 : 2.5, offset);
         }}
       >
-        <div ref={frameRef} className="flex max-h-[84vh] w-full items-center justify-center overflow-hidden">
-          <img
-            key={project.id}
-            src={project.image}
-            alt={project.title}
-            onPointerDown={startDrag}
-            onPointerMove={moveDrag}
-            onPointerUp={endDrag}
-            onPointerCancel={endDrag}
-            draggable={false}
-            className={`max-h-[84vh] w-auto max-w-full select-none object-contain ${
-              view.zoom > 1 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'
-            }`}
-            style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.zoom})` }}
-          />
+        <div className={project.detail_image ? 'max-h-[78vh] overflow-y-auto' : undefined}>
+          <div ref={frameRef} className="flex max-h-[84vh] w-full items-center justify-center overflow-hidden">
+            <img
+              key={project.id}
+              src={project.image}
+              alt={project.title}
+              onPointerDown={startDrag}
+              onPointerMove={moveDrag}
+              onPointerUp={endDrag}
+              onPointerCancel={endDrag}
+              draggable={false}
+              className={`max-h-[84vh] w-auto max-w-full select-none object-contain ${
+                view.zoom > 1 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'
+              }`}
+              style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.zoom})` }}
+            />
+          </div>
+          {project.detail_image && (
+            <img
+              src={project.detail_image}
+              alt={`${project.title} spread`}
+              draggable={false}
+              className="mt-4 w-full select-none object-contain"
+            />
+          )}
         </div>
         <figcaption className="mt-4 text-center [font-family:Montserrat,sans-serif] text-[12px] uppercase tracking-[0.16em] text-[#eae6dd]/80">
           {project.title}
