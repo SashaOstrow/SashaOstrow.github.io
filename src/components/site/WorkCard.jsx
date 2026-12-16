@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
+import { hasProjectContent } from '@/components/projects/ProjectContent';
 
 export default function WorkCard({ project, large = false, onOpen }) {
   const hasOwnPage = project.title === 'Photography';
+  const hasPage = hasOwnPage || hasProjectContent(project.title);
   const pagePath = hasOwnPage ? '/projects/photography' : `/projects/preview/${project.id}`;
 
   return (
@@ -33,7 +35,7 @@ export default function WorkCard({ project, large = false, onOpen }) {
         </div>
       )}
       <div className="h2">{project.title}</div>
-      {project.embed_url || project.in_progress || project.skills?.length || hasOwnPage ? (
+      {project.embed_url || project.in_progress || project.skills?.length || hasPage ? (
         <Link to={pagePath} className="b1 inline-block">
           Explore
         </Link>

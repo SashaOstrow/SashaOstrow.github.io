@@ -4,6 +4,7 @@ import BlackFlowContent from '@/components/projects/BlackFlowContent';
 import WritingConceptsContent from '@/components/projects/WritingConceptsContent';
 import PhotographyContent from '@/components/projects/PhotographyContent';
 import GreenhillContent from '@/components/projects/GreenhillContent';
+import CreationForCuresContent from '@/components/projects/CreationForCuresContent';
 
 const CONTENT = {
   Magazine: MagazineContent,
@@ -12,6 +13,7 @@ const CONTENT = {
   'Writing Design Concepts': WritingConceptsContent,
   Photography: PhotographyContent,
   'Greenhill Humane Society': GreenhillContent,
+  'Creation for Cures': CreationForCuresContent,
 };
 
 export function hasProjectContent(title) {
