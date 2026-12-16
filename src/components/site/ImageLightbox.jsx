@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import ScrollCue from '@/components/site/ScrollCue';
 
 const MAX_ZOOM = 4;
 const clampZoom = (value) => Math.min(MAX_ZOOM, Math.max(1, value));
@@ -191,6 +192,7 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
             />
           )}
         </div>
+        {project.detail_image && <ScrollCue className="mt-3" />}
         <figcaption className="mt-4 text-center [font-family:Montserrat,sans-serif] text-[12px] uppercase tracking-[0.16em] text-[#eae6dd]/80">
           {project.title}
           {loop && (
