@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 
 const BASE =
@@ -17,9 +18,24 @@ function Chevron() {
 }
 
 export default function ScrollCue({ href, label = 'scroll to learn more', className = '' }) {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 80);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Fades out once the page starts moving, and comes back when scrolled up again.
+  const faded = Boolean(href) && scrolled;
+  const classes = `${BASE} transition-opacity duration-500 ${
+    faded ? 'pointer-events-none opacity-0' : 'opacity-100'
+  } ${className}`;
+
   if (!href) {
     return (
-      <div className={`${BASE} ${className}`}>
+      <div className={classes}>
         <CueLabel label={label} />
         <Chevron />
       </div>
@@ -27,7 +43,7 @@ export default function ScrollCue({ href, label = 'scroll to learn more', classN
   }
 
   return (
-    <a href={href} className={`${BASE} ${className}`}>
+    <a href={href} className={classes}>
       <CueLabel label={label} />
       <Chevron />
     </a>
