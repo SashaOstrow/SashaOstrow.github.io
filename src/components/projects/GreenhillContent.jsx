@@ -1,11 +1,10 @@
 import DesktopEmbed from '@/components/site/DesktopEmbed';
 import DrawingCarousel from '@/components/projects/DrawingCarousel';
+import GreenhillCharacters from '@/components/projects/GreenhillCharacters';
 
 export default function GreenhillContent({ project }) {
   const solo = project?.solo_embed_url;
   const drawings = project?.artwork_images || [];
-
-  if (!solo && !drawings.length) return null;
 
   return (
     <div className="mt-16 space-y-20">
@@ -24,7 +23,10 @@ export default function GreenhillContent({ project }) {
         </section>
       )}
 
-      <DrawingCarousel images={drawings} />
+      <div className="space-y-14">
+        <GreenhillCharacters />
+        <DrawingCarousel images={drawings} />
+      </div>
     </div>
   );
 }
