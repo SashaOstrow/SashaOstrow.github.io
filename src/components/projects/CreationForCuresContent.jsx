@@ -1,3 +1,4 @@
+import { Image } from '@/components/ui/image';
 import {
   ContentHeading,
   ContentLink,
@@ -7,8 +8,7 @@ import {
 
 const BASE = 'https://sashaostrow.github.io/public2/public1';
 
-const CAMPAIGN_ROW = [`${BASE}/CC2.png`, `${BASE}/CC3.png`];
-const CAMPAIGN_ROW_TWO = [`${BASE}/CC4.png`, `${BASE}/CC.png`];
+const CAMPAIGN_IMAGES = [`${BASE}/CC2.png`, `${BASE}/CC3.png`, `${BASE}/CC4.png`];
 
 export default function CreationForCuresContent() {
   return (
@@ -24,20 +24,27 @@ export default function CreationForCuresContent() {
       </div>
 
       <ContentHeading>Role: Digital marketing</ContentHeading>
-      <ContentRow images={CAMPAIGN_ROW} alt="Creation for Cures campaign design" columns={2} />
-      <ContentRow images={CAMPAIGN_ROW_TWO} alt="Creation for Cures campaign design" columns={2} />
+      <ContentRow images={CAMPAIGN_IMAGES} alt="Creation for Cures campaign design" originalLayout="images" />
 
-      <ContentText>
-        The Creations for Cures Art Program gives kids time to get creative and have a moment of
-        escape during the challenges they face while receiving treatments in the hospital, stuck in a
-        hospital bed, or away from the comforts of home.
-      </ContentText>
-
-      <ContentText>
-        I worked with the founder and President of Creation for Cures to help bring awareness to
-        their non-profit by making posts on Facebook and using Meta Business Suite to report the
-        analytics of the posts.
-      </ContentText>
+      <div className="mx-auto mb-8 grid w-full max-w-5xl grid-cols-1 items-center gap-8 sm:grid-cols-2">
+        <Image
+          src={`${BASE}/CC.png`}
+          alt="Creation for Cures volunteer campaign poster"
+          className="w-full rounded-[10px]"
+        />
+        <div className="space-y-5 [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/90">
+          <p>
+            The Creations for Cures Art Program gives kids time to get creative and have a moment of
+            escape during the challenges they face while receiving treatments in the hospital, stuck
+            in a hospital bed, or away from the comforts of home.
+          </p>
+          <p>
+            I worked with the founder and President of Creation for Cures to help bring awareness to
+            their non-profit by making posts on Facebook and using Meta Business Suite to report the
+            analytics of the posts.
+          </p>
+        </div>
+      </div>
     </div>
   );
 }
