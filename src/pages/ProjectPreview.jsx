@@ -3,7 +3,6 @@ import { useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Loader2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
-import WorkInProgress from '@/components/site/WorkInProgress';
 import ProjectSkills from '@/components/site/ProjectSkills';
 import ProjectContent, { hasProjectContent } from '@/components/projects/ProjectContent';
 import SiteFooter from '@/components/site/SiteFooter';
@@ -82,8 +81,6 @@ export default function ProjectPreview() {
               )}
 
               <ProjectContent title={project.title} project={project} />
-
-              {project.in_progress && <WorkInProgress />}
 
               <BackButton />
             </>
