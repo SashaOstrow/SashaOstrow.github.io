@@ -3,6 +3,7 @@ import RandellsContent from '@/components/projects/RandellsContent';
 import BlackFlowContent from '@/components/projects/BlackFlowContent';
 import WritingConceptsContent from '@/components/projects/WritingConceptsContent';
 import PhotographyContent from '@/components/projects/PhotographyContent';
+import GreenhillContent from '@/components/projects/GreenhillContent';
 
 const CONTENT = {
   Magazine: MagazineContent,
@@ -10,13 +11,14 @@ const CONTENT = {
   'Black Flow Reality': BlackFlowContent,
   'Writing Design Concepts': WritingConceptsContent,
   Photography: PhotographyContent,
+  'Greenhill Humane Society': GreenhillContent,
 };
 
 export function hasProjectContent(title) {
   return Boolean(CONTENT[title]);
 }
 
-export default function ProjectContent({ title }) {
+export default function ProjectContent({ title, project }) {
   const Component = CONTENT[title];
-  return Component ? <Component /> : null;
+  return Component ? <Component project={project} /> : null;
 }

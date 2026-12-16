@@ -28,6 +28,22 @@
       ],
       "default": "browser"
     },
+    "preview_label": {
+      "type": "string",
+      "description": "Small heading shown above the live preview, e.g. 'Final app, built by a team of three'"
+    },
+    "solo_embed_url": {
+      "type": "string",
+      "description": "Earlier solo version of the app, shown smaller under the final one as part of the process story"
+    },
+    "artwork_images": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Drawings made for this project, shown in a carousel",
+      "default": []
+    },
     "tags": {
       "type": "array",
       "items": {

@@ -1,0 +1,30 @@
+import PhoneEmbed from '@/components/site/PhoneEmbed';
+import DrawingCarousel from '@/components/projects/DrawingCarousel';
+
+export default function GreenhillContent({ project }) {
+  const solo = project?.solo_embed_url;
+  const drawings = project?.artwork_images || [];
+
+  if (!solo && !drawings.length) return null;
+
+  return (
+    <div className="mt-16 space-y-20">
+      {solo && (
+        <section>
+          <h2 className="[font-family:Georgia,serif] text-[30px] leading-[1.1] text-[#eae6dd] sm:text-[40px]">
+            Where it started
+          </h2>
+          <p className="mt-3 max-w-2xl [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/85">
+            The three of us each built our own version of the app first, then combined the strongest ideas into
+            one. This is the version I made on my own, before the team merged them.
+          </p>
+          <div className="mt-8">
+            <PhoneEmbed src={solo} title="My solo version of the Greenhill app" compact />
+          </div>
+        </section>
+      )}
+
+      <DrawingCarousel images={drawings} />
+    </div>
+  );
+}

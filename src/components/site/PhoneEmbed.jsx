@@ -1,6 +1,6 @@
-export default function PhoneEmbed({ src, title }) {
+export default function PhoneEmbed({ src, title, compact = false }) {
   return (
-    <div className="mx-auto w-full max-w-[390px]">
+    <div className={`mx-auto w-full ${compact ? 'max-w-[290px]' : 'max-w-[390px]'}`}>
       <div className="relative overflow-hidden rounded-[46px] border-[10px] border-[#0d0f12] bg-black shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
         <div className="pointer-events-none absolute left-1/2 top-2.5 z-10 h-6 w-28 -translate-x-1/2 rounded-full bg-[#0d0f12]" />
         <div className="aspect-[390/844] w-full">

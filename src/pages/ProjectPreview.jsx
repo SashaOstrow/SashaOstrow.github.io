@@ -69,9 +69,9 @@ export default function ProjectPreview() {
                 <p className="mx-auto mb-8 max-w-2xl text-center [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/90">{project.description}</p>
               )}
 
-              {project.in_progress && project.embed_url && (
+              {(project.preview_label || (project.in_progress && project.embed_url)) && (
                 <p className="mb-4 [font-family:Georgia,serif] text-[22px] leading-[1.05] text-[#eae6dd] sm:text-[30px]">
-                  drafted app
+                  {project.preview_label || 'drafted app'}
                 </p>
               )}
 
@@ -91,7 +91,7 @@ export default function ProjectPreview() {
                 <p className="text-muted-foreground">No live preview for this project yet.</p>
               )}
 
-              <ProjectContent title={project.title} />
+              <ProjectContent title={project.title} project={project} />
 
               {project.in_progress && <WorkInProgress />}
 
