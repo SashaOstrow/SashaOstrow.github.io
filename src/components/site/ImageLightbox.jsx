@@ -9,6 +9,7 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
   const lastWheel = useRef(0);
   const dragStart = useRef(null);
   const frameRef = useRef(null);
+  const scrollRef = useRef(null);
   const [view, setView] = useState({ zoom: 1, x: 0, y: 0 });
 
   // Pointer position relative to the centre of the displayed image.
@@ -90,6 +91,11 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
         });
         return;
       }
+      // Let the viewer scroll a tall piece instead of paging when it overflows.
+      const scroller = scrollRef.current;
+      if (scroller && scroller.contains(event.target) && scroller.scrollHeight > scroller.clientHeight + 1) {
+        return;
+      }
       if (projects.length < 2) return;
       event.preventDefault();
       if (Math.abs(event.deltaY) < 8) return;
@@ -159,35 +165,32 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
           zoomTo(view.zoom > 1 ? 1 : 2.5, offset);
         }}
       >
-        <div
-          ref={frameRef}
-          className={`flex w-full items-center justify-center overflow-hidden ${
-            project.detail_image ? 'max-h-[42vh]' : 'max-h-[84vh]'
-          }`}
-        >
-          <img
-            key={project.id}
-            src={project.image}
-            alt={project.title}
-            onPointerDown={startDrag}
-            onPointerMove={moveDrag}
-            onPointerUp={endDrag}
-            onPointerCancel={endDrag}
-            draggable={false}
-            className={`w-auto max-w-full select-none object-contain ${
-              project.detail_image ? 'max-h-[42vh]' : 'max-h-[84vh]'
-            } ${view.zoom > 1 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'}`}
-            style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.zoom})` }}
-          />
+        <div ref={scrollRef} className="max-h-[84vh] overflow-y-auto">
+          <div ref={frameRef} className="flex max-h-[84vh] w-full items-center justify-center overflow-hidden">
+            <img
+              key={project.id}
+              src={project.image}
+              alt={project.title}
+              onPointerDown={startDrag}
+              onPointerMove={moveDrag}
+              onPointerUp={endDrag}
+              onPointerCancel={endDrag}
+              draggable={false}
+              className={`max-h-[84vh] w-auto max-w-full select-none object-contain ${
+                view.zoom > 1 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'
+              }`}
+              style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.zoom})` }}
+            />
+          </div>
+          {project.detail_image && (
+            <img
+              src={project.detail_image}
+              alt={`${project.title} spread`}
+              draggable={false}
+              className="mx-auto mt-4 w-full select-none object-contain"
+            />
+          )}
         </div>
-        {project.detail_image && (
-          <img
-            src={project.detail_image}
-            alt={`${project.title} spread`}
-            draggable={false}
-            className="mx-auto mt-4 w-auto max-w-full select-none object-contain max-h-[34vh]"
-          />
-        )}
         <figcaption className="mt-4 text-center [font-family:Montserrat,sans-serif] text-[12px] uppercase tracking-[0.16em] text-[#eae6dd]/80">
           {project.title}
           {loop && (
