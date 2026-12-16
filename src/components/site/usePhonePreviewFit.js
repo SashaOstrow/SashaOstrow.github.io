@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 
-export default function usePhonePreviewFit(frameWidth, frameHeight) {
+export default function usePhonePreviewFit(frameHeight) {
   const containerRef = useRef(null);
   const captionRef = useRef(null);
-  const [scale, setScale] = useState(0.5);
+  const [height, setHeight] = useState(frameHeight);
 
   useLayoutEffect(() => {
     const container = containerRef.current;
@@ -13,8 +13,8 @@ export default function usePhonePreviewFit(frameWidth, frameHeight) {
       if (!active || window.innerWidth < 640) return;
       const top = container.getBoundingClientRect().top + window.scrollY;
       const availableHeight = Math.max(1, window.innerHeight - top - caption.offsetHeight - 44);
-      const next = Math.min(1, container.clientWidth / frameWidth, availableHeight / frameHeight);
-      setScale(current => Math.abs(current - next) < 0.0001 ? current : next);
+      const next = Math.min(frameHeight, availableHeight);
+      setHeight(current => Math.abs(current - next) < 1 ? current : next);
     };
     const observer = new ResizeObserver(update);
     observer.observe(container.parentElement);
@@ -29,7 +29,7 @@ export default function usePhonePreviewFit(frameWidth, frameHeight) {
       window.removeEventListener('resize', update);
       document.fonts.removeEventListener('loadingdone', update);
     };
-  }, [frameWidth, frameHeight]);
+  }, [frameHeight]);
 
-  return { containerRef, captionRef, scale };
+  return { containerRef, captionRef, height };
 }
