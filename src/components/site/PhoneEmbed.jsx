@@ -1,7 +1,7 @@
 import usePhonePreviewFit from '@/components/site/usePhonePreviewFit';
 
 export default function PhoneEmbed({ src, title }) {
-  const { containerRef, captionRef, height } = usePhonePreviewFit(860);
+  const { containerRef, captionRef, height } = usePhonePreviewFit(980);
 
   return (
     <div ref={containerRef} style={{ '--phone-height': `${height}px` }}>

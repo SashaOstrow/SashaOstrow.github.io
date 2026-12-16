@@ -11,8 +11,7 @@ export default function usePhonePreviewFit(frameHeight) {
     let active = true;
     const update = () => {
       if (!active || window.innerWidth < 640) return;
-      const top = container.getBoundingClientRect().top + window.scrollY;
-      const availableHeight = Math.max(1, window.innerHeight - top - caption.offsetHeight - 44);
+      const availableHeight = Math.max(1, window.innerHeight - caption.offsetHeight - 16);
       const next = Math.min(frameHeight, availableHeight);
       setHeight(current => Math.abs(current - next) < 1 ? current : next);
     };
