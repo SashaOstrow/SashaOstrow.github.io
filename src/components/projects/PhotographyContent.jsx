@@ -36,7 +36,10 @@ const PHOTOS = [
     src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/b69848a000b557b6226e01a44bd321c8_Ostrow_Studio_Overall.JPG',
     size: 'normal',
   },
-  { src: `${BASE}/SashaOstrow_Techniques03.png`, size: '' },
+  {
+    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/5a70f2c3514595de015b1a42114e579c_low_light.jpg',
+    size: '',
+  },
   { src: `${BASE}/headshot1.png`, size: '' },
 ];
 
