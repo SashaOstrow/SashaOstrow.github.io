@@ -1,16 +1,17 @@
 import { Image } from '@/components/ui/image';
 
 const BAR_PHOTO =
-  'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/0eef5b524c25e03011ecb0472479cba7_bar-wall-mockup.jpeg';
+  'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/f2de1228968896ded6211d64016b77c3_bar-wall-sports.jpeg';
 
 const SETTINGS = [
   {
     key: 'bar',
     photo: BAR_PHOTO,
-    photoAlt: 'Empty framed poster on a brick wall inside a bar',
+    photoAlt: 'Wall of framed sports memorabilia inside a bar',
     caption: 'Bar wall, downtown Springfield',
-    frame: 'left-[14.6%] top-[7%] h-[67%] w-[21.8%]',
-    mounted: false,
+    aspect: 'aspect-[1024/596]',
+    frame: 'left-[11.2%] top-[10%] w-[8.4%]',
+    mounted: true,
   },
   {
     key: 'outside',
@@ -18,6 +19,7 @@ const SETTINGS = [
       'https://images.unsplash.com/photo-1519806870789-d65fc19601fa?auto=format&fit=crop&w=1400&q=80',
     photoAlt: 'Plain grey wall above a paved sidewalk',
     caption: 'Sidewalk posting, Main St.',
+    aspect: 'aspect-[16/9]',
     frame: 'left-1/2 top-[14%] w-[22%] -translate-x-1/2 rotate-[0.9deg]',
     mounted: true,
   },
@@ -27,6 +29,7 @@ const SETTINGS = [
       'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80',
     photoAlt: 'Small restaurant interior with tables and chairs',
     caption: 'Wall space, a small restaurant',
+    aspect: 'aspect-[16/9]',
     frame: 'left-[9%] top-[12%] w-[19%] rotate-[-1.6deg]',
     mounted: true,
   },
@@ -52,25 +55,17 @@ export default function PosterPlacements({ posters = [] }) {
                 <Image
                   src={setting.photo}
                   alt={setting.photoAlt}
-                  className="aspect-[16/9] w-full object-cover"
+                  className={`${setting.aspect} w-full object-cover`}
                 />
                 {poster && (
                   <div className={`absolute ${setting.frame}`}>
-                    {setting.mounted ? (
-                      <div className="bg-white p-[3px] shadow-[0_20px_40px_-14px_rgba(0,0,0,0.8)]">
-                        <Image
-                          src={poster.image}
-                          alt={poster.title}
-                          className="aspect-[2550/3300] w-full object-cover"
-                        />
-                      </div>
-                    ) : (
+                    <div className="bg-white p-[2px] shadow-[0_10px_22px_-8px_rgba(0,0,0,0.85)]">
                       <Image
                         src={poster.image}
                         alt={poster.title}
-                        className="h-full w-full object-cover"
+                        className="aspect-[2550/3300] w-full object-cover"
                       />
-                    )}
+                    </div>
                   </div>
                 )}
               </div>
