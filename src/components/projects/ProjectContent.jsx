@@ -5,8 +5,10 @@ import WritingConceptsContent from '@/components/projects/WritingConceptsContent
 import PhotographyContent from '@/components/projects/PhotographyContent';
 import GreenhillContent from '@/components/projects/GreenhillContent';
 import CreationForCuresContent from '@/components/projects/CreationForCuresContent';
+import BlueLineContent from '@/components/projects/BlueLineContent';
 
 const CONTENT = {
+  'The Blue Line': BlueLineContent,
   Magazine: MagazineContent,
   "Randell's Reptiles": RandellsContent,
   'Black Flow Reality': BlackFlowContent,

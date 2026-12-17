@@ -1,13 +1,14 @@
-const CANVA_VIEW = 'https://www.canva.com/design/DAHasBdyHKk/wLTFu0HxsdElXo3vZUe8Ag/view';
-const CANVA_EMBED = `${CANVA_VIEW}?embed`;
+const USHARE_VIEW = 'https://www.canva.com/design/DAHasBdyHKk/wLTFu0HxsdElXo3vZUe8Ag/view';
 
-export default function CanvaSlideshow({ title }) {
+export default function CanvaSlideshow({ title, viewUrl = USHARE_VIEW }) {
+  const embedUrl = `${viewUrl}?embed`;
+
   return (
     <section aria-label={`${title} slideshow`}>
       <div className="overflow-hidden rounded-[10px] border border-border bg-card">
         <div className="relative aspect-video w-full">
           <iframe
-            src={CANVA_EMBED}
+            src={embedUrl}
             title={`${title} slideshow`}
             className="absolute inset-0 h-full w-full"
             allow="fullscreen"
@@ -17,7 +18,7 @@ export default function CanvaSlideshow({ title }) {
         </div>
       </div>
       <a
-        href={CANVA_VIEW}
+        href={viewUrl}
         target="_blank"
         rel="noreferrer noopener"
         className="mt-6 inline-block text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
