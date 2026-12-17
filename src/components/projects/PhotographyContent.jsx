@@ -11,7 +11,10 @@ const BASE = 'https://sashaostrow.github.io/public2/JCOM_photos/JCOM_photos';
 const PHOTOS = [
   { src: `${BASE}/Detail.png`, size: 'tall' },
   { src: `${BASE}/676A9311.png`, size: '' },
-  { src: `${BASE}/headshot2.png`, size: '' },
+  {
+    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/da7bc6625783e2805014866880c0b970_SashaOstrow_Techniques04.JPG',
+    size: '',
+  },
   { src: `${BASE}/alt_action.png`, size: 'wide' },
   { src: `${BASE}/alternative_angle.png`, size: 'normal' },
   { src: `${BASE}/Close-up.png`, size: 'big' },
