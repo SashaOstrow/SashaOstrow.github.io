@@ -21,7 +21,10 @@ const PHOTOS = [
     src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/d07cf82e5b917804dcbb14b9c87c2d57_Close-up.JPG',
     size: 'big',
   },
-  { src: `${BASE}/Medium.png`, size: 'normal' },
+  {
+    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/5bd85063ac355f32eaadb2121cb299fc_Medium.jpg',
+    size: 'normal',
+  },
   { src: `${BASE}/Ostrow_Indoor_portrait.png`, size: '' },
   {
     src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/b69848a000b557b6226e01a44bd321c8_Ostrow_Studio_Overall.JPG',
