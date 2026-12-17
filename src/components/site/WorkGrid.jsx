@@ -5,6 +5,7 @@ const ORDER = [
   'Magazine',
   "Randell's Reptiles",
   'Black Flow Reality',
+  'The Springfield Drifters',
   'Writing Design Concepts',
   'Photography',
   'u-share',
