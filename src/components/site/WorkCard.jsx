@@ -11,7 +11,7 @@ export default function WorkCard({ project, large = false, onOpen }) {
       {project.image &&
         (large ? (
           <div
-            className="aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-[10px]"
+            className="aspect-[3/4] w-full cursor-zoom-in overflow-hidden rounded-[10px]"
             onClick={onOpen}
           >
             <img
@@ -30,7 +30,7 @@ export default function WorkCard({ project, large = false, onOpen }) {
           />
         ))}
       {!project.image && (
-        <div className="flex aspect-[4/3] w-full items-center justify-center rounded-[10px] bg-muted text-sm text-muted-foreground">
+        <div className="flex aspect-[3/4] w-full items-center justify-center rounded-[10px] bg-muted text-sm text-muted-foreground">
           Working progress... see what I&apos;m doing now
         </div>
       )}
