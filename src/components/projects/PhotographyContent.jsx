@@ -16,7 +16,10 @@ const PHOTOS = [
     size: '',
   },
   { src: `${BASE}/alt_action.png`, size: 'wide' },
-  { src: `${BASE}/alternative_angle.png`, size: 'normal' },
+  {
+    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/80a70f0b96fce5fc240efd9d5fb134b7_alternative_angle.JPG',
+    size: 'normal',
+  },
   {
     src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/d07cf82e5b917804dcbb14b9c87c2d57_Close-up.JPG',
     size: 'big',
