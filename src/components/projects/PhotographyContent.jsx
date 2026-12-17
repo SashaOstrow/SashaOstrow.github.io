@@ -17,7 +17,10 @@ const PHOTOS = [
   },
   { src: `${BASE}/alt_action.png`, size: 'wide' },
   { src: `${BASE}/alternative_angle.png`, size: 'normal' },
-  { src: `${BASE}/Close-up.png`, size: 'big' },
+  {
+    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/d07cf82e5b917804dcbb14b9c87c2d57_Close-up.JPG',
+    size: 'big',
+  },
   { src: `${BASE}/Medium.png`, size: 'normal' },
   { src: `${BASE}/Ostrow_Indoor_portrait.png`, size: '' },
   {
