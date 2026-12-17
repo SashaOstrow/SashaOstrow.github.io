@@ -190,7 +190,7 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
         type="button"
         onClick={onClose}
         aria-label="Close"
-        className="absolute right-5 top-4 [font-family:Montserrat,sans-serif] text-[30px] leading-none text-white/70 transition-colors hover:text-white"
+        className="absolute right-5 top-4 z-20 [font-family:Montserrat,sans-serif] text-[30px] leading-none text-white/70 transition-colors hover:text-white"
       >
         &times;
       </button>
@@ -204,7 +204,7 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
               event.stopPropagation();
               onIndexChange(index - 1);
             }}
-            className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full border border-white/25 bg-black/30 p-2.5 text-white/80 transition-colors hover:bg-white/15 hover:text-white sm:left-6"
+            className="absolute left-3 top-1/2 z-20 -translate-y-1/2 rounded-full border border-white/25 bg-black/30 p-2.5 text-white/80 transition-colors hover:bg-white/15 hover:text-white sm:left-6"
           >
             <ChevronLeft className="h-6 w-6" />
           </button>
@@ -215,7 +215,7 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
               event.stopPropagation();
               onIndexChange(index + 1);
             }}
-            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-white/25 bg-black/30 p-2.5 text-white/80 transition-colors hover:bg-white/15 hover:text-white sm:right-6"
+            className="absolute right-3 top-1/2 z-20 -translate-y-1/2 rounded-full border border-white/25 bg-black/30 p-2.5 text-white/80 transition-colors hover:bg-white/15 hover:text-white sm:right-6"
           >
             <ChevronRight className="h-6 w-6" />
           </button>
