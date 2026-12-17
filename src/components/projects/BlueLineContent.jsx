@@ -21,8 +21,7 @@ const POSTERS = [
 export default function BlueLineContent({ project }) {
   return (
     <div className="mb-10">
-      <CanvaSlideshow title={project?.title || 'The Springfield Drifters'} viewUrl={VIEW_URL} />
-      <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-3">
+      <div className="mb-10 grid grid-cols-1 gap-5 sm:grid-cols-3">
         {POSTERS.map((poster) => (
           <Image
             key={poster.src}
@@ -33,6 +32,7 @@ export default function BlueLineContent({ project }) {
           />
         ))}
       </div>
+      <CanvaSlideshow title={project?.title || 'The Springfield Drifters'} viewUrl={VIEW_URL} />
     </div>
   );
 }
