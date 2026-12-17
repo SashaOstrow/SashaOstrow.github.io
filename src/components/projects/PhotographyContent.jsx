@@ -40,7 +40,10 @@ const PHOTOS = [
     src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/5a70f2c3514595de015b1a42114e579c_low_light.jpg',
     size: '',
   },
-  { src: `${BASE}/headshot1.png`, size: '' },
+  {
+    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/0f41079bfefeb9a5a648372dbe5cbc97_1A7A7787.JPG',
+    size: '',
+  },
 ];
 
 const VIDEOS = [
