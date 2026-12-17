@@ -5,7 +5,7 @@ const VIEW_URL = 'https://www.canva.com/design/DAHb4FPq2-U/drEm_oYDQXhcE3c6_Mo5K
 export default function BlueLineContent({ project }) {
   return (
     <div className="mb-10">
-      <CanvaSlideshow title={project?.title || 'The Blue Line'} viewUrl={VIEW_URL} />
+      <CanvaSlideshow title={project?.title || 'The Springfield Drifters'} viewUrl={VIEW_URL} />
     </div>
   );
 }

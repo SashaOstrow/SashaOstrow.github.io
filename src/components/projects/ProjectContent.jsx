@@ -8,7 +8,7 @@ import CreationForCuresContent from '@/components/projects/CreationForCuresConte
 import BlueLineContent from '@/components/projects/BlueLineContent';
 
 const CONTENT = {
-  'The Blue Line': BlueLineContent,
+  'The Springfield Drifters': BlueLineContent,
   Magazine: MagazineContent,
   "Randell's Reptiles": RandellsContent,
   'Black Flow Reality': BlackFlowContent,
