@@ -5,7 +5,7 @@ import LightboxViewport from '@/components/site/LightboxViewport';
 const MAX_ZOOM = 4;
 const clampZoom = (value) => Math.min(MAX_ZOOM, Math.max(1, value));
 
-export default function ImageLightbox({ projects = [], index = null, onIndexChange, onClose }) {
+export default function ImageLightbox({ projects = [], index = null, onIndexChange, onClose, showCaption = true }) {
   const open = index !== null && projects[index];
   const lastWheel = useRef(0);
   const dragStart = useRef(null);
@@ -257,25 +257,27 @@ export default function ImageLightbox({ projects = [], index = null, onIndexChan
             />
           )}
         </LightboxViewport>
-        <figcaption className="mt-4 shrink-0 text-center [font-family:Montserrat,sans-serif] text-[12px] uppercase tracking-[0.16em] text-[#eae6dd]/80">
-          {project.title}
-          {loop && (
-            <span className="ml-3 text-[#eae6dd]/50">
-              {index + 1} / {projects.length}
-            </span>
-          )}
-          {project.url && (
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noreferrer noopener"
-              onClick={(event) => event.stopPropagation()}
-              className="mt-2 block text-[11px] normal-case tracking-normal text-[#eae6dd]/80 underline underline-offset-4 hover:text-[#eae6dd]/80"
-            >
-              Read the issue
-            </a>
-          )}
-        </figcaption>
+        {showCaption && (
+          <figcaption className="mt-4 shrink-0 text-center [font-family:Montserrat,sans-serif] text-[12px] uppercase tracking-[0.16em] text-[#eae6dd]/80">
+            {project.title}
+            {loop && (
+              <span className="ml-3 text-[#eae6dd]/50">
+                {index + 1} / {projects.length}
+              </span>
+            )}
+            {project.url && (
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noreferrer noopener"
+                onClick={(event) => event.stopPropagation()}
+                className="mt-2 block text-[11px] normal-case tracking-normal text-[#eae6dd]/80 underline underline-offset-4 hover:text-[#eae6dd]/80"
+              >
+                Read the issue
+              </a>
+            )}
+          </figcaption>
+        )}
       </figure>
     </div>
   );

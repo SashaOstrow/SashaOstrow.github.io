@@ -49,6 +49,7 @@ export default function BlueLineContent({ project }) {
         index={openIndex}
         onIndexChange={(next) => setOpenIndex((next + POSTERS.length) % POSTERS.length)}
         onClose={() => setOpenIndex(null)}
+        showCaption={false}
       />
     </div>
   );
