@@ -31,7 +31,7 @@ export default function RandellsContent() {
           src={LOGO}
           alt="Randell's Reptiles logo"
           fittingType="fit"
-          className="h-auto w-full max-w-[320px]"
+          className="h-auto w-full max-w-[224px]"
         />
       </div>
 
