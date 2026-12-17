@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import ScrollCue from '@/components/site/ScrollCue';
 
 const HERO_PHOTO =
-  'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/df1d28fbb_sasha-hero.jpg';
+  'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/3d3dcdf21b4e502a6ecbe31af55ad090_sasha-hero-garden.jpg';
 
 const ASSETS = 'https://sashaostrow.github.io';
 
@@ -26,10 +26,10 @@ export default function HeroSection() {
     <section className="relative isolate flex min-h-screen w-full items-end justify-start overflow-hidden px-5 pb-16 pt-8 sm:px-8 md:items-center md:py-16">
       <img
         src={HERO_PHOTO}
-        alt="Sasha Ostrow standing in front of dinosaur skeletons at a museum"
-        className="absolute inset-0 -z-10 h-full w-full scale-[1.02] rounded-none object-cover object-[56%_28%] grayscale blur-[0.7px] contrast-[0.96] brightness-[1.03]"
+        alt="Sasha Ostrow sitting on stone steps in a garden"
+        className="absolute inset-0 -z-10 h-full w-full scale-[1.02] rounded-none object-cover object-[38%_40%] contrast-[0.98] brightness-[1.02]"
       />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#111111]/80 via-[#111111]/25 to-[#111111]/10 md:bg-gradient-to-r md:from-[#111111]/80 md:via-[#111111]/20 md:to-[#111111]/0" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#111111] via-[#111111]/40 to-[#111111]/10 md:bg-gradient-to-r md:from-[#111111] md:via-[#111111]/80 md:to-[#111111]/0" />
 
       <div className="liquid-glass liquid-glass-clear w-full max-w-md rounded-[26px] p-7 sm:p-9 md:ml-2 lg:ml-12">
         <h1 className="[font-family:Georgia,serif] text-[42px] leading-[0.95] text-[#eae6dd] sm:text-[56px]">
