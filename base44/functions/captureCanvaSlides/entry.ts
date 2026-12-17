@@ -17,6 +17,11 @@ export default async function (req) {
       : [5, 6, 7, 8];
   if (!pages.length) return Response.json({ error: 'pages is required' }, { status: 400 });
 
+  const deckUrl =
+    typeof body.viewUrl === 'string' && /^https:\/\/www\.canva\.com\/design\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\/view/.test(body.viewUrl)
+      ? body.viewUrl.split('?')[0]
+      : VIEW_URL;
+
   const session = await base44.asServiceRole.browser.getSession();
   let stagehand;
   try {
@@ -36,7 +41,7 @@ export default async function (req) {
     await stagehand.init();
 
     const page = stagehand.context.pages()[0];
-    const url = (n) => `${VIEW_URL}?embed&capture=${n}#${n}`;
+    const url = (n) => `${deckUrl}?embed&capture=${n}#${n}`;
     const settle = () => new Promise((r) => setTimeout(r, 3500));
 
     // Find the deck's page aspect ratio from the first requested page.
