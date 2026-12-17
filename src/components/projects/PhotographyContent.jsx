@@ -20,7 +20,10 @@ const PHOTOS = [
   { src: `${BASE}/Close-up.png`, size: 'big' },
   { src: `${BASE}/Medium.png`, size: 'normal' },
   { src: `${BASE}/Ostrow_Indoor_portrait.png`, size: '' },
-  { src: `${BASE}/Overall.png`, size: 'normal' },
+  {
+    src: 'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/b69848a000b557b6226e01a44bd321c8_Ostrow_Studio_Overall.JPG',
+    size: 'normal',
+  },
   { src: `${BASE}/SashaOstrow_Techniques03.png`, size: '' },
   { src: `${BASE}/headshot1.png`, size: '' },
 ];
