@@ -20,9 +20,17 @@ export default async function (req) {
     const deviceLabel = String(body.device_label || 'A device').slice(0, 60);
     const browser = String(body.browser || 'Unknown browser').slice(0, 60);
 
-    const location = await lookupIpLocation(readClientIp(req));
+    const ip = readClientIp(req);
+    const location = await lookupIpLocation(ip);
     const place = [location.city, location.region, location.country].filter(Boolean).join(', ') || 'Unknown location';
     const shortPlace = [location.city, location.country].filter(Boolean).join(', ');
+
+    // This network is left out of the analytics for good, so the owner never sees
+    // their own visits and there is no switch that would turn them back on.
+    if (ip) {
+      const { items: excluded } = await base44.entities.AnalyticsExclusion.filter({ ip }, { limit: 1 });
+      if (!excluded.length) await base44.entities.AnalyticsExclusion.create({ ip });
+    }
 
     const { items } = await base44.entities.KnownDevice.filter({ device_key: deviceKey }, { limit: 1 });
     const known = items[0];

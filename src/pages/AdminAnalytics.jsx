@@ -7,7 +7,6 @@ import StatTile from '@/components/analytics/StatTile';
 import RankedList from '@/components/analytics/RankedList';
 import ScrollDepthList from '@/components/analytics/ScrollDepthList';
 import TimeOnPageList from '@/components/analytics/TimeOnPageList';
-import VisitExclusionToggle from '@/components/analytics/VisitExclusionToggle';
 import VisitorList from '@/components/analytics/VisitorList';
 
 const RANGES = [
@@ -161,8 +160,6 @@ export default function AdminAnalytics() {
             ))}
           </div>
         </div>
-
-        <VisitExclusionToggle />
 
         {loading && !data ? (
           <p className="mt-10 text-sm text-muted-foreground">Loading analytics…</p>

@@ -9,6 +9,11 @@ export default async function (req) {
   const empty = { country: '', city: '', region: '', org: '', exclude: false };
   try {
     const base44 = createClientFromRequest(req);
+
+    // The owner's own browsing never counts: a signed-in admin is always excluded.
+    const user = await base44.auth.me().catch(() => null);
+    if (user?.role === 'admin') return Response.json({ ...empty, exclude: true });
+
     const ip = readClientIp(req);
     if (!ip) return Response.json(empty);
 
