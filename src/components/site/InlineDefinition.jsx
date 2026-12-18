@@ -2,7 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 
 export default function InlineDefinition({ term, description }) {
   const [open, setOpen] = useState(false);
+  const [canHover, setCanHover] = useState(false);
   const wrapperRef = useRef(null);
+
+  useEffect(() => {
+    const query = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const update = () => setCanHover(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -19,12 +28,17 @@ export default function InlineDefinition({ term, description }) {
   }, [open]);
 
   return (
-    <span ref={wrapperRef} className="relative inline">
+    <span
+      ref={wrapperRef}
+      className="relative inline"
+      onMouseEnter={canHover ? () => setOpen(true) : undefined}
+      onMouseLeave={canHover ? () => setOpen(false) : undefined}
+    >
       <button
         type="button"
-        onClick={() => setOpen((current) => !current)}
+        onClick={canHover ? undefined : () => setOpen((current) => !current)}
         aria-expanded={open}
-        className="cursor-pointer border-b border-dotted border-[#d2d6a2]/60 text-inherit transition-colors hover:border-[#d2d6a2]"
+        className="dotted-underline cursor-pointer text-inherit transition-colors hover:text-[#eae6dd]"
       >
         {term}
       </button>

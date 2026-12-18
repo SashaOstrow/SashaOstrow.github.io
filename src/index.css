@@ -158,6 +158,15 @@
   font-style: normal;
 }
 
+/* Evenly spaced round dots under an inline term, wider than a normal dotted border. */
+.dotted-underline {
+  padding-bottom: 5px;
+  background-image: radial-gradient(circle, currentColor 1.4px, transparent 1.5px);
+  background-size: 8px 4px;
+  background-position: left bottom;
+  background-repeat: repeat-x;
+}
+
 /* Smoked, translucent glass with a fine bevel, matching the reference. */
 .liquid-glass {
   position: relative;
