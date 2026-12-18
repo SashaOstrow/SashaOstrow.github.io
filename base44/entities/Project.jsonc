@@ -8,6 +8,10 @@
     "description": {
       "type": "string"
     },
+    "bio": {
+      "type": "string",
+      "description": "Short tagline shown under the title on the work card, e.g. 'Real client, real work.'"
+    },
     "url": {
       "type": "string"
     },

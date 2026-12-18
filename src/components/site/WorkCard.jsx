@@ -35,6 +35,9 @@ export default function WorkCard({ project, large = false, onOpen }) {
         </div>
       )}
       <div className="h2">{project.title}</div>
+      {project.bio && (
+        <p className="mt-1 [font-family:Montserrat,sans-serif] text-[13px] leading-snug text-[#a8aba8]">{project.bio}</p>
+      )}
       {project.embed_url || project.in_progress || project.skills?.length || hasPage ? (
         <Link to={pagePath} className="b1 inline-block">
           Explore
