@@ -1,4 +1,5 @@
 import { base44 } from '@/api/base44Client';
+import { getVisitorLocation } from '@/lib/visitorLocation';
 
 const SESSION_KEY = 'cc_analytics_session';
 const VISITOR_KEY = 'cc_analytics_visitor';
@@ -32,7 +33,10 @@ const getVisitorId = () => {
 };
 
 // Fire-and-forget: a failed tracking call must never affect the page.
-export const sendEvent = (event) => {
+// Visitors on an excluded IP (the owner's own devices) are never recorded.
+export const sendEvent = async (event) => {
+  const { exclude } = await getVisitorLocation();
+  if (exclude) return;
   base44.entities.PageEvent.create({
     ...event,
     session_id: getSessionId(),

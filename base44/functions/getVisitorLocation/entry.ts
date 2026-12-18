@@ -1,32 +1,18 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
+import { readClientIp } from '../../shared/clientIp.ts';
 
-const IP_HEADERS = ['cf-connecting-ip', 'x-real-ip', 'x-forwarded-for', 'x-client-ip', 'forwarded'];
-const IPV4 = /\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/;
-
-const readIp = (req) => {
-  for (const header of IP_HEADERS) {
-    const value = req.headers.get(header);
-    if (!value) continue;
-    const candidate = value.split(',')[0].trim().replace(/^for=/, '').replace(/^"|"$/g, '');
-    if (candidate && candidate !== 'unknown') return candidate;
-  }
-
-  // Some proxies only surface the address under a header we did not name.
-  for (const [, value] of req.headers.entries()) {
-    const match = value.match(IPV4);
-    if (match) return match[0];
-  }
-  return '';
-};
-
-// Returns only the coarse location for the caller's own address. The IP itself
-// is used for the lookup and never stored or returned.
+// Returns only the coarse location for the caller's own address, plus whether
+// the owner asked for this address to be left out of the analytics. The IP
+// itself is used for the lookup and never stored or returned.
 export default async function (req) {
-  const empty = { country: '', city: '', region: '', org: '' };
+  const empty = { country: '', city: '', region: '', org: '', exclude: false };
   try {
-    createClientFromRequest(req);
-    const ip = readIp(req);
+    const base44 = createClientFromRequest(req);
+    const ip = readClientIp(req);
     if (!ip) return Response.json(empty);
+
+    const { items } = await base44.asServiceRole.entities.AnalyticsExclusion.filter({ ip }, { limit: 1 });
+    if (items.length) return Response.json({ ...empty, exclude: true });
 
     const response = await fetch(
       `https://ipwho.is/${encodeURIComponent(ip)}?fields=success,country,region,city,connection`,
@@ -43,6 +29,7 @@ export default async function (req) {
       city: data.city || '',
       region: data.region || '',
       org: data.connection?.org || data.connection?.isp || '',
+      exclude: false,
     });
   } catch (error) {
     return Response.json(empty);
