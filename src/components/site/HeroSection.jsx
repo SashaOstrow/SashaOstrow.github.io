@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import ScrollCue from '@/components/site/ScrollCue';
+import InlineDefinition from '@/components/site/InlineDefinition';
 
 const HERO_PHOTO =
   'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/3d3dcdf21b4e502a6ecbe31af55ad090_sasha-hero-garden.jpg';
@@ -39,8 +40,12 @@ export default function HeroSection() {
           Welcome to my portfolio!
         </p>
         <p className="mt-3 [font-family:Montserrat,sans-serif] text-[14px] leading-relaxed text-[#eae6dd]/85">
-          I'm Sasha Ostrow, a student at the University of Oregon majoring in advertising with a minor in
-          computer information technology and business.
+          I'm Sasha Ostrow, a student at the University of Oregon majoring in advertising with a minor in{' '}
+          <InlineDefinition
+            term="computer information technology"
+            description="learning development and management of business databases, computer networks, web applications, and software systems."
+          />{' '}
+          and business.
         </p>
         <div className="mt-6 grid w-fit grid-cols-[auto_auto_auto] items-center gap-2.5">
           <a
