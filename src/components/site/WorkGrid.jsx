@@ -3,9 +3,9 @@ import UShareCard from '@/components/site/UShareCard';
 
 const ORDER = [
   'Magazine',
-  "Randell's Reptiles",
-  'Black Flow Reality',
   'The Springfield Drifters',
+  'Black Flow Reality',
+  "Randell's Reptiles",
   'Writing Design Concepts',
   'Photography',
   'u-share',
