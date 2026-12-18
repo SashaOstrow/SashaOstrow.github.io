@@ -38,7 +38,7 @@ export default function AdminAnalytics() {
       const since = new Date(Date.now() - range * 86400000).toISOString();
       const date = { created_date: { $gte: since } };
 
-      const [views, visitors, clicks, pages, clickLabels, scrolls] = await Promise.all([
+      const [views, visitors, clicks, pages, clickLabels, scrolls, countries, cities] = await Promise.all([
         base44.entities.PageEvent.count({ ...date, event_type: 'page_view' }),
         base44.entities.PageEvent.aggregate({
           query: { ...date, event_type: 'page_view' },
@@ -58,6 +58,14 @@ export default function AdminAnalytics() {
           groupBy: 'page',
           avg: ['value'],
         }),
+        base44.entities.PageEvent.aggregate({
+          query: { ...date, event_type: 'page_view' },
+          groupBy: 'country',
+        }),
+        base44.entities.PageEvent.aggregate({
+          query: { ...date, event_type: 'page_view' },
+          groupBy: 'city',
+        }),
       ]);
 
       if (!active) return;
@@ -71,6 +79,8 @@ export default function AdminAnalytics() {
         scrollRows: scrolls.rows
           .map((row) => ({ page: row.page, depth: row.avg_value || 0 }))
           .sort((a, b) => b.depth - a.depth),
+        countries: rankRows(countries.rows.filter((row) => row.country), 'country'),
+        cities: rankRows(cities.rows.filter((row) => row.city), 'city'),
       });
       setLoading(false);
     };
@@ -144,6 +154,19 @@ export default function AdminAnalytics() {
                 title="Most clicked"
                 rows={data.clickLabels}
                 emptyText="No clicks recorded in this period yet."
+              />
+            </div>
+
+            <div className="grid gap-4 lg:grid-cols-2">
+              <RankedList
+                title="Visitors by country"
+                rows={data.countries}
+                emptyText="No location data yet. It fills in as people visit the published site."
+              />
+              <RankedList
+                title="Visitors by city"
+                rows={data.cities}
+                emptyText="No location data yet."
               />
             </div>
 

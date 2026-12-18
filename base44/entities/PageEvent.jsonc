@@ -32,6 +32,14 @@
     "session_id": {
       "type": "string",
       "description": "Random id grouping one visitor's browsing session"
+    },
+    "country": {
+      "type": "string",
+      "description": "Approximate country the visit came from, resolved from the visitor's IP address"
+    },
+    "city": {
+      "type": "string",
+      "description": "Approximate city the visit came from, resolved from the visitor's IP address"
     }
   },
   "required": [

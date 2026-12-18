@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { sendEvent } from '@/lib/analytics';
+import { getVisitorLocation } from '@/lib/visitorLocation';
 
 const MILESTONES = [25, 50, 75, 100];
 
@@ -13,7 +14,14 @@ export default function AnalyticsTracker() {
     pageRef.current = pathname;
     reachedRef.current = [];
     if (pathname.startsWith('/admin')) return;
-    sendEvent({ event_type: 'page_view', page: pathname });
+    let cancelled = false;
+    getVisitorLocation().then((location) => {
+      if (cancelled) return;
+      sendEvent({ event_type: 'page_view', page: pathname, ...location });
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [pathname]);
 
   useEffect(() => {
