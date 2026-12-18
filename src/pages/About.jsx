@@ -34,11 +34,11 @@ export default function About() {
             </h1>
 
             <div className="mt-6 space-y-5 [font-family:Montserrat,sans-serif] text-[15px] leading-relaxed text-[#eae6dd]/90">
-              <p className="text-[#eae6dd]">Hello! I’m Sasha Ostrow</p>
               <p>
-                I've grown up in the Portland Metro area my whole life and growing up surrounded by Oregon’s
-                nature, from its diverse landscapes and trees to its wildlife and changing seasons, has shaped
-                the way I see and appreciate the world around me.
+                Hello! I’m Sasha Ostrow, and I’m from the Portland Metro area, where I’ve grown up surrounded
+                by the creativity and natural beauty of Oregon. I enjoy exploring the intersection of
+                creativity, technology, and design, where I can combine my passion for art and visual
+                creativity with my interest in technology.
               </p>
               <p>
                 One thing to know about me is, I love being creative and I have a passion to be the most
