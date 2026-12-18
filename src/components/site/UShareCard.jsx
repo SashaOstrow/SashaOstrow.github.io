@@ -15,7 +15,7 @@ export default function UShareCard({ project }) {
       </div>
       <div className="h2">{project.title}</div>
       {project.bio && (
-        <p className="h2 -mt-3 mb-3 px-0 py-0 italic opacity-60">{project.bio}</p>
+        <p className="h2 -mt-4 mb-1 px-0 py-0 italic opacity-60">{project.bio}</p>
       )}
       <Link to="/projects/u-share" className="b1 inline-block">Explore</Link>
     </div>
