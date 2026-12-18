@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
+import useAdminOverlay from '@/lib/useAdminOverlay';
 
 const labelOf = (el) =>
   (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
@@ -13,6 +14,7 @@ export default function AdminClickCounts() {
   const { user } = useAuth();
   const { pathname } = useLocation();
   const isAdmin = user?.role === 'admin';
+  const [hidden] = useAdminOverlay();
   const [counts, setCounts] = useState(null);
   const [badges, setBadges] = useState([]);
   const layerRef = useRef(null);
@@ -20,7 +22,7 @@ export default function AdminClickCounts() {
   const matches = useRef([]);
 
   useEffect(() => {
-    if (!isAdmin) return;
+    if (!isAdmin || hidden) return;
     base44.entities.PageEvent.aggregate({ query: { event_type: 'click' }, groupBy: 'label' })
       .then(({ rows }) => {
         const totals = {};
@@ -30,10 +32,10 @@ export default function AdminClickCounts() {
         setCounts(totals);
       })
       .catch(() => {});
-  }, [isAdmin]);
+  }, [isAdmin, hidden]);
 
   useEffect(() => {
-    if (!isAdmin || !counts || pathname.startsWith('/admin')) {
+    if (!isAdmin || hidden || !counts || pathname.startsWith('/admin')) {
       matches.current = [];
       setBadges([]);
       return;
@@ -102,9 +104,9 @@ export default function AdminClickCounts() {
       observer.disconnect();
       clearInterval(timer);
     };
-  }, [isAdmin, counts, pathname]);
+  }, [isAdmin, hidden, counts, pathname]);
 
-  if (!badges.length) return null;
+  if (hidden || !badges.length) return null;
 
   return createPortal(
     <div ref={layerRef} className="pointer-events-none fixed inset-0 z-[9999]">

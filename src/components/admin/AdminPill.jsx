@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { LayoutDashboard, ArrowLeft } from 'lucide-react';
 import { useAuth } from '@/lib/AuthContext';
+import useAdminOverlay from '@/lib/useAdminOverlay';
 
 const AUTH_PATHS = ['/login', '/register', '/forgot-password', '/reset-password', '/mfa'];
 
@@ -9,8 +10,15 @@ const AUTH_PATHS = ['/login', '/register', '/forgot-password', '/reset-password'
 export default function AdminPill() {
   const { user } = useAuth();
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const [hidden, setOverlayHidden] = useAdminOverlay();
   const [open, setOpen] = useState(false);
   const pillRef = useRef(null);
+
+  // Opening the admin pages always brings the controls back.
+  useEffect(() => {
+    if (pathname.startsWith('/admin')) setOverlayHidden(false);
+  }, [pathname, setOverlayHidden]);
 
   useEffect(() => {
     setOpen(false);
@@ -32,7 +40,13 @@ export default function AdminPill() {
     };
   }, [open]);
 
-  if (user?.role !== 'admin' || AUTH_PATHS.includes(pathname)) return null;
+  if (user?.role !== 'admin' || AUTH_PATHS.includes(pathname) || hidden) return null;
+
+  const exitAdmin = () => {
+    setOpen(false);
+    navigate('/');
+    setOverlayHidden(true);
+  };
 
   return (
     <div ref={pillRef} className="fixed bottom-6 right-6 z-[9998] flex flex-col items-end gap-2 font-body">
@@ -45,13 +59,14 @@ export default function AdminPill() {
             <LayoutDashboard className="h-3.5 w-3.5" />
             See analytics
           </Link>
-          <Link
-            to="/"
-            className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs text-card-foreground transition-colors hover:bg-muted"
+          <button
+            type="button"
+            onClick={exitAdmin}
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs text-card-foreground transition-colors hover:bg-muted"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Exit admin control
-          </Link>
+          </button>
         </div>
       )}
       <button
