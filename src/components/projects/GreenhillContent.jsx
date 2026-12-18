@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react';
 import AppScreenshots from '@/components/site/AppScreenshots';
 import DrawingCarousel from '@/components/projects/DrawingCarousel';
 import GreenhillCharacters from '@/components/projects/GreenhillCharacters';
@@ -5,6 +6,15 @@ import GreenhillCharacters from '@/components/projects/GreenhillCharacters';
 export default function GreenhillContent({ project }) {
   const solo = project?.solo_embed_url;
   const drawings = project?.artwork_images || [];
+  const [drawingIndex, setDrawingIndex] = useState(0);
+  const carouselRef = useRef(null);
+
+  const showCharacter = (slug) => {
+    const index = drawings.findIndex((src) => src.toLowerCase().includes(slug));
+    if (index === -1) return;
+    setDrawingIndex(index);
+    carouselRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
 
   return (
     <div className="mt-16 space-y-20">
@@ -24,8 +34,13 @@ export default function GreenhillContent({ project }) {
       )}
 
       <div className="space-y-14">
-        <DrawingCarousel images={drawings}>
-          <GreenhillCharacters />
+        <DrawingCarousel
+          images={drawings}
+          index={drawingIndex}
+          onIndexChange={setDrawingIndex}
+          imageRef={carouselRef}
+        >
+          <GreenhillCharacters onSelect={showCharacter} />
         </DrawingCarousel>
       </div>
     </div>

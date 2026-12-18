@@ -2,11 +2,17 @@ import { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Image } from '@/components/ui/image';
 
-export default function DrawingCarousel({ images = [], children }) {
-  const [index, setIndex] = useState(0);
+export default function DrawingCarousel({ images = [], children, index, onIndexChange, imageRef }) {
+  const [internalIndex, setInternalIndex] = useState(0);
   if (!images.length) return null;
 
-  const go = (step) => setIndex((current) => (current + step + images.length) % images.length);
+  const active = Math.min(index ?? internalIndex, images.length - 1);
+  const setActive = (next) => {
+    const value = (next + images.length) % images.length;
+    if (index === undefined) setInternalIndex(value);
+    onIndexChange?.(value);
+  };
+  const go = (step) => setActive(active + step);
 
   return (
     <section>
@@ -23,12 +29,12 @@ export default function DrawingCarousel({ images = [], children }) {
 
       {children && <div className="mt-8">{children}</div>}
 
-      <div className="relative mx-auto mt-8 w-full max-w-3xl">
+      <div ref={imageRef} className="relative mx-auto mt-8 w-full max-w-3xl">
         <div className="overflow-hidden rounded-[10px] border border-white/15 bg-white">
           <Image
-            key={images[index]}
-            src={images[index]}
-            alt={`Digital drawing for the Greenhill app, ${index + 1} of ${images.length}`}
+            key={images[active]}
+            src={images[active]}
+            alt={`Digital drawing for the Greenhill app, ${active + 1} of ${images.length}`}
             className="block aspect-[3/2] w-full"
           />
         </div>
@@ -57,9 +63,9 @@ export default function DrawingCarousel({ images = [], children }) {
             key={src}
             type="button"
             aria-label={`Show drawing ${i + 1}`}
-            onClick={() => setIndex(i)}
+            onClick={() => setActive(i)}
             className={`h-2 w-2 rounded-full transition-colors ${
-              i === index ? 'bg-[#eae6dd]' : 'bg-[#eae6dd]/30 hover:bg-[#eae6dd]/60'
+              i === active ? 'bg-[#eae6dd]' : 'bg-[#eae6dd]/30 hover:bg-[#eae6dd]/60'
             }`}
           />
         ))}
