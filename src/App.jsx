@@ -17,6 +17,11 @@ import ProjectPreview from '@/pages/ProjectPreview';
 import About from '@/pages/About';
 import AdminAnalytics from '@/pages/AdminAnalytics';
 import VisitorDetail from '@/pages/VisitorDetail';
+import Login from '@/pages/Login';
+import Register from '@/pages/Register';
+import ForgotPassword from '@/pages/ForgotPassword';
+import ResetPassword from '@/pages/ResetPassword';
+import AdminOnly from '@/components/AdminOnly';
 // Add page imports here
 
 const AuthenticatedApp = () => {
@@ -45,6 +50,10 @@ const AuthenticatedApp = () => {
   // Render the main app
   return (
     <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
       <Route path="/mfa" element={<Mfa />} />
       <Route path="/" element={<Home />} />
       <Route path="/about" element={<About />} />
@@ -53,8 +62,22 @@ const AuthenticatedApp = () => {
       <Route path="/projects/preview/:id" element={<ProjectPreview />} />
       <Route path="/profile" element={<Profile />} />
       <Route path="/edit-profile" element={<EditProfile />} />
-      <Route path="/admin/analytics" element={<AdminAnalytics />} />
-      <Route path="/admin/analytics/visitors/:visitorId" element={<VisitorDetail />} />
+      <Route
+        path="/admin/analytics"
+        element={
+          <AdminOnly>
+            <AdminAnalytics />
+          </AdminOnly>
+        }
+      />
+      <Route
+        path="/admin/analytics/visitors/:visitorId"
+        element={
+          <AdminOnly>
+            <VisitorDetail />
+          </AdminOnly>
+        }
+      />
       {/* Add your page Route elements here */}
       <Route path="*" element={<PageNotFound />} />
     </Routes>
