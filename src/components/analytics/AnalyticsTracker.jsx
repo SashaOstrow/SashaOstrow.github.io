@@ -77,9 +77,14 @@ export default function AnalyticsTracker() {
   useEffect(() => {
     const onClick = (event) => {
       if (pageRef.current.startsWith('/admin')) return;
-      const element = event.target.closest?.('a, button');
+      const element = event.target.closest?.('a, button, [data-track-click]');
       if (!element) return;
-      const label = (element.getAttribute('aria-label') || element.textContent || '')
+      const label = (
+        element.getAttribute('data-track-click') ||
+        element.getAttribute('aria-label') ||
+        element.textContent ||
+        ''
+      )
         .replace(/\s+/g, ' ')
         .trim()
         .slice(0, 60);

@@ -13,6 +13,7 @@ export default function WorkCard({ project, large = false, onOpen }) {
           <div
             className="aspect-[15/16] w-full cursor-zoom-in overflow-hidden rounded-[10px]"
             onClick={onOpen}
+            data-track-click="Project image"
           >
             <img
               src={project.image}
@@ -39,7 +40,7 @@ export default function WorkCard({ project, large = false, onOpen }) {
         <p className="h2 -mt-5 -mb-1 !px-0 !py-0 italic opacity-60">{project.bio}</p>
       )}
       {project.embed_url || project.in_progress || project.skills?.length || hasPage ? (
-        <Link to={pagePath} className="b1 inline-block">
+        <Link to={pagePath} className="b1 inline-block" aria-label={`Explore ${project.title}`}>
           Explore
         </Link>
       ) : (

@@ -17,7 +17,7 @@ export default function UShareCard({ project }) {
       {project.bio && (
         <p className="h2 -mt-5 -mb-1 !px-0 !py-0 italic opacity-60">{project.bio}</p>
       )}
-      <Link to="/projects/u-share" className="b1 inline-block">Explore</Link>
+      <Link to="/projects/u-share" className="b1 inline-block" aria-label={`Explore ${project.title}`}>Explore</Link>
     </div>
   );
 }

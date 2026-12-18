@@ -5,6 +5,7 @@ function Tile({ project, className = '', imageClassName = '', fittingType = 'fit
     <figure
       className={`relative w-full cursor-zoom-in overflow-hidden rounded-[10px] ${className}`}
       onClick={onOpen}
+      data-track-click="Project image"
     >
       <Image
         src={project.image}

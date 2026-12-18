@@ -54,9 +54,14 @@ export default function AdminClickCounts() {
           rect.width > 0 && rect.height > 0 && rect.bottom > -40 && rect.top < window.innerHeight + 40;
         node.style.opacity = onScreen ? '1' : '0';
         if (!onScreen) return;
-        const x = Math.round(rect.right + 4);
-        const y = Math.round(rect.top + rect.height / 2);
-        node.style.transform = `translate(${x}px, ${y}px) translateY(-50%)`;
+        // Sit just above the element's right corner so the number never covers
+        // the button it belongs to, or the controls next to it.
+        const x = Math.round(rect.right + 2);
+        const y = Math.round(rect.top - 3);
+        node.style.transform =
+          y > 18
+            ? `translate(${x}px, ${y}px) translate(-100%, -100%)`
+            : `translate(${x}px, ${Math.round(rect.bottom + 3)}px) translate(-100%, 0)`;
       });
     };
 

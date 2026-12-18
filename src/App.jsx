@@ -8,6 +8,7 @@ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
 import AnalyticsTracker from '@/components/analytics/AnalyticsTracker';
 import AdminClickCounts from '@/components/analytics/AdminClickCounts';
+import PageStatsBar from '@/components/analytics/PageStatsBar';
 import AdminPill from '@/components/admin/AdminPill';
 import LoginWatcher from '@/components/admin/LoginWatcher';
 import Home from '@/pages/Home';
@@ -98,6 +99,7 @@ function App() {
           <ScrollToTop />
           <AnalyticsTracker />
           <AdminClickCounts />
+          <PageStatsBar />
           <AdminPill />
           <LoginWatcher />
           <AuthenticatedApp />
