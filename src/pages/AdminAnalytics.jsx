@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
 import { formatDuration } from '@/lib/analytics';
@@ -136,6 +137,13 @@ export default function AdminAnalytics() {
   return (
     <div className="min-h-screen bg-background px-6 py-10 font-body sm:px-10">
       <div className="mx-auto max-w-5xl">
+        <Link
+          to="/"
+          className="mb-6 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Back to site
+        </Link>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="font-heading text-3xl leading-none">Analytics</h1>
@@ -215,10 +223,6 @@ export default function AdminAnalytics() {
             </div>
           </div>
         ) : null}
-
-        <Link to="/" className="mt-10 inline-block text-xs text-muted-foreground hover:text-foreground">
-          ← Back to site
-        </Link>
       </div>
     </div>
   );
