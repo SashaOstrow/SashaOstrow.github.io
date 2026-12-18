@@ -55,9 +55,17 @@
       "type": "string",
       "description": "Approximate country the visit came from, resolved from the visitor's IP address"
     },
+    "region": {
+      "type": "string",
+      "description": "Approximate state or region the visit came from, resolved from the visitor's IP address"
+    },
     "city": {
       "type": "string",
       "description": "Approximate city the visit came from, resolved from the visitor's IP address"
+    },
+    "location": {
+      "type": "string",
+      "description": "City, state and country in one line, e.g. 'Los Angeles, California, United States'"
     },
     "org": {
       "type": "string",

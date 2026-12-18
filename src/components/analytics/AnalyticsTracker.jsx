@@ -36,9 +36,10 @@ export default function AnalyticsTracker() {
       browser: browserLabel(),
       referrer: referrerLabel(),
     };
-    getVisitorLocation().then((location) => {
+    getVisitorLocation().then(({ country, city, region, org }) => {
       if (cancelled) return;
-      sendEvent({ event_type: 'page_view', page: pathname, ...context, ...location });
+      const location = [city, region, country].filter(Boolean).join(', ');
+      sendEvent({ event_type: 'page_view', page: pathname, ...context, country, city, region, org, location });
     });
     return () => {
       cancelled = true;

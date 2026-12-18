@@ -42,7 +42,7 @@ export default function AdminAnalytics() {
       const date = { created_date: { $gte: since } };
 
       const [
-        views, visitors, clicks, pages, clickLabels, scrolls, countries, cities,
+        views, visitors, clicks, pages, clickLabels, scrolls, locations,
         devices, browsers, referrers, orgs, durations,
       ] = await Promise.all([
         base44.entities.PageEvent.count({ ...date, event_type: 'page_view' }),
@@ -66,11 +66,7 @@ export default function AdminAnalytics() {
         }),
         base44.entities.PageEvent.aggregate({
           query: { ...date, event_type: 'page_view' },
-          groupBy: 'country',
-        }),
-        base44.entities.PageEvent.aggregate({
-          query: { ...date, event_type: 'page_view' },
-          groupBy: 'city',
+          groupBy: 'location',
         }),
         base44.entities.PageEvent.aggregate({
           query: { ...date, event_type: 'page_view' },
@@ -120,8 +116,7 @@ export default function AdminAnalytics() {
         scrollRows: scrolls.rows
           .map((row) => ({ page: row.page, depth: row.avg_value || 0 }))
           .sort((a, b) => b.depth - a.depth),
-        countries: rankRows(countries.rows.filter((row) => row.country), 'country'),
-        cities: rankRows(cities.rows.filter((row) => row.city), 'city'),
+        locations: rankRows(locations.rows.filter((row) => row.location), 'location'),
       });
       setLoading(false);
     };
@@ -224,18 +219,12 @@ export default function AdminAnalytics() {
               />
             </div>
 
-            <div className="grid gap-4 lg:grid-cols-2">
-              <RankedList
-                title="Visitors by country"
-                rows={data.countries}
-                emptyText="No location data yet. It fills in as people visit the published site."
-              />
-              <RankedList
-                title="Visitors by city"
-                rows={data.cities}
-                emptyText="No location data yet."
-              />
-            </div>
+            <RankedList
+              title="Visitors by location"
+              rows={data.locations}
+              emptyText="No location data yet. It fills in as people visit the published site."
+              note="City, state and country, estimated from the visitor's IP address."
+            />
 
             <div className="grid gap-4 lg:grid-cols-2">
               <TimeOnPageList rows={data.timeRows} />
