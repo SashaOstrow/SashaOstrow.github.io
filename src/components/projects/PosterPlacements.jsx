@@ -3,7 +3,15 @@ import { Image } from '@/components/ui/image';
 const BAR_PHOTO =
   'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/d699fca56c52ad733a8ae5e3bec74b59_bar-wall-poster-mockup.png';
 
-const OTHER_SETTINGS = [
+const SETTINGS = [
+  {
+    key: 'bar',
+    photo: BAR_PHOTO,
+    photoAlt: 'Framed Run with us poster hung on a bar wall of sports memorabilia',
+    caption: 'Bar wall, downtown Springfield',
+    frame: null,
+    posterIndex: null,
+  },
   {
     key: 'outside',
     photo:
@@ -35,22 +43,9 @@ export default function PosterPlacements({ posters = [] }) {
         small restaurant.
       </p>
 
-      <figure className="mb-5">
-        <div className="overflow-hidden rounded-[10px] bg-[#111]">
-          <Image
-            src={BAR_PHOTO}
-            alt="Framed Run with us poster hung on a bar wall of sports memorabilia"
-            className="h-auto w-full"
-          />
-        </div>
-        <figcaption className="mt-3 [font-family:Montserrat,sans-serif] text-[11px] uppercase tracking-[0.14em] text-[#eae6dd]/60">
-          Bar wall, downtown Springfield
-        </figcaption>
-      </figure>
-
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        {OTHER_SETTINGS.map((setting) => {
-          const poster = posters[setting.posterIndex];
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+        {SETTINGS.map((setting) => {
+          const poster = setting.posterIndex === null ? null : posters[setting.posterIndex];
           return (
             <figure key={setting.key}>
               <div className="relative overflow-hidden rounded-[10px] bg-[#111]">
@@ -59,7 +54,7 @@ export default function PosterPlacements({ posters = [] }) {
                   alt={setting.photoAlt}
                   className="aspect-[16/9] w-full object-cover"
                 />
-                {poster && (
+                {setting.frame && poster && (
                   <div className={`absolute ${setting.frame}`}>
                     <div className="bg-white p-[2px] shadow-[0_10px_22px_-8px_rgba(0,0,0,0.85)]">
                       <Image
