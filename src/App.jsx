@@ -16,6 +16,7 @@ import Photography from '@/pages/Photography';
 import ProjectPreview from '@/pages/ProjectPreview';
 import About from '@/pages/About';
 import AdminAnalytics from '@/pages/AdminAnalytics';
+import VisitorDetail from '@/pages/VisitorDetail';
 // Add page imports here
 
 const AuthenticatedApp = () => {
@@ -53,6 +54,7 @@ const AuthenticatedApp = () => {
       <Route path="/profile" element={<Profile />} />
       <Route path="/edit-profile" element={<EditProfile />} />
       <Route path="/admin/analytics" element={<AdminAnalytics />} />
+      <Route path="/admin/analytics/visitors/:visitorId" element={<VisitorDetail />} />
       {/* Add your page Route elements here */}
       <Route path="*" element={<PageNotFound />} />
     </Routes>

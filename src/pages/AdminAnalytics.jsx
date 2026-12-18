@@ -8,6 +8,7 @@ import RankedList from '@/components/analytics/RankedList';
 import ScrollDepthList from '@/components/analytics/ScrollDepthList';
 import TimeOnPageList from '@/components/analytics/TimeOnPageList';
 import VisitExclusionToggle from '@/components/analytics/VisitExclusionToggle';
+import VisitorList from '@/components/analytics/VisitorList';
 
 const RANGES = [
   { days: 7, label: '7 days' },
@@ -94,6 +95,7 @@ export default function AdminAnalytics() {
       setData({
         views,
         visitors: visitorRows.length,
+        visitorRows: rankRows(visitorRows, 'visitor_id'),
         returning: visitorRows.filter((row) => row.count > 1).length,
         clicks,
         avgSeconds: timedCount ? Math.round(timedTotal / timedCount) : 0,
@@ -207,6 +209,8 @@ export default function AdminAnalytics() {
               emptyText="No location data yet. It fills in as people visit the published site."
               note="City, state and country, estimated from the visitor's IP address."
             />
+
+            <VisitorList rows={data.visitorRows} />
 
             <div className="grid gap-4 lg:grid-cols-2">
               <TimeOnPageList rows={data.timeRows} />
