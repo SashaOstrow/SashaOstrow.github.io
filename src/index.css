@@ -160,10 +160,10 @@
 
 /* Evenly spaced round dots under an inline term, wider than a normal dotted border. */
 .dotted-underline {
-  padding-bottom: 1px;
+  padding-bottom: 0;
   background-image: radial-gradient(circle, currentColor 0.9px, transparent 1px);
   background-size: 8px 2px;
-  background-position: left bottom;
+  background-position: left calc(100% - 0.2em);
   background-repeat: repeat-x;
 }
 
