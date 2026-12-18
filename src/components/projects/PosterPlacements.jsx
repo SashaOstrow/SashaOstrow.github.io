@@ -24,11 +24,11 @@ const SETTINGS = [
   {
     key: 'restaurant',
     photo:
-      'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80',
-    photoAlt: 'Small restaurant interior with tables and chairs',
+      'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/8376b647a62ac4ced62cd05cbe45acb1_OOH-poster3-ADplacement.png',
+    photoAlt: 'Framed Run with us poster above a table in a dark restaurant',
     caption: 'Wall space, a small restaurant',
-    frame: 'left-1/2 top-[22%] w-[44%] -translate-x-1/2 rotate-[-1.6deg]',
-    posterIndex: 2,
+    frame: null,
+    posterIndex: null,
   },
 ];
 
