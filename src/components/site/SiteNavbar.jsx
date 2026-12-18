@@ -49,11 +49,7 @@ export default function SiteNavbar({ alwaysVisible = false }) {
             <li>
               <a href="#projects">Work</a>
             </li>
-            {user?.role === 'admin' ? (
-              <li>
-                <Link to="/admin/analytics">Analytics</Link>
-              </li>
-            ) : (
+            {user?.role !== 'admin' && (
               <li>
                 <Link to="/login">Log in</Link>
               </li>
