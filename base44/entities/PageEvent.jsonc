@@ -4,16 +4,18 @@
   "properties": {
     "event_type": {
       "type": "string",
-      "description": "What happened: a page was viewed, something was clicked, or a scroll milestone was reached",
+      "description": "What happened: a page was viewed, something was clicked, a scroll milestone was reached, or a visit to a page ended",
       "enum": [
         "page_view",
         "click",
-        "scroll"
+        "scroll",
+        "duration"
       ],
       "enumColors": [
         "blue",
         "green",
-        "purple"
+        "purple",
+        "yellow"
       ],
       "default": "page_view"
     },
@@ -27,11 +29,27 @@
     },
     "value": {
       "type": "number",
-      "description": "Scroll depth reached, in percent"
+      "description": "Scroll depth reached in percent, or seconds spent on the page for a duration event"
     },
     "session_id": {
       "type": "string",
       "description": "Random id grouping one visitor's browsing session"
+    },
+    "visitor_id": {
+      "type": "string",
+      "description": "Stable id kept in the visitor's browser, so returning visitors can be told apart from new ones"
+    },
+    "device": {
+      "type": "string",
+      "description": "Phone, Tablet or Desktop"
+    },
+    "browser": {
+      "type": "string",
+      "description": "Browser the visitor used, e.g. Chrome, Safari"
+    },
+    "referrer": {
+      "type": "string",
+      "description": "Where the visit started: a site name, Direct, or Internal for later pages in the same visit"
     },
     "country": {
       "type": "string",
@@ -40,6 +58,10 @@
     "city": {
       "type": "string",
       "description": "Approximate city the visit came from, resolved from the visitor's IP address"
+    },
+    "org": {
+      "type": "string",
+      "description": "Company or network behind the visitor's IP address, e.g. Google LLC or a home internet provider"
     }
   },
   "required": [

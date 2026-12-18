@@ -1,9 +1,10 @@
-export default function RankedList({ title, rows, emptyText, formatName = (name) => name }) {
+export default function RankedList({ title, rows, emptyText, note, formatName = (name) => name }) {
   const max = Math.max(1, ...rows.map((row) => row.count));
 
   return (
     <div className="rounded-[14px] border border-border bg-card p-5">
       <h2 className="font-heading text-base">{title}</h2>
+      {note && <p className="mt-1 text-xs text-muted-foreground">{note}</p>}
       {rows.length === 0 ? (
         <p className="mt-4 text-sm text-muted-foreground">{emptyText}</p>
       ) : (

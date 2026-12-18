@@ -22,14 +22,14 @@ const readIp = (req) => {
 // Returns only the coarse location for the caller's own address. The IP itself
 // is used for the lookup and never stored or returned.
 export default async function (req) {
-  const empty = { country: '', city: '' };
+  const empty = { country: '', city: '', org: '' };
   try {
     createClientFromRequest(req);
     const ip = readIp(req);
     if (!ip) return Response.json(empty);
 
     const response = await fetch(
-      `https://ipwho.is/${encodeURIComponent(ip)}?fields=success,country,city`,
+      `https://ipwho.is/${encodeURIComponent(ip)}?fields=success,country,city,connection`,
       { signal: AbortSignal.timeout(8000) }
     );
     if (!response.ok) return Response.json(empty);
@@ -37,7 +37,12 @@ export default async function (req) {
     const data = await response.json();
     if (!data || data.success === false) return Response.json(empty);
 
-    return Response.json({ country: data.country || '', city: data.city || '' });
+    // `org` is the network's registered owner: a company, a cloud host or a home provider.
+    return Response.json({
+      country: data.country || '',
+      city: data.city || '',
+      org: data.connection?.org || data.connection?.isp || '',
+    });
   } catch (error) {
     return Response.json(empty);
   }

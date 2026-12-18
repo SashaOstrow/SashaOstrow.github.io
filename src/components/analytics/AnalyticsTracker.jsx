@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { sendEvent } from '@/lib/analytics';
+import { browserLabel, deviceLabel, referrerLabel, sendEvent } from '@/lib/analytics';
 import { getVisitorLocation } from '@/lib/visitorLocation';
 
 const MILESTONES = [25, 50, 75, 100];
@@ -9,20 +9,54 @@ export default function AnalyticsTracker() {
   const { pathname } = useLocation();
   const pageRef = useRef(pathname);
   const reachedRef = useRef([]);
+  const startRef = useRef(Date.now());
+  const sentRef = useRef(false);
+
+  // Time on page is recorded once, when the visitor leaves the page or hides the tab.
+  const flushDuration = () => {
+    if (sentRef.current) return;
+    const page = pageRef.current;
+    if (!page || page.startsWith('/admin')) return;
+    const seconds = Math.round((Date.now() - startRef.current) / 1000);
+    if (seconds < 3) return;
+    sentRef.current = true;
+    sendEvent({ event_type: 'duration', page, value: seconds });
+  };
 
   useEffect(() => {
     pageRef.current = pathname;
     reachedRef.current = [];
+    startRef.current = Date.now();
+    sentRef.current = false;
     if (pathname.startsWith('/admin')) return;
+
     let cancelled = false;
+    const context = {
+      device: deviceLabel(),
+      browser: browserLabel(),
+      referrer: referrerLabel(),
+    };
     getVisitorLocation().then((location) => {
       if (cancelled) return;
-      sendEvent({ event_type: 'page_view', page: pathname, ...location });
+      sendEvent({ event_type: 'page_view', page: pathname, ...context, ...location });
     });
     return () => {
       cancelled = true;
+      flushDuration();
     };
   }, [pathname]);
+
+  useEffect(() => {
+    const onHide = () => {
+      if (document.visibilityState === 'hidden') flushDuration();
+    };
+    document.addEventListener('visibilitychange', onHide);
+    window.addEventListener('pagehide', flushDuration);
+    return () => {
+      document.removeEventListener('visibilitychange', onHide);
+      window.removeEventListener('pagehide', flushDuration);
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {

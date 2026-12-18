@@ -1,7 +1,7 @@
 import { base44 } from '@/api/base44Client';
 
 const CACHE_KEY = 'cc_visitor_location';
-const EMPTY = { country: '', city: '' };
+const EMPTY = { country: '', city: '', org: '' };
 
 const readCache = () => {
   try {
@@ -22,6 +22,7 @@ export const getVisitorLocation = async () => {
     const location = {
       country: response.data?.country || '',
       city: response.data?.city || '',
+      org: response.data?.org || '',
     };
     try {
       sessionStorage.setItem(CACHE_KEY, JSON.stringify(location));
