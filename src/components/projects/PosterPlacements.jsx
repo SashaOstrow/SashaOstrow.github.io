@@ -15,11 +15,11 @@ const SETTINGS = [
   {
     key: 'outside',
     photo:
-      'https://images.unsplash.com/photo-1519806870789-d65fc19601fa?auto=format&fit=crop&w=1400&q=80',
-    photoAlt: 'Plain grey wall above a paved sidewalk',
-    caption: 'Sidewalk posting, Main St.',
-    frame: 'left-1/2 top-[24%] w-[46%] -translate-x-1/2 rotate-[0.9deg]',
-    posterIndex: 1,
+      'https://base44.app/api/apps/6af504ed95b3945abc36e6b4/files/mp/public/6af504ed95b3945abc36e6b4/1a1cb4a3b6ff3b6602aabe94e83ad3ab_OOH-poster2-ADplacement.png',
+    photoAlt: 'Run with us poster taped inside a restaurant window at night',
+    caption: 'Window posting, Main St.',
+    frame: null,
+    posterIndex: null,
   },
   {
     key: 'restaurant',
@@ -39,7 +39,7 @@ export default function PosterPlacements({ posters = [] }) {
         Out in the world
       </h3>
       <p className="mb-6 max-w-2xl [font-family:Montserrat,sans-serif] text-[14px] leading-relaxed text-[#eae6dd]/80">
-        The three posters placed where the campaign would actually live: a bar wall, a sidewalk downtown, and a
+        The three posters placed where the campaign would actually live: a bar wall, a shop window downtown, and a
         small restaurant.
       </p>
 
