@@ -18,7 +18,7 @@ const SETTINGS = [
       'https://images.unsplash.com/photo-1519806870789-d65fc19601fa?auto=format&fit=crop&w=1400&q=80',
     photoAlt: 'Plain grey wall above a paved sidewalk',
     caption: 'Sidewalk posting, Main St.',
-    frame: 'left-1/2 top-[14%] w-[22%] -translate-x-1/2 rotate-[0.9deg]',
+    frame: 'left-1/2 top-[24%] w-[46%] -translate-x-1/2 rotate-[0.9deg]',
     posterIndex: 1,
   },
   {
@@ -27,7 +27,7 @@ const SETTINGS = [
       'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80',
     photoAlt: 'Small restaurant interior with tables and chairs',
     caption: 'Wall space, a small restaurant',
-    frame: 'left-[9%] top-[12%] w-[19%] rotate-[-1.6deg]',
+    frame: 'left-1/2 top-[22%] w-[44%] -translate-x-1/2 rotate-[-1.6deg]',
     posterIndex: 2,
   },
 ];
@@ -52,7 +52,7 @@ export default function PosterPlacements({ posters = [] }) {
                 <Image
                   src={setting.photo}
                   alt={setting.photoAlt}
-                  className="aspect-[16/9] w-full object-cover"
+                  className="aspect-[2550/3300] w-full object-cover"
                 />
                 {setting.frame && poster && (
                   <div className={`absolute ${setting.frame}`}>
