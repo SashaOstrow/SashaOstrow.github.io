@@ -161,7 +161,7 @@
 /* Evenly spaced round dots under an inline term, wider than a normal dotted border. */
 .dotted-underline {
   position: relative;
-  padding-bottom: 0;
+  padding-bottom: 3px;
 }
 
 .dotted-underline::after {
@@ -169,7 +169,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: calc(0.2em - 1px);
+  bottom: 0;
   height: 2px;
   background-image: radial-gradient(circle, currentColor 0.9px, transparent 1px);
   background-size: 8px 2px;
