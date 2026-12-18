@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
-import { formatDuration, pageName } from '@/lib/analytics';
+import { formatDuration } from '@/lib/analytics';
 import StatTile from '@/components/analytics/StatTile';
 import RankedList from '@/components/analytics/RankedList';
 import ScrollDepthList from '@/components/analytics/ScrollDepthList';
@@ -43,8 +43,8 @@ export default function AdminAnalytics() {
       const date = { created_date: { $gte: since } };
 
       const [
-        views, visitors, clicks, pages, clickLabels, scrolls, locations,
-        devices, browsers, referrers, orgs, durations,
+        views, visitors, clicks, clickLabels, scrolls, locations,
+        devices, referrers, orgs, durations,
       ] = await Promise.all([
         base44.entities.PageEvent.count({ ...date, event_type: 'page_view' }),
         base44.entities.PageEvent.aggregate({
@@ -52,10 +52,6 @@ export default function AdminAnalytics() {
           groupBy: 'visitor_id',
         }),
         base44.entities.PageEvent.count({ ...date, event_type: 'click' }),
-        base44.entities.PageEvent.aggregate({
-          query: { ...date, event_type: 'page_view' },
-          groupBy: 'page',
-        }),
         base44.entities.PageEvent.aggregate({
           query: { ...date, event_type: 'click' },
           groupBy: 'label',
@@ -72,10 +68,6 @@ export default function AdminAnalytics() {
         base44.entities.PageEvent.aggregate({
           query: { ...date, event_type: 'page_view' },
           groupBy: 'device',
-        }),
-        base44.entities.PageEvent.aggregate({
-          query: { ...date, event_type: 'page_view' },
-          groupBy: 'browser',
         }),
         base44.entities.PageEvent.aggregate({
           query: { ...date, event_type: 'page_view' },
@@ -110,9 +102,7 @@ export default function AdminAnalytics() {
           .sort((a, b) => b.seconds - a.seconds),
         referrers: rankRows(referrers.rows.filter((row) => row.referrer), 'referrer'),
         devices: rankRows(devices.rows.filter((row) => row.device), 'device'),
-        browsers: rankRows(browsers.rows.filter((row) => row.browser), 'browser'),
         orgs: rankRows(orgs.rows.filter((row) => row.org), 'org'),
-        pages: rankRows(pages.rows, 'page'),
         clickLabels: rankRows(clickLabels.rows, 'label'),
         scrollRows: scrolls.rows
           .map((row) => ({ page: row.page, depth: row.avg_value || 0 }))
@@ -188,19 +178,11 @@ export default function AdminAnalytics() {
               />
             </div>
 
-            <div className="grid gap-4 lg:grid-cols-2">
-              <RankedList
-                title="Most viewed pages"
-                rows={data.pages}
-                emptyText="No page views in this period yet."
-                formatName={pageName}
-              />
-              <RankedList
-                title="Most clicked"
-                rows={data.clickLabels}
-                emptyText="No clicks recorded in this period yet."
-              />
-            </div>
+            <RankedList
+              title="Most clicked"
+              rows={data.clickLabels}
+              emptyText="No clicks recorded in this period yet."
+            />
 
             <div className="grid gap-4 lg:grid-cols-2">
               <RankedList
@@ -212,15 +194,12 @@ export default function AdminAnalytics() {
               <RankedList title="Devices" rows={data.devices} emptyText="No device data yet." />
             </div>
 
-            <div className="grid gap-4 lg:grid-cols-2">
-              <RankedList title="Browsers" rows={data.browsers} emptyText="No browser data yet." />
-              <RankedList
-                title="Likely organizations"
-                rows={data.orgs}
-                emptyText="No organization data yet."
-                note="The company or network behind the visitor's IP. A home internet provider says nothing about their employer."
-              />
-            </div>
+            <RankedList
+              title="Likely organizations"
+              rows={data.orgs}
+              emptyText="No organization data yet."
+              note="The company or network behind the visitor's IP. A home internet provider says nothing about their employer."
+            />
 
             <RankedList
               title="Visitors by location"
