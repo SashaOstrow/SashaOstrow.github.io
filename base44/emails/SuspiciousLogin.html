@@ -1,0 +1,51 @@
+<mjml>
+  <mj-head>
+    <mj-title>A possible unfamiliar login to your site</mj-title>
+    <mj-preview>Signed in from a device or place you have not used before</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="Inter, Helvetica, Arial, sans-serif" />
+      <mj-section background-color="#ffffff" padding="0 36px" />
+      <mj-text color="#000000" font-size="15px" line-height="1.6" padding="0" />
+      <mj-button background-color="#000000" color="#ffffff" border-radius="4px" font-weight="700" inner-padding="14px 28px" align="left" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#f6f7f9">
+    <mj-section background-color="#111111" padding="24px 36px">
+      <mj-column>
+        <mj-image src="https://media.base44.com/images/public/6af504ed95b3945abc36e6b4/138f03f74_logo.png" alt="DevProfile Manager" width="40px" align="left" padding="0 0 8px 0" />
+        <mj-text color="#ffffff" font-family="Arimo, Arial, sans-serif" font-size="17px" font-weight="700" padding="0">DevProfile Manager</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="40px 36px 8px">
+      <mj-column>
+        <mj-text font-family="Arimo, Arial, sans-serif" font-size="28px" line-height="1.2" font-weight="700" padding="0 0 10px 0">It looks like there has been a suspicious login</mj-text>
+        <mj-text color="#6b7280" padding="0">Your admin account just signed in from a device or place you have not used before. If that was you, nothing needs doing.</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="20px 36px">
+      <mj-column background-color="#ffffff" border="1px solid #e5e7eb" border-radius="4px" padding="20px 24px">
+        <mj-text padding="0 0 6px 0"><strong>Device:</strong> {{device}}</mj-text>
+        <mj-text padding="0 0 6px 0"><strong>Browser:</strong> {{browser}}</mj-text>
+        <mj-text padding="0 0 6px 0"><strong>Location:</strong> {{location}}</mj-text>
+        <mj-text padding="0 0 6px 0"><strong>Network:</strong> {{network}}</mj-text>
+        <mj-text padding="0"><strong>When:</strong> {{time}}</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="8px 36px 0">
+      <mj-column>
+        <mj-text padding="0 0 20px 0">If this was not you, change your password now. That signs out anything using the old one.</mj-text>
+        <mj-button href="{{action_url}}">Change my password</mj-button>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="28px 36px 40px">
+      <mj-column>
+        <mj-divider border-color="#e5e7eb" padding="0 0 16px 0" />
+        <mj-text color="#6b7280" font-size="13px" padding="0">You are getting this because someone signed in to the admin account for this site. Every new device or location is remembered after its first alert.</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

@@ -1,5 +1,6 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/lib/AuthContext';
+import AdminChallenge from '@/components/admin/AdminChallenge';
 
 // Keeps the admin pages invisible: anyone who is not a signed-in admin is sent
 // to the login page instead of being told an admin area exists. After signing
@@ -20,5 +21,6 @@ export default function AdminOnly({ children }) {
     return <Navigate to={`/login?returnTo=${encodeURIComponent(pathname)}`} replace />;
   }
 
-  return children;
+  // Signing in is not enough: the owner's question is asked once per browser session.
+  return <AdminChallenge>{children}</AdminChallenge>;
 }
