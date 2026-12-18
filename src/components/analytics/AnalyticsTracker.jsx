@@ -91,5 +91,21 @@ export default function AnalyticsTracker() {
     return () => document.removeEventListener('click', onClick, true);
   }, []);
 
+  // Elements marked with data-track-hover report the first time a visit hovers them.
+  useEffect(() => {
+    const seen = new Set();
+    const onOver = (event) => {
+      if (pageRef.current.startsWith('/admin')) return;
+      const element = event.target.closest?.('[data-track-hover]');
+      const label = element?.getAttribute('data-track-hover');
+      if (!label || seen.has(label)) return;
+      seen.add(label);
+      sendEvent({ event_type: 'hover', page: pageRef.current, label });
+    };
+
+    document.addEventListener('mouseover', onOver, true);
+    return () => document.removeEventListener('mouseover', onOver, true);
+  }, [pathname]);
+
   return null;
 }

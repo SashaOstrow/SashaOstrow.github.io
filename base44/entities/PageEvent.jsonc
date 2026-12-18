@@ -4,16 +4,18 @@
   "properties": {
     "event_type": {
       "type": "string",
-      "description": "What happened: a page was viewed, something was clicked, a scroll milestone was reached, or a visit to a page ended",
+      "description": "What happened: a page was viewed, something was clicked, something was hovered, a scroll milestone was reached, or a visit to a page ended",
       "enum": [
         "page_view",
         "click",
+        "hover",
         "scroll",
         "duration"
       ],
       "enumColors": [
         "blue",
         "green",
+        "pink",
         "purple",
         "yellow"
       ],
@@ -25,7 +27,7 @@
     },
     "label": {
       "type": "string",
-      "description": "Text of the link or button that was clicked, or the scroll milestone (25, 50, 75, 100)"
+      "description": "Text of the link or button that was clicked or hovered, or the scroll milestone (25, 50, 75, 100)"
     },
     "value": {
       "type": "number",

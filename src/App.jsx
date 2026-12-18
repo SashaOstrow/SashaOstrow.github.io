@@ -7,6 +7,7 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
 import AnalyticsTracker from '@/components/analytics/AnalyticsTracker';
+import AdminClickCounts from '@/components/analytics/AdminClickCounts';
 import LoginWatcher from '@/components/admin/LoginWatcher';
 import Home from '@/pages/Home';
 import Profile from '@/pages/Profile';
@@ -95,6 +96,7 @@ function App() {
         <Router>
           <ScrollToTop />
           <AnalyticsTracker />
+          <AdminClickCounts />
           <LoginWatcher />
           <AuthenticatedApp />
         </Router>

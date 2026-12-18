@@ -24,7 +24,7 @@ export default function SiteFooter() {
                   <i className="fab fa-linkedin-in"></i>
                 </a>
               </div>
-              <div className="dino-container">
+              <div className="dino-container" data-track-hover="Dino">
                 <div className="dino-text">Hello!</div>
                 <div className="dino-image">
                   <img src={`${ASSETS}/public2/public1/my%20little%20dinour%202.png`} alt="Pixel dino" />

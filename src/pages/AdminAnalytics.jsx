@@ -45,7 +45,7 @@ export default function AdminAnalytics() {
 
       const [
         views, visitors, clicks, clickLabels, scrolls, locations,
-        devices, referrers, orgs, durations,
+        devices, referrers, orgs, durations, hovers,
       ] = await Promise.all([
         base44.entities.PageEvent.count({ ...date, event_type: 'page_view' }),
         base44.entities.PageEvent.aggregate({
@@ -83,6 +83,7 @@ export default function AdminAnalytics() {
           groupBy: 'page',
           avg: ['value'],
         }),
+        base44.entities.PageEvent.count({ ...date, event_type: 'hover', label: 'Dino' }),
       ]);
 
       if (!active) return;
@@ -98,6 +99,7 @@ export default function AdminAnalytics() {
         visitorRows: rankRows(visitorRows, 'visitor_id'),
         returning: visitorRows.filter((row) => row.count > 1).length,
         clicks,
+        hovers,
         avgSeconds: timedCount ? Math.round(timedTotal / timedCount) : 0,
         timeRows: durations.rows
           .map((row) => ({ page: row.page, seconds: row.avg_value || 0 }))
@@ -173,7 +175,7 @@ export default function AdminAnalytics() {
           <p className="mt-10 text-sm text-muted-foreground">Loading analytics…</p>
         ) : data ? (
           <div className="mt-8 space-y-6">
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <StatTile label="Page views" value={data.views} hint={`Last ${range} days`} />
               <StatTile label="Visitors" value={data.visitors} hint="Unique people" />
               <StatTile label="Returning" value={data.returning} hint="Visited more than once" />
@@ -182,6 +184,11 @@ export default function AdminAnalytics() {
                 label="Avg time on page"
                 value={formatDuration(data.avgSeconds)}
                 hint="Time before leaving"
+              />
+              <StatTile
+                label="Dino hovers"
+                value={data.hovers}
+                hint="Visits where someone hovered the footer dino"
               />
             </div>
 
