@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useAuth } from '@/lib/AuthContext';
 
 const LOGO = 'https://sashaostrow.github.io/public/my%20logo.png';
 
 export default function SiteNavbar({ alwaysVisible = false }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const { user } = useAuth();
 
   useEffect(() => {
     if (alwaysVisible) return;
@@ -47,6 +49,11 @@ export default function SiteNavbar({ alwaysVisible = false }) {
             <li>
               <a href="#projects">Work</a>
             </li>
+            {user?.role === 'admin' && (
+              <li>
+                <Link to="/admin/analytics">Analytics</Link>
+              </li>
+            )}
           </ul>
         </nav>
       </div>

@@ -1,0 +1,52 @@
+import { useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
+import { sendEvent } from '@/lib/analytics';
+
+const MILESTONES = [25, 50, 75, 100];
+
+export default function AnalyticsTracker() {
+  const { pathname } = useLocation();
+  const pageRef = useRef(pathname);
+  const reachedRef = useRef([]);
+
+  useEffect(() => {
+    pageRef.current = pathname;
+    reachedRef.current = [];
+    if (pathname.startsWith('/admin')) return;
+    sendEvent({ event_type: 'page_view', page: pathname });
+  }, [pathname]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (pageRef.current.startsWith('/admin')) return;
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const depth = scrollable <= 0 ? 100 : (window.scrollY / scrollable) * 100;
+      const milestone = MILESTONES.find((m) => depth >= m && !reachedRef.current.includes(m));
+      if (!milestone) return;
+      reachedRef.current = [...reachedRef.current, milestone];
+      sendEvent({ event_type: 'scroll', page: pageRef.current, label: String(milestone), value: milestone });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onClick = (event) => {
+      if (pageRef.current.startsWith('/admin')) return;
+      const element = event.target.closest?.('a, button');
+      if (!element) return;
+      const label = (element.getAttribute('aria-label') || element.textContent || '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 60);
+      if (!label) return;
+      sendEvent({ event_type: 'click', page: pageRef.current, label });
+    };
+
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
+  }, []);
+
+  return null;
+}

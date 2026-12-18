@@ -1,0 +1,59 @@
+{
+  "name": "PageEvent",
+  "type": "object",
+  "properties": {
+    "event_type": {
+      "type": "string",
+      "description": "What happened: a page was viewed, something was clicked, or a scroll milestone was reached",
+      "enum": [
+        "page_view",
+        "click",
+        "scroll"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "purple"
+      ],
+      "default": "page_view"
+    },
+    "page": {
+      "type": "string",
+      "description": "Path of the page the visitor was on, e.g. /about"
+    },
+    "label": {
+      "type": "string",
+      "description": "Text of the link or button that was clicked, or the scroll milestone (25, 50, 75, 100)"
+    },
+    "value": {
+      "type": "number",
+      "description": "Scroll depth reached, in percent"
+    },
+    "session_id": {
+      "type": "string",
+      "description": "Random id grouping one visitor's browsing session"
+    }
+  },
+  "required": [
+    "event_type",
+    "page"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

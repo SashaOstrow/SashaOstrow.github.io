@@ -6,6 +6,7 @@ import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
+import AnalyticsTracker from '@/components/analytics/AnalyticsTracker';
 import Home from '@/pages/Home';
 import Profile from '@/pages/Profile';
 import EditProfile from '@/pages/EditProfile';
@@ -14,6 +15,7 @@ import UShare from '@/pages/UShare';
 import Photography from '@/pages/Photography';
 import ProjectPreview from '@/pages/ProjectPreview';
 import About from '@/pages/About';
+import AdminAnalytics from '@/pages/AdminAnalytics';
 // Add page imports here
 
 const AuthenticatedApp = () => {
@@ -50,6 +52,7 @@ const AuthenticatedApp = () => {
       <Route path="/projects/preview/:id" element={<ProjectPreview />} />
       <Route path="/profile" element={<Profile />} />
       <Route path="/edit-profile" element={<EditProfile />} />
+      <Route path="/admin/analytics" element={<AdminAnalytics />} />
       {/* Add your page Route elements here */}
       <Route path="*" element={<PageNotFound />} />
     </Routes>
@@ -64,6 +67,7 @@ function App() {
       <QueryClientProvider client={queryClientInstance}>
         <Router>
           <ScrollToTop />
+          <AnalyticsTracker />
           <AuthenticatedApp />
         </Router>
         <Toaster />
