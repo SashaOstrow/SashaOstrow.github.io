@@ -11,6 +11,7 @@ import TimeOnPageList from '@/components/analytics/TimeOnPageList';
 import VisitorList from '@/components/analytics/VisitorList';
 
 const RANGES = [
+  { days: 0, label: 'Today' },
   { days: 7, label: '7 days' },
   { days: 30, label: '30 days' },
   { days: 90, label: '90 days' },
@@ -40,7 +41,9 @@ export default function AdminAnalytics() {
     let active = true;
     const load = async () => {
       setLoading(true);
-      const since = new Date(Date.now() - range * 86400000).toISOString();
+      const since = range === 0
+        ? new Date(new Date().setHours(0, 0, 0, 0)).toISOString()
+        : new Date(Date.now() - range * 86400000).toISOString();
       const date = { created_date: { $gte: since } };
 
       const [
@@ -176,7 +179,7 @@ export default function AdminAnalytics() {
         ) : data ? (
           <div className="mt-8 space-y-6">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <StatTile label="Page views" value={data.views} hint={`Last ${range} days`} />
+              <StatTile label="Page views" value={data.views} hint={range === 0 ? 'Today' : `Last ${range} days`} />
               <StatTile label="Visitors" value={data.visitors} hint="Unique people" />
               <StatTile label="Returning" value={data.returning} hint="Visited more than once" />
               <StatTile label="Clicks" value={data.clicks} hint="Links and buttons tapped" />
